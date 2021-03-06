@@ -10,4 +10,4 @@
 
 ## Sub title
 
-Some content++++
+This is a [[new page|new-page]]
