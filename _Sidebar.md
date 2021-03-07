@@ -1,4 +1,4 @@
-Introduction
+[[Home page|wiki]]
 
 ***
 Client mode
