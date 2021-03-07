@@ -8,6 +8,6 @@
 
 # Presentation
 
-## Sub title
+## Plugin Usage
 
-This is a [[new page|new-page]]
+Link to the [[Custom Scalars|custom_scalars]] page
