@@ -3,7 +3,7 @@
  <!--te--> 
 
 
-# GraphQL Maven Plugin (server mode)
+# GraphQL Maven Plugin (server mode usage)
 
 This project is a maven plugin, which makes it easy to work in Java with graphQL in a schema first approach.
 
@@ -22,7 +22,7 @@ Please note that the generated code uses dataloader to greatly improve the serve
 
 Once all this is generated, you'll have to implement the DataFetchersDelegate interfaces. The DataFetchersDelegate implementation is the only work that remains on your side. They are the link between the GraphQL schema and your data storage. See below for more details.    
 
-## A war or a Spring Boot application
+# A war or a Spring Boot application
 
 Depending on your use case, you can set the maven packaging to jar or war, in your pom. This changes the generated code. But your specific code is exactly the same. That is: __you can change the packaging at any time__, and it will still produce a ready-to-go product without any other modification from you.  
 
@@ -31,7 +31,7 @@ Below you'll find:
 * A sample pom to start with
 * The explanation about the DataFetchersDelegate interfaces you'll have to implement.
 
-## The exposed URL
+# The exposed URL
 
 The parameters for the server are stored in the _application.properties_ file.
 
@@ -48,7 +48,7 @@ The __path__ depends on the way the GraphQL is run:
 * If packaged as a war: the paths is /{WebAppContext}/graphql
 
  
-## The pom.xml file
+# The pom.xml file
 
 Create a new Maven Project, with this pom, for instance :
 
