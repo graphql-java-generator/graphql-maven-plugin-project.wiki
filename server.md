@@ -1,6 +1,6 @@
 
- <!--ts--> 
- <!--te--> 
+<!--ts-->  
+<!--te--> 
 
 
 # GraphQL Maven Plugin (server mode usage)
