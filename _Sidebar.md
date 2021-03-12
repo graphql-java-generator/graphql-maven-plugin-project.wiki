@@ -18,7 +18,7 @@ __Plugin usage__
 
 [[Custom Code Templates|usage_customtemplates]]
 
-[[FAQ (for both client and server mode)|usage_faq]]
+<!-- [[FAQ (for both client and server mode)|usage_faq]] -->
 
 ***
 __Client mode__
