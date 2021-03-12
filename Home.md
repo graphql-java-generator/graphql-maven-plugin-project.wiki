@@ -1,13 +1,8 @@
 <!--ts-->
-
-
-<!-- Added by: runner, at: Sun Mar  7 16:09:56 UTC 2021 -->
-
 <!--te-->
 
 
-***
-__Plugin usage__
+# Plugin usage
 
 [[Project README|README]]
 
@@ -19,8 +14,7 @@ __Plugin usage__
 
 [[FAQ (for both client and server mode)|usage_faq]]
 
-***
-__Client mode__
+# Client mode
 
 [[Creating a first app (spring)|client_spring]]
 
@@ -44,8 +38,7 @@ __Client mode__
 
 [[FAQ (client mode)|client_faq]]
 
-***
-__Client mode__
+# Client mode
 
 [[Server usage|server]]
 
@@ -59,8 +52,7 @@ __Client mode__
 
 [[Howto personalize the generated code|server_schema_personalization]]
 
-***
-__Projet internal__
+# Projet internal
 
 [[How to build?|internal_howto_build]]
 
