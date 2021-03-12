@@ -12,7 +12,7 @@ __Plugin usage__
 
 [[Project README|README]]
 
-[[Change Log|usage_change_log]]
+[Change Log](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/CHANGELOG.md)
 
 [[Custom Scalars|usage_customscalars]]
 
