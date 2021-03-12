@@ -1,13 +1,71 @@
 <!--ts-->
-   * [Presentation](Home.md#presentation)
-      * [Plugin Usage](Home.md#plugin-usage)
+
 
 <!-- Added by: runner, at: Sun Mar  7 16:09:56 UTC 2021 -->
 
 <!--te-->
 
-# Presentation
 
-## Plugin Usage
+***
+__Plugin usage__
 
-Link to the [[Custom Scalars|usage_customscalars]] page
+[[Project README|README]]
+
+[[Change Log|usage_change_log]]
+
+[[Custom Scalars|usage_customscalars]]
+
+[[Custom Code Templates|usage_customtemplates]]
+
+[[FAQ (for both client and server mode)|usage_faq]]
+
+***
+__Client mode__
+
+[[Creating a first app (spring)|client_spring]]
+
+[[Creating a first app (non spring)|client_non_spring]]
+
+[[Execute GraphQL requests|client_exec_graphql_requests]]
+
+[[Client Tutorial|client_tutorial]]
+
+[[Subscription|client_subscription]]
+
+[[Introspection|client_introspection]]
+
+[[Relay Connections|client_add_relay_connection]]
+
+[[Runtime Classes|client_runtimeclasses]]
+
+[[Access to an OAuth2 GraphQL server|client_oauth2]]
+
+[[How to personalize the client app|client_personalization]]
+
+[[FAQ (client mode)|client_faq]]
+
+***
+__Client mode__
+
+[[Server usage|server]]
+
+[[Server Tutorial|server_tutorial]]
+
+[[Subscription|server_subscription]]
+
+[[Relay Connections|server_add_relay_connection]]
+
+[[Implement an OAuth2 GraphQL server|server_oauth2]]
+
+[[Howto personalize the generated code|server_schema_personalization]]
+
+***
+__Projet internal__
+
+[[How to build?|internal_howto_build]]
+
+[[How to contribute?|internal_howto_contribute]]
+
+[[How to create a PGP key?|internal_howto_pgp_key]]
+
+[[How to release?|internal_howto_release]]
