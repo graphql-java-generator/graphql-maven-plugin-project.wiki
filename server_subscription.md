@@ -1,4 +1,3 @@
-<!-- Subscription in server mode -->
 
 <!--ts-->
 <!--te-->

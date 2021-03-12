@@ -1,3 +1,7 @@
+<!--ts-->
+<!--te-->
+
+
 # The Client tutorials
 
 These tutorials describe how to use this plugin, when building a GraphQL client:

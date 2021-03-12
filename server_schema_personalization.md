@@ -1,3 +1,6 @@
+<!--ts-->
+<!--te-->
+
 # Schema Personalization (for server mode)
 
 ## Presentation

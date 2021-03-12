@@ -1,3 +1,6 @@
+<!--ts-->
+<!--te-->
+
 # HowTo manage PGP keys
 
 This page is more an internal howto, to remind of the step to manage the PGP keys.

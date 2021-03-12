@@ -1,3 +1,6 @@
+<!--ts-->
+<!--te-->
+
 # GraphQL Maven Plugin (server mode)
 
 This project is a maven plugin, which makes it easy to work in Java with graphQL in a schema first approach.
@@ -189,9 +192,11 @@ In usual cases, this mapping is actually declaring the [Spring Data Repositories
 If the GraphQL schema is really different from the data model, then you may have to implement the relevant logic to fit your data model into the GraphQL model.  
 
 ==> You can see such an example in the [StarWars server sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-StarWars-server). This sample is embedded into the plugin project, and is used as an integration test.
-
+
+
 __Write your implementation for the DataFetchersDelegate__:
-
+
+
 Basically, the plugin generates one DataFetchersDelegate interfaces for each object in the GraphQL schema, whether they are regular objects or query/mutation/subscription objects.
 
 These DataFetchersDelegate interfaces contains one method for each Data Fetcher that must be implemented, and a _batchLoader_ method used by the DataLoader:
@@ -212,7 +217,8 @@ The methods implemented by a DataFetchersDelegate are the actual DataFetchers. T
 * Xxx (not a CompletableFuture): the request will be executed for each object, and must return the expected Xxx data. 
 
 
-The DataFetchersDelegate implementation must be a Spring Bean (marked by the @Component spring framework annotation): Spring will magically discover them during the app or war startup: Spring is fantastic! :)
+
+The DataFetchersDelegate implementation must be a Spring Bean (marked by the @Component spring framework annotation): Spring will magically discover them during the app or war startup: Spring is fantastic! :)
 
 The only constraint you __must__ respect is that these DataFetchersDelegate implementations are in the same package or a sub-package of the target package of the generated code. This package is:
 

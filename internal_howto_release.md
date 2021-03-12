@@ -1,3 +1,6 @@
+<!--ts-->
+<!--te-->
+
 # Introduction
 
 This page is more an internal howto, to remind of the step to:
