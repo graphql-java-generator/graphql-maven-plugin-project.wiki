@@ -56,6 +56,7 @@ As an overview, it generates:
     * So, your project, when it runs, doesn't depend on any external dependency from graphql-java-generator.
     * __This is why we call it an accelerator__: you can generate the code once, and get rid of graphql-java-generator if you wish. BTW: we think its better to continue using it! This allows you to benefit from the enhancements the come next. But you're free to leave, and keep the generated code. :)
 * You can change this default behavior, and use the runtime into an external dependency
+    * Read the [[Runtime classes page|client_runtimeclasses]] for more information.
     * Read the [[Howto personalize the generated code|client_personalization]] for more information.
     * You can also change the code generation templates, to totally change the generated code. See the [[custom templates|usage_customtemplates]] page for all the information.
 
