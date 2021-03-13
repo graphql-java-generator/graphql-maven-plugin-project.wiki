@@ -46,7 +46,7 @@ __Client mode__
 <!-- [[FAQ (client mode)|client_faq]] -->
 
 ***
-__Client mode__
+__Server mode__
 
 [[Server usage|server]]
 
