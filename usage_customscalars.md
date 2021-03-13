@@ -35,7 +35,7 @@ This is, of course, the complex part. But you can use a Custom Scalar implementa
 There are three ways to provide a Custom Scalar implementation:
   
   
-## Implement a <graphql.schema.GraphQLScalarType>
+## Implement a `graphql.schema.GraphQLScalarType`
 
 _Deprecated_: this is deprecated by graphql-java. So they will probably remove support for this way of creating Custom Scalars.
 
@@ -71,7 +71,7 @@ To declare a Custom Scalar implementation, you'll have to provide three informat
 	* graphQLScalarTypeStaticField: The full class name followed by the static field name that contains the `graphql.schema.GraphQLScalarType` that will manage this Custom Scalar. For instance: `graphql.Scalars.GraphQLLong`.
 	* graphQLScalarTypeGetter: The full class name followed by the static method name that returns the `graphql.schema.GraphQLScalarType` that will manage this Custom Scalar. For instance: `org.mycompany.MyScalars.getGraphQLLong()`. This call may contain parameters, provided that it is a valid java statement.
 
-You can find the up-to-date value for this Custom Scalar definition [in github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-logic/src/main/java/com/graphql_java_generator/plugin/CustomScalarDefinition.java)
+You can find the up-to-date value for this Custom Scalar definition [in github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-logic/src/main/java/com/graphql_java_generator/plugin/conf/CustomScalarDefinition.java)
 
 Please find below a sample of the declaration in the pom. It's extracted from the allGraphQLCases samples. You'll [Find here](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client/pom.xml) the full pom.xml file.
 
