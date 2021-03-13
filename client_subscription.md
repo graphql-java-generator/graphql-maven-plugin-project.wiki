@@ -75,7 +75,7 @@ So if your GraphQL server is a Java one, you need a specific path for the subscr
 
 If you're using another GraphQL server implementation, then you should be able to have the same URL for queries, mutations and subscriptions, as expected by the GraphQL specification.
 
-The subscription specific part is the __creation of the callback__. The code for the _PostSubscriptionCallback_ class used in the above sample is [available on github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/test/java/com/graphql_java_generator/samples/forum/client/subscription/PostSubscriptionCallback.java).
+The subscription specific part is the __creation of the callback__. The code for the _PostSubscriptionCallback_ class used in the above sample is [available on github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/c300871d4e92bbef8cae17abde6452447c69ce1c/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/client/subscription/PostSubscriptionCallback.java#).
 
 Of course, you can use bind variables, as with queries and mutations.
   
