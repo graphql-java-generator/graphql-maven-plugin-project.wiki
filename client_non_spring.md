@@ -38,7 +38,7 @@ It manages two ways of executing the request:
     * Each GraphQL request execution is executed from this object. 
     * _Note: the `GraphQLRequest` object has been created in the 1.6 release. The prepared object was before stored into a ObjectResponse. This ObjectResponse has been maintained when used with the withQueryResponseDef Builder method, and the code that uses will continue to work. Support for other Builder method has been removed. There is no plan yet to remove the ObjectResponse object and the withQueryResponseDef Builder method. But they should be avoided in new code._
 
-Both kinds of requests, and both modes of execution allows to use <<bind parameters>> into your queries/mutations/subscriptions (see below for more information on that)  
+Both kinds of requests, and both modes of execution allows to use __bind parameters__ into your queries/mutations/subscriptions (see below for more information on that)  
 
 # What does the plugin generate?
 
@@ -57,7 +57,7 @@ As an overview, it generates:
 
 # Creating a GraphQL client app
 
-Please note that all the code below is taken from the <Forum> sample, available in the <graphql-maven-plugin-samples-Forum-client> sample, provided here. This module is both a sample, and a project to execute integration tests of the plugin (there is a client and a server projects, to test both sides of GraphQL).
+Please note that all the code below is taken from the _Forum_ sample, available in the _graphql-maven-plugin-samples-Forum-client_ sample, provided here. This module is both a sample, and a project to execute integration tests of the plugin (there is a client and a server projects, to test both sides of GraphQL).
   
 You can access directly to this sample with github in the [Maven project](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client) or in the [Gradle project](https://github.com/graphql-java-generator/graphql-gradle-plugin-project/tree/master/graphql-gradle-plugin-samples-Forum-client).
 
@@ -273,5 +273,5 @@ For simplicity, this class contains only the _main_ method. Here is what it does
 * Initializes a _date_ variable, to show the use of input parameters.
 * Uses the _queryExecutor_ to execute a _boards_ query. The name of the query is the one defined in the GraphQL schema.
 * This sample provides the input parameter value (or values, as query/mutation/subscription may contain more than one input parameters), from this couple if method parameters:
-    * The name of the parameter, as defined in the query string. Here: <param>
+    * The name of the parameter, as defined in the query string. Here: _param_
     * The runtime value of the parameter.
