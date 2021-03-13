@@ -126,7 +126,7 @@ graphql-maven-plugin-project 1800 IN CNAME graphql-java-generator.github.io.
 
 And in the settings, define the Custom domain to be: graphql-maven-plugin-project.graphql-java-generator.com
 
-Then, the project site is available at [https://graphql-maven-plugin-project.graphql-java-generator.com](graphql-maven-plugin-project.graphql-java-generator.com) with the site published on the gh-pages branch of the project.
+Then, the project site is available at [https://graphql-maven-plugin-project.graphql-java-generator.com](https://graphql-maven-plugin-project.graphql-java-generator.com) with the site published on the gh-pages branch of the project.
 
 
 ## Generating the site
