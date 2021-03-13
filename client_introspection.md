@@ -12,7 +12,7 @@ On client side, graphql-java-generator makes it easy to execute GraphQL introspe
 
 As specified in the GraphQL specification, there are two main queries: __schema and __type.
 
-You can access to the introspection GraphQL capabilities through the _IntrospectionQuery class. This class is generated in the same package as the other classes (see the [[client execc GraphQL requests page|client_exec_graphql_requests]] for details).
+You can access to the introspection GraphQL capabilities through the _IntrospectionQuery class. This class is generated in the same package as the other classes (see the [[client exec GraphQL requests page|client_exec_graphql_requests]] for details).
 
   
 # __typename in GraphQL types
