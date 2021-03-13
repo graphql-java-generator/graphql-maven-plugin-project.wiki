@@ -131,7 +131,7 @@ If you need some __other grant types__, check on the web, for more information o
 
 # Enable OAuth2 on client side, with Spring Boot
 
-We're starting with the [[basic Spring app|client_spring.html]].
+We're starting with the [[basic Spring app|client_spring]].
   
 Adding the OAuth2 capability is as simple as adding the `ServerOAuth2AuthorizedClientExchangeFilterFunction`, like in the sample below:
 
