@@ -8,7 +8,7 @@
 
 Thanks to Spring magic, it's quite easy to secure a GraphQL server with OAuth. It's just a matter of adding some Spring beans, and let the Spring Boot autoconfiguration work.
 
-The only issue is to test your server, as <graphiql> won't be able to generate an OAuth token.
+The only issue is to test your server, as _graphiql_ won't be able to generate an OAuth token.
 
 This page won't detail more the OAuth protocol. You'll find more information on the web. And a good idea is to start by [OAuth presentation](https://aaronparecki.com/oauth-2-simplified/).
 
@@ -120,9 +120,9 @@ You'll find tons of docs on the web, on how to configure the Spring for other ki
 #Enable OAuth2 on server side
 
 To enable OAuth on server side, it's just a matter of activating and configuring Spring Security. To do that, you add a class marked by the `@Component` annotation, in a subpackage where the code is generated. That is:
-* If you didn't define the <packageName> plugin parameter, nor the <scanBasePackages>: then this class must be in the <com.generated.graphql> package, or in one of its subpackages.
-* If you defined only the <packageName> plugin parameter: then this class must be in this package, or in one of its subpackages.
-* If you defined the <scanBasePackages> plugin parameter: then this class must be in one of these packages, or in one of their subpackages.
+* If you didn't define the _packageName_ plugin parameter, nor the _scanBasePackages_: then this class must be in the _com.generated.graphql_ package, or in one of its subpackages.
+* If you defined only the _packageName_ plugin parameter: then this class must be in this package, or in one of its subpackages.
+* If you defined the _scanBasePackages_ plugin parameter: then this class must be in one of these packages, or in one of their subpackages.
 
 
 Don't forget the `@Component` annotation!
