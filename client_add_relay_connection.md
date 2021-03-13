@@ -6,7 +6,7 @@
 
 # Managing the Relay Connection capability (in client mode)
 
-The _addRelayConnections_ parameter configures the plugin, so that it uses the _@RelayConnection_ directive as a marker, to apply the relay connection capabilities, as defined in the Relay specification. For more information, you can check the [Relay GraphQL server specification](https://relay.dev/docs/en/graphql-server-specification.html) or the [Relay connection specification](https://relay.dev/graphql/connections.htm).
+The _addRelayConnections_ parameter configures the plugin, so that it uses the _@RelayConnection_ directive as a marker, to apply the relay connection capabilities, as defined in the Relay specification. For more information, you can check the [Relay GraphQL server specification](https://relay.dev/docs/guides/graphql-server-specification/) or the [Relay connection specification](https://relay.dev/graphql/connections.htm).
 
 __When the addRelayConnections parameter is set to true__, the plugin reads the GraphQL schema file(s), and enriches them it with the interfaces and types needed to respect the Relay Connection specification. The entry point for that is the _@RelayConnection_ directive. It is specific to this plugin. It can be added to any field, that is, typically: queries, mutations, interface's fields and any object's field.
 
@@ -17,7 +17,7 @@ The _addRelayConnections_ parameter may be used in these goals/tasks of the plug
 * _graphql_ This deprecated goal/task should be avoided. But if you use it, it can use the _addRelayConnections_ parameter as the _generateClientCode_ and _generateServerCode_ tasks/goals.
 
 
-# What does the plugin, to manage the Relay Connection capability}
+# What does the plugin, to manage the Relay Connection capability
 
 It must be declared in the given GraphQL schema file(s) like this:
 
