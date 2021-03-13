@@ -351,13 +351,13 @@ An implementation for this idea would be to :
 * Inject it in the class(es) that need to execute GraphQL query, mutation and/or subscription
     * See the [SpringMain main class](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/SpringMain.java)
 
-You'll find below hints on how to do that.
+You'll find below a sample on how to do that.
   
 ## The interface
 
-It allows to define and group all your GraphQL queries, mutations and/or subscriptions. If it's too big, it may be interesting to have several such interfaces.
+It's a standard interface, that allows to define and group all your GraphQL queries, mutations and/or subscriptions. This allows to isolate all the GraphQL request stuff in a dedicated Spring bean. If it's too big, it may be interesting to have several such interfaces.
 
-It's a standard interface. Here is a sample, based on the [Forum client sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/SpringMain.java):
+Here is a sample, based on the [Forum client sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/SpringMain.java):
       
 ```
 public interface GraphQLRequests {
@@ -431,9 +431,12 @@ public class GraphQLRequestsImpl implements GraphQLRequests {
 The beans created here above can be used in any other Spring Bean, through bean injection. You'll find a sample below.
 
 The important points here, are:
-* This class must be a component Bean. It __must not__ be created by the _new_ operator, like _new MyComponentThatExecutesGraphQLQueries()_. See the Spring doc for more information.
+* This class must be a component Bean.
+    * It __must not__ be created by the _new_ operator, like _new MyComponentThatExecutesGraphQLQueries()_. See the Spring doc for more information.
+    * In the class that will call/use these GraphQL requests, you just declare an attribute, which type is the bean's interface (_GraphQLRequests_ in this sample), and mark it with the __@Auwowired__ or __@Resource__ annotation. Spring will autom
+    * The class that uses it must also be a Spring Bean, loaded by the Spring context, and used by attributes of other spring beans, marked with the __@Auwowired__ or __@Resource__ annotation.
 * Don't forget to mark the class with the _@Component_ Spring annotation
-* Don't forget the _@Autowired_ Spring annotation, so that the _GraphQLRequests_ attribute is properly filled by Spring.
+* Don't forget the _@Autowired_ Spring annotation, so that the _GraphQLRequests_ attribute is properly filled in by Spring.
 
 
 ```
@@ -470,7 +473,7 @@ As explained here above, the Main class is marked by the _@SpringBootApplication
 
 Then, the plugin's runtime contains this class: _com.graphql_java_generator.spring.client.GraphQLAutoConfiguration_. It is defined in the _META-INF/spring.factories_ resource file.
 
-This class contains the default configuration, to make the app works. It's actually a set of Spring Beans, that will be loaded, of no equivalent bean has been defined by the application.
+This class contains the default configuration, to make the app works. It's actually a set of Spring Beans, that will be loaded, if no equivalent bean has been defined by the application.
 
 For instance, this class defines:
 * The _graphqlEndpoint_ String bean. It contains the URL that has been defined in the _application.properties_ or _application.yml_ file.
