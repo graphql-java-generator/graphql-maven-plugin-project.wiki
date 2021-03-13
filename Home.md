@@ -4,7 +4,7 @@
 
 # Plugin usage
 
-[README]((https://github.com/graphql-java-generator/graphql-maven-plugin-project/)
+[README](https://github.com/graphql-java-generator/graphql-maven-plugin-project/)
 
 [Change Log](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/CHANGELOG.md)
 
