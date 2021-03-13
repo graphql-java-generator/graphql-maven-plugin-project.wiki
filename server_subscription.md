@@ -13,7 +13,7 @@ The plugin hides all its complexity to you. This page is based on one of the sam
 
 # A (big) java limitation
 
-The [spring page on Web Socket]https://docs.spring.io/spring-framework/docs/5.3.4/reference/html/web.html#websocket-server-deployment) describes this limitation.
+The [spring page on Web Socket](https://docs.spring.io/spring-framework/docs/5.3.4/reference/html/web.html#websocket-server-deployment) describes this limitation.
 
 The consequence for GraphQL server is that a Java server can not serve both standard HTTP request (POST/GET) and WebSocket request on the same URL.
 
