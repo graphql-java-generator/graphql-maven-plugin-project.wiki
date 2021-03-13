@@ -20,7 +20,7 @@ This page is an overview. It contains all the important information on how to cr
 
 You'll find a detailed tutorial, with all steps on how to use the client, with two versions: 
 * a [Gradle client tutorial](https://github.com/graphql-java-generator/GraphQL-Forum-Gradle-Tutorial-client) 
-* a [Maven client tutorial](https://github.com/graphql-java-generator/GraphQL-Forum-Maven-Tutorial-client. 
+* a [Maven client tutorial](https://github.com/graphql-java-generator/GraphQL-Forum-Maven-Tutorial-client)
 
 
 # Summary
@@ -29,8 +29,7 @@ The client mode makes it easy for a Java GraphQL client-side application, to exe
 
 The plugin manages two kinds of request:
 * The __Full request__: it's actually a standard GraphQL request, that you can test within graphiql
-* The __Partial request__: you can call a java method that executes one of the queries/mutations/subscriptions defined in the schema. 
-  This java method accepts one parameter for each parameter of this query/mutation/subscription.
+* The __Partial request__: you can call a java method that executes one of the queries/mutations/subscriptions defined in the schema. You give to this method only the format of the expected output (see below). This java method accepts one parameter for each parameter of this query/mutation/subscription.
 
 It manages two ways of executing the request:
 * The __direct execution__: you call the generated method with the GraphQL request (partial or full), and you receive the result into Java objects. This is simpler, but slower: for technical reasons, the plugin has two analyze the content of the request. And it will do that at each execution. The main reason for that is to allow proper deserialization of GraphQL interfaces and unions: the __typename is injected into the query, for all returned object, union and interface types.
