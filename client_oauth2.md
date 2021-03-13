@@ -9,7 +9,7 @@
 
 Since the 1.12 release, the generated code for the client side allows to use Spring. This also allows to use various Spring capabilities, like Spring Security, and easy configuration with Spring Boot.
 
-To access to a GraphQL server protected by OAuth2, you'll need to create a [[basic Spring app|client_spring.html]], and this page describes how to add the OAuth2 capability to this basic Spring app.
+To access to a GraphQL server protected by OAuth2, you'll need to create a [[basic Spring app|client_spring]], and this page describes how to add the OAuth2 capability to this basic Spring app.
   
 This page details how to use Spring Boot to configure Spring Security. This allows to:
 * Get an OAuth token from an Authorization server
