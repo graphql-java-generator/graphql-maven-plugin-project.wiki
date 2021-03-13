@@ -53,7 +53,7 @@ As an overview, it generates:
     * You can avoid it with the _copyRuntimeSources_ plugin parameter
 * So, your project, when it runs, doesn't depend on any external dependency from graphql-java-generator.
     * __This is why we call it an accelerator__: you can generate the code once, and get rid of graphql-java-generator if you wish. BTW: we think its better to continue using it! This allows you to benefit from the enhancements the come next. But you're free to leave, and keep the generated code. :)
-* You can __adapt the plugin behavior__ to your needs. Take a tour on the [Client personalization page](./client_personalization) for all the information
+* You can __adapt the plugin behavior__ to your needs. Take a tour on the [[Client personalization page|client_personalization]] for all the information
 
 # Creating a GraphQL client app
 
@@ -63,7 +63,7 @@ You can access directly to this sample with github in the [Maven project](https:
 
 ## Maven or Gradle configuration
 
-First, you'll have to create or get your GraphQL schema. The GraphQL plugin expects a <.graphqls> file. See the [GraphQL schema doc](https://graphql.org/learn/schema/) for all the details.
+First, you'll have to create or get your GraphQL schema. The GraphQL plugin expects a _.graphqls_ file. See the [GraphQL schema doc](https://graphql.org/learn/schema/) for all the details.
 
 Then, add the plugin either to your POM file (if you're using Maven) or your build.gradle file (if you're using Gradle):
 
@@ -230,7 +230,7 @@ For Gradle, do:
 gradle clean build
 ```
   
-Once you've done that, the generated code is available in <target/generated-sources/graphql-maven-plugin>. Thanks to the <build-helper-maven-plugin>, this folder should be available as a source folder in your IDE.
+Once you've done that, the generated code is available in _target/generated-sources/graphql-maven-plugin_. Thanks to the _build-helper-maven-plugin_, this folder should be available as a source folder in your IDE.
 
 
 # The minimal app
@@ -267,11 +267,11 @@ public class MinimalNonSpringApp {
 }
 ```
 
-For simplicity, this class contains only the <main> method. Here is what it does:
+For simplicity, this class contains only the _main_ method. Here is what it does:
 * Instanciate a query executor. The class name is the name of the query, as defined in the GraphQL schema.
     * You can instanciate in the same way the mutation and the subscription executors.
-* Initializes a <date> variable, to show the use of input parameters.
-* Uses the <queryExecutor> to execute a <boards> query. The name of the query is the one defined in the GraphQL schema.
+* Initializes a _date_ variable, to show the use of input parameters.
+* Uses the _queryExecutor_ to execute a _boards_ query. The name of the query is the one defined in the GraphQL schema.
 * This sample provides the input parameter value (or values, as query/mutation/subscription may contain more than one input parameters), from this couple if method parameters:
     * The name of the parameter, as defined in the query string. Here: <param>
     * The runtime value of the parameter.
