@@ -66,7 +66,7 @@ A sample query, to get an OAuth token:
 curl -u "clientId:secret" -X POST "http://localhost:8181/oauth/token?grant_type=client_credentials" --noproxy "*" -i
 ```
 
-Then, reuse the previous token in the next query:
+Then, __reuse the previous token__ in the next query:
 
 ```
 curl -i -X POST "http://localhost:8180/graphql" --noproxy "*" -H "Authorization: Bearer 8c8e4a5b-d903-4ed6-9738-6f7f364b87ec"
@@ -83,7 +83,9 @@ curl -i -X GET "http://localhost:8181/profile/me" --noproxy "*" -H "Authorizatio
 
 Of course, in order to make all this work, you need some code in your classpath.
   
-If you included _com.graphql-java-generator:graphql-java-client-dependencies:pom_, in your dependencies, everything should be ok. This includes this dependencies:
+If you included _com.graphql-java-generator:graphql-java-client-dependencies:pom_, in your dependencies, everything should be ok. 
+
+If not, you need to include these dependencies:
 
 ```
 		<dependency>
@@ -124,7 +126,7 @@ The second part deals with OAuth:
 * This sample uses the _client_credentials_ OAuth grant type.
 * We're using the __provider_test__ OAuth provider. You find the provider's name in each spring configuration properties. It is given to spring when defining the _serverOAuth2AuthorizedClientExchangeFilterFunction_ Spring bean (see below)
 
-You'll find tons of docs on the web, on how to configure the Spring client for __other grant types__. All the job is done in this configuration file. There should be no impact on the code, out of defining the _ServerOAuth2AuthorizedClientExchangeFilterFunction_ as explained below.
+If you need some __other grant types__, check on the web, for more information on the Spring Boot configuration to do that. All the job is done in this configuration file. There should be no impact on the code, out of defining the `ServerOAuth2AuthorizedClientExchangeFilterFunction as explained below.
   
 
 # Enable OAuth2 on client side, with Spring Boot
