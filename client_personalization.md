@@ -1,4 +1,4 @@
-!-- Client app personalization-->
+<!-- Client app personalization-->
 
 <!--ts-->
 <!--te-->
@@ -14,7 +14,7 @@ This page explains how to change the default plugin behavior, and adapt it to yo
 As explained on the [[Client Spring page|client_spring]], the GraphQL plugin defines an auto-configuration class, that provides default Spring beans. And the whole system is built as a Spring Boot app.
 
 So, you can personalize the plugin behavior by:
-* Define the proper properties in the <application.properties> or <application.yml> file
+* Define the proper properties in the _application.properties_ or _application.yml_ spring configuration file
 * Define Spring bean, that can override:
     * the beans defined in the GraphQL plugin's auto-configuration class. Take a look at the [[Client Spring page|client_spring]] for more information.
     * the beans defined by Sprint Boot. You'll find lots of documentation about this on the net.
@@ -28,7 +28,7 @@ If you don't use the Spring app, you can use a preconfigured Jersey client insta
 ```
 
 
-#Use your own code templates
+# Use your own code templates
 
 The plugin generates the code, from a Velocity templates. You can override the provided templates.
   
