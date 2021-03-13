@@ -12,7 +12,7 @@
 
 [[Custom Code Templates|usage_customtemplates]]
 
-<[[FAQ (for both client and server mode)|usage_faq]]>
+<!-- [[FAQ (for both client and server mode)|usage_faq]] -->
 
 # Client mode
 
@@ -36,7 +36,7 @@
 
 [[How to personalize the client app|client_personalization]]
 
-<[[FAQ (client mode)|client_faq]]>
+<!-- [[FAQ (client mode)|client_faq]] -->
 
 # Client mode
 
