@@ -33,9 +33,9 @@ The Subscription server sample, in the _graphql-maven-plugin-samples-Forum-serve
 * A Reactive Subject is created at startup, as a Spring Bean.
     * You'll find information on Reactive Subject [here](http://reactivex.io/documentation/subject.html)
 * Every post creation is notified to the `onNext(Post)` method of this Subject.
-    * As of data creation, the relevant Data Fetcher is the mutation one, [available on github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/com/graphql_java_generator/samples/forum/server/specific_code/DataFetchersDelegateMutationTypeImpl.java). Take a look at the end of the _createPost_ method.
+    * As of data creation, the relevant Data Fetcher is the mutation one, [available on github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/DataFetchersDelegateMutationTypeImpl.java). Take a look at the end of the `createPost` method.
     * So this Subject is notified for each post creation
 * When a _subscribeToNewPost_ subscription arrives, the subscription datafetcher returns a new Publisher from this subject.
-    * You can check the Data Fetcher code for this subscription [on this page](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/com/graphql_java_generator/samples/forum/server/specific_code/DataFetchersDelegateSubscriptionTypeImpl.java).
+    * You can check the Data Fetcher code for this subscription [on this page](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/DataFetchersDelegateSubscriptionTypeImpl.java).
     * This new Publisher will automagicaly receive each newly created post, as it is created from the Subject that receives the new Post, from the mutation Data Fetecher (see above).
     * Then graphql-java will transmit on the Web Socket that has been created, when the subscription was submitted.
