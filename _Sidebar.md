@@ -10,7 +10,7 @@
 ***
 __Plugin usage__
 
-[[Project README|README]]
+[README](https://github.com/graphql-java-generator/graphql-maven-plugin-project/)
 
 [Change Log](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/CHANGELOG.md)
 
@@ -18,7 +18,7 @@ __Plugin usage__
 
 [[Custom Code Templates|usage_customtemplates]]
 
-[[FAQ (for both client and server mode)|usage_faq]]
+<!-- [[FAQ (for both client and server mode)|usage_faq]] -->
 
 ***
 __Client mode__
@@ -43,7 +43,7 @@ __Client mode__
 
 [[How to personalize the client app|client_personalization]]
 
-[[FAQ (client mode)|client_faq]]
+<!-- [[FAQ (client mode)|client_faq]] -->
 
 ***
 __Client mode__
@@ -70,3 +70,4 @@ __Projet internal__
 [[How to create a PGP key?|internal_howto_pgp_key]]
 
 [[How to release?|internal_howto_release]]
+
