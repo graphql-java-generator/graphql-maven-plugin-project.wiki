@@ -32,7 +32,9 @@ The plugin manages two kinds of request:
 * The __Partial request__: you can call a java method that executes one of the queries/mutations/subscriptions defined in the schema. You give to this method only the format of the expected output (see below). This java method accepts one parameter for each parameter of this query/mutation/subscription.
 
 It manages two ways of executing the request:
-* The __direct execution__: you call the generated method with the GraphQL request (partial or full), and you receive the result into Java objects. This is simpler, but slower: for technical reasons, the plugin has two analyze the content of the request. And it will do that at each execution. The main reason for that is to allow proper deserialization of GraphQL interfaces and unions: the __typename is injected into the query, for all returned object, union and interface types.
+* The __direct execution__: you call the generated method with the GraphQL request (partial or full), and you receive the result into Java objects.
+    * This is simpler, but slower: for technical reasons, the plugin has two analyze the content of the request. And it will do that at each execution.
+    * The main reason for that is to allow proper deserialization of GraphQL interfaces and unions: the __typename is injected into the query, for all returned object, union and interface types.
 * The recommended __prepared execution__: 
     * A GraphQLRequest object is created by the application. This allows to analyze the request only once. If you create these GraphQLRequest at application startup, then the syntax control is done once for every requests at startup. This avoids to have errors occurring later, during the app execution.
     * Each GraphQL request execution is executed from this object. 
@@ -49,7 +51,7 @@ As an overview, it generates:
 * One Executor class for each Query/Mutation/Subscription object. These Executors contain all the methods that allow to execute a full query, and shortcut methods to execute the queries, mutations and subscriptions.
     * The introspection queries (__schema and __type) are added to the query defined in the GraphQL schema. For "memory", you must provide a query in every GraphQL schema.
 * One POJO for each standard object of the GraphQL object
-* One GraphQLRequest object, that allows to store prepared queries
+* One `GraphQLRequest` object, that allows to store and use your prepared queries
 * All the necessary runtime is actually attached as source code into your project: the generated code is stand-alone.
     * So, your project, when it runs, doesn't depend on any external dependency from graphql-java-generator.
     * __This is why we call it an accelerator__: you can generate the code once, and get rid of graphql-java-generator if you wish. BTW: we think its better to continue using it! This allows you to benefit from the enhancements the come next. But you're free to leave, and keep the generated code. :)
@@ -212,7 +214,7 @@ generateClientCodeConf {
 }
 ```
 
-You can define the package that will contain the generated code. If you don't, the default package is _com.generated.graphql_. 
+You can define the package that will contain the generated code, with the _packageName _ plugin parameter. If you don't, the default package is _com.generated.graphql_. 
 The necessary runtime source code is joined into the generated code, and remains in its original package, which is _com.graphql_java_generator.*_. So everything is embedded. Read the [[Howto personalize the generated code|client_personalization]] if you want to change this default behavior.
 
 
@@ -237,7 +239,7 @@ Once you've done that, the generated code is available in _target/generated-sour
 
 # The Spring conf
 
-The following properties file should be named _application.properties_ (it can also be yaml file, named _application.yml_), and be stored in the root of the resource folder. 
+The following properties file should be named _application.properties_ (it can also be yaml file, named _application.yml_), and be stored in the root of the _main/resources_ folder. 
 
 This file is the __standard Spring Boot configuration file__. So you'll find doc about it on the web. And you can add other configuration stuff for Spring Boot here. 
 
@@ -317,9 +319,10 @@ public class MinimalSpringApp implements CommandLineRunner {
 
 Here are the main explanation about this class:
 * The _@SpringBootApplication_ annotation indicates to Spring that it's a Spring Boot app. 
-    * Its _scanBasePackageClasses_ parameter contains three classes, that indicates the root packages, from which Spring will look for Spring beans.
-    * You must give at least your main class, and the _GraphQLConfiguration_ and _QueryTypeExecutor_ classes.
+    * Its _scanBasePackageClasses_ parameter contains three classes, that indicates the root packages, from which Spring will look for Spring beans. In this case, the Spring beans are the classes marked by the `@Configuration` annotation.
+    * _scanBasePackageClasses_ must contain at least your main class, and the _GraphQLConfiguration_ and _QueryTypeExecutor_ classes.
 * The _@Autowired_ annotation indicates to Spring that it must initialize this attributes with the relevant Spring bean, found from the root packages indicated by _scanBasePackageClasses_.
+    * This is the heart of the IoC capability, which itself is the core of Spring. You'll find lots of information on the net.
     * These attributes will be initialized, before the _run_ method is called.  
 * The _CommandLineRunner_ indicates to Spring that it must start the class as a command line executor, that is: all the arguments received by the _main_ method are relayed to this command line executor. The app won't stop until all the found _CommandLineRunner_s are done, that is that the execution of their _run_ is finished.
     * You may provide several _CommandLineRunner_s. In this case, they will run in parallel. See the Spring doc for more information.
@@ -329,6 +332,7 @@ Here are the main explanation about this class:
     * This sample provides the input parameter value (or values, as query/mutation/subscription may contain more than one input parameters), from this couple if method parameters:
       * The name of the parameter, as defined in the query string. Here: _param_
       * The runtime value of the parameter.
+    * Please note that the parameters can also be provided as a _Map_, where the key is the parameter's name, and the value is the parameter's value.
 
 
 # Creating a Spring 'GraphQL requests' bean
@@ -337,12 +341,15 @@ Here are the main explanation about this class:
 
 A good idea, when using Spring, is to group the GraphQL requests in one or more specific Spring beans.
 
-You can find a sample of that in the [Forum client sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/SpringMain.java).
+You can find a sample of that in the [Forum client sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client).
 
 An implementation for this idea would be to :
-* Create an interface, for the bean
+* Create an interface, for the bean.
+    * See the [Queries interface](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/client/Queries.java) in the Forum sample
 * Implement it, and mark it with the _@Component_ Spring annotation
+    * See the three implementations of this class, in [this package](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/client/graphql)
 * Inject it in the class(es) that need to execute GraphQL query, mutation and/or subscription
+    * See the [SpringMain main class](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/SpringMain.java)
 
 You'll find below hints on how to do that.
   
