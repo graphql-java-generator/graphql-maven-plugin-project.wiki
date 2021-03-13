@@ -211,7 +211,7 @@ generateClientCodeConf {
 
 You can define the package that will contain the generated code. If you don't, the default package is _com.generated.graphql_. 
 
-The necessary runtime source code is joined into the generated code, and remains in its original package, which is _com.graphql_java_generator.*_. So everything is embedded. Read the [[Howto personalize the generated code|./client_personalization]] if you want to change this default plugin behavior.
+The necessary runtime source code is joined into the generated code, and remains in its original package, which is _com.graphql_java_generator.*_. So everything is embedded. Read the [[Howto personalize the generated code|client_personalization]] if you want to change this default plugin behavior.
 
 
 ## First build
