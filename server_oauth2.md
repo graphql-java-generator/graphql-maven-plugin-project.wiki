@@ -15,7 +15,7 @@ This page won't detail more the OAuth protocol. You'll find more information on 
 
 # Sample
 
-This page is based on the [graphql-maven-plugin-samples-allGraphQLCases-client](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client) sample.
+This page is based on the [graphql-maven-plugin-samples-allGraphQLCases-server](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-server) sample.
 
 This sample can be executed, when the servers below are started. They are available in the maven plugin project:
 * The OAuth2 Authorization server is in the _graphql-maven-plugin-samples-OAuth-authorization-server_ module.
@@ -52,7 +52,7 @@ A sample query, to get an OAuth token:
 curl -u "clientId:secret" -X POST "http://localhost:8181/oauth/token?grant_type=client_credentials" --noproxy "*" -i
 ```
 
-Then, reuse the previous token in the next query:
+Then, reuse the __previous token__ in the next query:
 
 ```
 curl -i -X POST "http://localhost:8180/graphql" --noproxy "*" -H "Authorization: Bearer 8c8e4a5b-d903-4ed6-9738-6f7f364b87ec"
