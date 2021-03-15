@@ -1,5 +1,3 @@
-<!-- Creating a GraphQL Server -->
-
 <!--ts-->
 <!--te-->
 
