@@ -1,8 +1,7 @@
 <!-- Creating a GraphQL Server -->
 
-<!--ts-->
 <!--te-->
-
+<!--ts-->
 
 # GraphQL Maven Plugin (server mode usage)
 
