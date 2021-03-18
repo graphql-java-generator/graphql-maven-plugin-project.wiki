@@ -5,7 +5,7 @@
       * [How to configure the plugin](server_schema_personalization.md#how-to-configure-the-plugin)
       * [Java class (Entity) personalization](server_schema_personalization.md#java-class-entity-personalization)
 
-<!-- Added by: runner, at: Thu Mar 18 20:27:52 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:29:41 UTC 2021 -->
 
 <!--te-->
 
