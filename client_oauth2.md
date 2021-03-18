@@ -1,6 +1,17 @@
 !-- Accessing to an OAuth2 GraphQL server -->
 
 <!--ts-->
+   * [Accessing to an OAuth2 GraphQL server](client_oauth2.md#accessing-to-an-oauth2-graphql-server)
+   * [Note for Jersey users, and old users of the plugin (prior to 1.12)](client_oauth2.md#note-for-jersey-users-and-old-users-of-the-plugin-prior-to-112)
+   * [Sample](client_oauth2.md#sample)
+   * [The http error codes](client_oauth2.md#the-http-error-codes)
+   * [Some CURL command to check the OAuth configuration](client_oauth2.md#some-curl-command-to-check-the-oauth-configuration)
+   * [Enable the proper dependencies](client_oauth2.md#enable-the-proper-dependencies)
+   * [Configure OAuth2 on client side, with Spring Boot](client_oauth2.md#configure-oauth2-on-client-side-with-spring-boot)
+   * [Enable OAuth2 on client side, with Spring Boot](client_oauth2.md#enable-oauth2-on-client-side-with-spring-boot)
+
+<!-- Added by: runner, at: Thu Mar 18 20:27:46 UTC 2021 -->
+
 <!--te-->
 
 

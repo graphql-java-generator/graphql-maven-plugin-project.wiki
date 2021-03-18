@@ -1,5 +1,11 @@
 
 <!--ts-->
+   * [Subscription in server mode](server_subscription.md#subscription-in-server-mode)
+   * [A (big) java limitation](server_subscription.md#a-big-java-limitation)
+   * [Sample explanation](server_subscription.md#sample-explanation)
+
+<!-- Added by: runner, at: Thu Mar 18 20:27:52 UTC 2021 -->
+
 <!--te-->
 
 
