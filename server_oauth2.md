@@ -8,7 +8,7 @@
    * [Enable the proper dependencies](server_oauth2.md#enable-the-proper-dependencies)
    * [Configure OAuth2 on server side, with Spring Boot](server_oauth2.md#configure-oauth2-on-server-side-with-spring-boot)
 
-<!-- Added by: runner, at: Thu Mar 18 20:29:41 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:36:51 UTC 2021 -->
 
 <!--te-->
 

@@ -1,10 +1,10 @@
 <!--ts-->
    * [Plugin usage](Home.md#plugin-usage)
    * [Client mode](Home.md#client-mode)
-   * [Client mode](Home.md#client-mode-1)
+   * [Server mode](Home.md#server-mode)
    * [Projet internal](Home.md#projet-internal)
 
-<!-- Added by: runner, at: Thu Mar 18 20:29:39 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:36:48 UTC 2021 -->
 
 <!--te-->
 

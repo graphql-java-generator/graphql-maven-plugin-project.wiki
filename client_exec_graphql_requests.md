@@ -7,7 +7,7 @@
       * [Partial requests](client_exec_graphql_requests.md#partial-requests)
    * [Use direct queries](client_exec_graphql_requests.md#use-direct-queries)
 
-<!-- Added by: runner, at: Thu Mar 18 20:29:39 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:36:49 UTC 2021 -->
 
 <!--te-->
 

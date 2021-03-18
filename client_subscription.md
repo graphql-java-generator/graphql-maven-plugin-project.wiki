@@ -6,7 +6,7 @@
       * [Partial requests](client_subscription.md#partial-requests)
    * [Use direct queries](client_subscription.md#use-direct-queries)
 
-<!-- Added by: runner, at: Thu Mar 18 20:29:40 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:36:50 UTC 2021 -->
 
 <!--te-->
 

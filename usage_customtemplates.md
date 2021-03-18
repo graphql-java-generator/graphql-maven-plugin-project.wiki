@@ -3,10 +3,12 @@
 <!--ts-->
    * [Customizing code templates](usage_customtemplates.md#customizing-code-templates)
    * [templates param usage](usage_customtemplates.md#templates-param-usage)
+      * [Provide the custom template as a file within the current project](usage_customtemplates.md#provide-the-custom-template-as-a-file-within-the-current-project)
+      * [Provide the custom template within a provided jar](usage_customtemplates.md#provide-the-custom-template-within-a-provided-jar)
    * [Template IDs](usage_customtemplates.md#template-ids)
    * [Examples](usage_customtemplates.md#examples)
 
-<!-- Added by: runner, at: Thu Mar 18 20:29:42 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:36:52 UTC 2021 -->
 
 <!--te-->
 

@@ -6,7 +6,7 @@
       * [Introspection queries](client_introspection.md#introspection-queries)
    * [How the code is generated](client_introspection.md#how-the-code-is-generated)
 
-<!-- Added by: runner, at: Thu Mar 18 20:29:39 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:36:49 UTC 2021 -->
 
 <!--te-->
 

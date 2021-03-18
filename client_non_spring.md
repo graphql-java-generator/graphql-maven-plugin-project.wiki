@@ -10,7 +10,7 @@
       * [First build](client_non_spring.md#first-build)
    * [The minimal app](client_non_spring.md#the-minimal-app)
 
-<!-- Added by: runner, at: Thu Mar 18 20:29:39 UTC 2021 -->
+<!-- Added by: runner, at: Thu Mar 18 20:36:49 UTC 2021 -->
 
 <!--te-->
 
