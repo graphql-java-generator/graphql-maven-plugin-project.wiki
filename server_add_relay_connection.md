@@ -1,6 +1,13 @@
 <!-- Managing the Relay Connection capability (in server mode) -->
 
 <!--ts-->
+   * [Managing the Relay Connection capability (in server mode)](server_add_relay_connection.md#managing-the-relay-connection-capability-in-server-mode)
+   * [What does the plugin, to manage the Relay Connection capability](server_add_relay_connection.md#what-does-the-plugin-to-manage-the-relay-connection-capability)
+   * [Important note about the GraphQL schema (only when in server mode)](server_add_relay_connection.md#important-note-about-the-graphql-schema-only-when-in-server-mode)
+   * [Which tasks are executed by the plugin?](server_add_relay_connection.md#which-tasks-are-executed-by-the-plugin)
+
+<!-- Added by: runner, at: Thu Mar 18 20:29:41 UTC 2021 -->
+
 <!--te-->
 
 

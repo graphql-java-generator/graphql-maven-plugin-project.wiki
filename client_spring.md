@@ -1,6 +1,24 @@
 <!-- Creating a first client app (using Spring) -->
 
 <!--ts-->
+   * [Creating a Spring client app](client_spring.md#creating-a-spring-client-app)
+   * [Tutorials](client_spring.md#tutorials)
+   * [Summary](client_spring.md#summary)
+   * [What does the plugin generate?](client_spring.md#what-does-the-plugin-generate)
+   * [Creating a GraphQL Spring client app](client_spring.md#creating-a-graphql-spring-client-app)
+      * [Maven or Gradle configuration](client_spring.md#maven-or-gradle-configuration)
+      * [First build](client_spring.md#first-build)
+   * [The Spring conf](client_spring.md#the-spring-conf)
+   * [The minimal Spring app](client_spring.md#the-minimal-spring-app)
+   * [Creating a Spring 'GraphQL requests' bean](client_spring.md#creating-a-spring-graphql-requests-bean)
+      * [The idea](client_spring.md#the-idea)
+      * [The interface](client_spring.md#the-interface)
+      * [The Spring bean](client_spring.md#the-spring-bean)
+      * [The use of this bean](client_spring.md#the-use-of-this-bean)
+   * [How does it work? (GraphQL autoconfiguration, and specific Spring beans)](client_spring.md#how-does-it-work-graphql-autoconfiguration-and-specific-spring-beans)
+
+<!-- Added by: runner, at: Thu Mar 18 20:29:40 UTC 2021 -->
+
 <!--te-->
 
 

@@ -1,6 +1,13 @@
 <!-- Client app personalization-->
 
 <!--ts-->
+   * [Client app personalization](client_personalization.md#client-app-personalization)
+   * [[Spring app] provide Spring beans](client_personalization.md#spring-app-provide-spring-beans)
+   * [[Deprecated] Use a preconfigured Jersey client](client_personalization.md#deprecated-use-a-preconfigured-jersey-client)
+   * [Use your own code templates](client_personalization.md#use-your-own-code-templates)
+
+<!-- Added by: runner, at: Thu Mar 18 20:29:40 UTC 2021 -->
+
 <!--te-->
 
 

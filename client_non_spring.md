@@ -1,6 +1,17 @@
 <!-- Creating a first client app (standard, non Spring) -->
 
 <!--ts-->
+   * [Introduction](client_non_spring.md#introduction)
+   * [Tutorials](client_non_spring.md#tutorials)
+   * [Summary](client_non_spring.md#summary)
+   * [What does the plugin generate?](client_non_spring.md#what-does-the-plugin-generate)
+   * [Creating a GraphQL client app](client_non_spring.md#creating-a-graphql-client-app)
+      * [Maven or Gradle configuration](client_non_spring.md#maven-or-gradle-configuration)
+      * [First build](client_non_spring.md#first-build)
+   * [The minimal app](client_non_spring.md#the-minimal-app)
+
+<!-- Added by: runner, at: Thu Mar 18 20:29:39 UTC 2021 -->
+
 <!--te-->
 
 

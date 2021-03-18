@@ -1,6 +1,13 @@
 <!-- GraphQL Maven Plugin (Code templates customization) -->
 
 <!--ts-->
+   * [Customizing code templates](usage_customtemplates.md#customizing-code-templates)
+   * [templates param usage](usage_customtemplates.md#templates-param-usage)
+   * [Template IDs](usage_customtemplates.md#template-ids)
+   * [Examples](usage_customtemplates.md#examples)
+
+<!-- Added by: runner, at: Thu Mar 18 20:29:42 UTC 2021 -->
+
 <!--te-->
 
 # Customizing code templates

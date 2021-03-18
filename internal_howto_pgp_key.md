@@ -1,4 +1,11 @@
 <!--ts-->
+   * [HowTo manage PGP keys](internal_howto_pgp_key.md#howto-manage-pgp-keys)
+      * [Install PGP (windows)](internal_howto_pgp_key.md#install-pgp-windows)
+      * [Create and check the key](internal_howto_pgp_key.md#create-and-check-the-key)
+      * [Publish the key](internal_howto_pgp_key.md#publish-the-key)
+
+<!-- Added by: runner, at: Thu Mar 18 20:29:41 UTC 2021 -->
+
 <!--te-->
 
 # HowTo manage PGP keys
