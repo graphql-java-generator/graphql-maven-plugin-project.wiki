@@ -1,13 +1,13 @@
 <!--ts-->
-   * [Introduction](internal_howto_release.md#introduction)
-   * [Before publishing:](internal_howto_release.md#before-publishing)
-   * [HowTo release the Maven Plugin](internal_howto_release.md#howto-release-the-maven-plugin)
-   * [How to release the Gradle Plugin](internal_howto_release.md#how-to-release-the-gradle-plugin)
-   * [HowTo publish the site](internal_howto_release.md#howto-publish-the-site)
-      * [Configuring the domain name](internal_howto_release.md#configuring-the-domain-name)
-      * [Generating the site](internal_howto_release.md#generating-the-site)
+   * [Introduction](#introduction)
+   * [Before publishing:](#before-publishing)
+   * [HowTo release the Maven Plugin](#howto-release-the-maven-plugin)
+   * [How to release the Gradle Plugin](#how-to-release-the-gradle-plugin)
+   * [HowTo publish the site](#howto-publish-the-site)
+      * [Configuring the domain name](#configuring-the-domain-name)
+      * [Generating the site](#generating-the-site)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:51 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:34 UTC 2021 -->
 
 <!--te-->
 

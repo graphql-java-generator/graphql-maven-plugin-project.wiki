@@ -1,12 +1,12 @@
 <!-- Subscription in client mode -->
 
 <!--ts-->
-   * [Subscription in client mode](client_subscription.md#subscription-in-client-mode)
-   * [How to use subscriptions with the plugin?](client_subscription.md#how-to-use-subscriptions-with-the-plugin)
-      * [Partial requests](client_subscription.md#partial-requests)
-   * [Use direct queries](client_subscription.md#use-direct-queries)
+   * [Subscription in client mode](#subscription-in-client-mode)
+   * [How to use subscriptions with the plugin?](#how-to-use-subscriptions-with-the-plugin)
+      * [Partial requests](#partial-requests)
+   * [Use direct queries](#use-direct-queries)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:50 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:34 UTC 2021 -->
 
 <!--te-->
 

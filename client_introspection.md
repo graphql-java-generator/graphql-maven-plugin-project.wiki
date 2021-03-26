@@ -1,12 +1,12 @@
 <!-- GraphQL Maven Plugin (introspection) -->
 
 <!--ts-->
-   * [Use GraphQL introspection with the GraphQL client mode](client_introspection.md#use-graphql-introspection-with-the-graphql-client-mode)
-   * [__typename in GraphQL types](client_introspection.md#__typename-in-graphql-types)
-      * [Introspection queries](client_introspection.md#introspection-queries)
-   * [How the code is generated](client_introspection.md#how-the-code-is-generated)
+   * [Use GraphQL introspection with the GraphQL client mode](#use-graphql-introspection-with-the-graphql-client-mode)
+   * [__typename in GraphQL types](#__typename-in-graphql-types)
+      * [Introspection queries](#introspection-queries)
+   * [How the code is generated](#how-the-code-is-generated)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:49 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:33 UTC 2021 -->
 
 <!--te-->
 

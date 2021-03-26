@@ -1,11 +1,11 @@
 <!--ts-->
-   * [Schema Personalization (for server mode)](server_schema_personalization.md#schema-personalization-for-server-mode)
-      * [Presentation](server_schema_personalization.md#presentation)
-      * [Principle](server_schema_personalization.md#principle)
-      * [How to configure the plugin](server_schema_personalization.md#how-to-configure-the-plugin)
-      * [Java class (Entity) personalization](server_schema_personalization.md#java-class-entity-personalization)
+   * [Schema Personalization (for server mode)](#schema-personalization-for-server-mode)
+      * [Presentation](#presentation)
+      * [Principle](#principle)
+      * [How to configure the plugin](#how-to-configure-the-plugin)
+      * [Java class (Entity) personalization](#java-class-entity-personalization)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:51 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:35 UTC 2021 -->
 
 <!--te-->
 

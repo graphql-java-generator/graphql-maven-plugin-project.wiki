@@ -1,15 +1,15 @@
 <!-- GraphQL Maven Plugin (HowTo Build the project) -->
 
 <!--ts-->
-   * [How-to build the project](internal_howto_build.md#how-to-build-the-project)
-   * [Project organization](internal_howto_build.md#project-organization)
-   * [HowTo compile](internal_howto_build.md#howto-compile)
-      * [Lombok](internal_howto_build.md#lombok)
-      * [Compile the samples](internal_howto_build.md#compile-the-samples)
-   * [Help for debugging](internal_howto_build.md#help-for-debugging)
-      * [View server output](internal_howto_build.md#view-server-output)
+   * [How-to build the project](#how-to-build-the-project)
+   * [Project organization](#project-organization)
+   * [HowTo compile](#howto-compile)
+      * [Lombok](#lombok)
+      * [Compile the samples](#compile-the-samples)
+   * [Help for debugging](#help-for-debugging)
+      * [View server output](#view-server-output)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:50 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:34 UTC 2021 -->
 
 <!--te-->
 

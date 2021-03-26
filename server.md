@@ -1,10 +1,10 @@
 <!--ts-->
-   * [GraphQL Maven Plugin (server mode usage)](server.md#graphql-maven-plugin-server-mode-usage)
-   * [A war or a Spring Boot application](server.md#a-war-or-a-spring-boot-application)
-   * [The exposed URL](server.md#the-exposed-url)
-   * [The pom.xml file](server.md#the-pomxml-file)
+   * [GraphQL Maven Plugin (server mode usage)](#graphql-maven-plugin-server-mode-usage)
+   * [A war or a Spring Boot application](#a-war-or-a-spring-boot-application)
+   * [The exposed URL](#the-exposed-url)
+   * [The pom.xml file](#the-pomxml-file)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:51 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:34 UTC 2021 -->
 
 <!--te-->
 

@@ -1,13 +1,14 @@
 <!-- GraphQL Maven and Gradle Plugin (client mode, old way: Jersey) -->
 
 <!--ts-->
-   * [Client mode usage description](client_exec_graphql_requests.md#client-mode-usage-description)
-   * [Full requests versus Partial requests](client_exec_graphql_requests.md#full-requests-versus-partial-requests)
-      * [Full requests](client_exec_graphql_requests.md#full-requests)
-      * [Partial requests](client_exec_graphql_requests.md#partial-requests)
-   * [Use direct queries](client_exec_graphql_requests.md#use-direct-queries)
+   * [Client mode usage description](#client-mode-usage-description)
+   * [Full requests versus Partial requests](#full-requests-versus-partial-requests)
+      * [Full requests](#full-requests)
+      * [Partial requests](#partial-requests)
+   * [Use direct queries](#use-direct-queries)
+   * [HowTo retrieve the <em>extensions</em> GraphQL response field](#howto-retrieve-the-extensions-graphql-response-field)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:49 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:33 UTC 2021 -->
 
 <!--te-->
 

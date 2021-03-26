@@ -1,11 +1,11 @@
 <!-- GraphQL Maven Plugin (HowTo Contribute) -->
 
 <!--ts-->
-   * [How-to contribute](internal_howto_contribute.md#how-to-contribute)
-   * [Build the project](internal_howto_contribute.md#build-the-project)
-   * [Respect the code format](internal_howto_contribute.md#respect-the-code-format)
+   * [How-to contribute](#how-to-contribute)
+   * [Build the project](#build-the-project)
+   * [Respect the code format](#respect-the-code-format)
 
-<!-- Added by: runner, at: Thu Mar 18 20:36:50 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:29:34 UTC 2021 -->
 
 <!--te-->
 
