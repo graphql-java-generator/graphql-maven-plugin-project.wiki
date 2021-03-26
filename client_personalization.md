@@ -6,7 +6,7 @@
    * [[Deprecated] Use a preconfigured Jersey client](#deprecated-use-a-preconfigured-jersey-client)
    * [Use your own code templates](#use-your-own-code-templates)
 
-<!-- Added by: runner, at: Fri Mar 26 21:29:33 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:33:05 UTC 2021 -->
 
 <!--te-->
 

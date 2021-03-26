@@ -10,7 +10,7 @@
    * [Configure OAuth2 on client side, with Spring Boot](#configure-oauth2-on-client-side-with-spring-boot)
    * [Enable OAuth2 on client side, with Spring Boot](#enable-oauth2-on-client-side-with-spring-boot)
 
-<!-- Added by: runner, at: Fri Mar 26 21:29:33 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:33:05 UTC 2021 -->
 
 <!--te-->
 

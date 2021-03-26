@@ -9,7 +9,7 @@
       * [Use a Custom Scalar implemented by an external library](#use-a-custom-scalar-implemented-by-an-external-library)
    * [Configure the pom, to indicate your Custom Scalar(s)](#configure-the-pom-to-indicate-your-custom-scalars)
 
-<!-- Added by: runner, at: Fri Mar 26 21:29:35 UTC 2021 -->
+<!-- Added by: runner, at: Fri Mar 26 21:33:07 UTC 2021 -->
 
 <!--te-->
 
