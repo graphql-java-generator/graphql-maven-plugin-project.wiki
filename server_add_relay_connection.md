@@ -6,7 +6,7 @@
    * [Important note about the GraphQL schema (only when in server mode)](#important-note-about-the-graphql-schema-only-when-in-server-mode)
    * [Which tasks are executed by the plugin?](#which-tasks-are-executed-by-the-plugin)
 
-<!-- Added by: runner, at: Fri Mar 26 21:33:06 UTC 2021 -->
+
 
 <!--te-->
 

@@ -17,7 +17,7 @@
       * [The use of this bean](#the-use-of-this-bean)
    * [How does it work? (GraphQL autoconfiguration, and specific Spring beans)](#how-does-it-work-graphql-autoconfiguration-and-specific-spring-beans)
 
-<!-- Added by: runner, at: Fri Mar 26 21:33:06 UTC 2021 -->
+
 
 <!--te-->
 
