@@ -40,7 +40,7 @@ To do this, you provide the path of the file, relative to the project or module 
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>${lastReleasedVersion}</version>
+			<version>1.12.5</version>
 
 			<executions>
 				<execution>
@@ -77,7 +77,7 @@ Here there's an example of plugin configuration to use customized templates
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>${lastReleasedVersion}</version>
+			<version>1.12.5</version>
 
 			<executions>
 				<execution>
