@@ -9,6 +9,8 @@
 <!--te-->
 
 
+***
+
 # Plugin usage
 
 [README](https://github.com/graphql-java-generator/graphql-maven-plugin-project/)
@@ -21,6 +23,7 @@
 
 <!-- [[FAQ (for both client and server mode)|usage_faq]] -->
 
+***
 # Client mode
 
 [[Creating a first app (spring)|client_spring]]
@@ -43,8 +46,9 @@
 
 [[How to personalize the client app|client_personalization]]
 
-<!-- [[FAQ (client mode)|client_faq]] -->
+[[FAQ (client mode)|client_faq]]
 
+***
 # Server mode
 
 [[Server usage|server]]
@@ -59,6 +63,9 @@
 
 [[Howto personalize the generated code|server_schema_personalization]]
 
+[[FAQ (server mode)|server_faq]]
+
+***
 # Projet internal
 
 [[How to build?|internal_howto_build]]
