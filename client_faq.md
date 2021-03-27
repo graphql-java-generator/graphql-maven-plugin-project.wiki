@@ -1,4 +1,36 @@
 
+# Configuring the GraphQL client
+
+## Define the GraphQL server URL
+
+The way to define the GraphQL server endpoint varies, depending on the kind of app you uses:
+
+For Spring app, you'll update the `application.properties` or `application.yml` file, for instance:
+
+```
+graphql.endpoint.url = http://localhost:8180/my/updated/graphql/path
+```
+
+For non Spring app, you'll define the GraphQL server endpoint with one of these ways:
+* Call the static `com.graphql_java_generator.client.request.AbstractGraphQLRequest.setStaticConfiguration(GraphQLConfiguration)` method, directly, or through `GraphQLRequest` that you've got from the query, mutation or subscription class (see the [[Execute GraphQL Requests page|client_exec_graphql_requests]] for more info on getting a `GraphQLRequest`.
+    * As this method is static, this configuration is then available for all your `GraphQLRequest`s. This is nice if you attack only one GraphQL server.
+* Call the `setInstanceConfiguration(GraphQLConfiguration)` method of your `GraphQLRequest` that you've got from the query, mutation or subscription class (see the [[Execute GraphQL Requests page|client_exec_graphql_requests]] for more info on getting a `GraphQLRequest`.
+    * This allows to define various configuration, depending on your `GraphQLRequest`s, including calling several GraphQL servers.
+* Create your query, mutation or subscription executor instance, from the generated code. For instance, if your GraphQL schema defines a QueryType, you can create an instance of it like this: `QueryTypeExecutor executor = new QueryTypeExecutor("https://your.server.com/your/graphql/path");`
+
+
+
+## Connect to an OAuth2 protected server
+
+You'll find all the info on the [[OAuth2 client page|client_oauth2]]
+
+## Change the generated code (custom templates)
+
+The generated code is created from Velocity templates. You can override any of these templates, according to your needs.
+
+You'll find the needed info on the [[Custom Templates page|usage_customtemplates]].
+
+
 # Questions about GraphQL request execution
 
 
