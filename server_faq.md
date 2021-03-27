@@ -1,3 +1,5 @@
+<!--ts-->
+<!--te-->
 
 # Questions about the server configuration
 
@@ -34,3 +36,163 @@ You can find a sample, with the [[OAuth2 configuration|server_oauth2]], that inc
 The generated code is created from Velocity templates. You can override any of these templates, according to your needs.
 
 You'll find the needed info on the [[Custom Templates page|usage_customtemplates]].
+
+## Override the type wiring and/or the DataFetcher definitions
+
+A key point of the GraphQL server behavior is the link between the GraphQL schema and the server code. This link is defined in the type wiring, and this type wiring is coded in the generated `GraphQLWiring` class.
+In this class, you'll find the `buildWiring()` method, that defines the wiring for each type, custom scalar, interface and union defined in the GraphQL schema. The wiring for each is defined in a dedicated method, as you can see in the below extract of this generated code:
+
+```java
+@Component
+public class GraphQLWiring {
+
+	@Autowired
+	protected GraphQLDataFetchers graphQLDataFetchers;
+
+	protected RuntimeWiring buildWiring() {
+		return RuntimeWiring.newRuntimeWiring()
+			//
+			// Wiring every custom scalar definitions
+			.scalar(com.graphql_java_generator.customscalars.GraphQLScalarTypeDate.Date)
+...
+			// Wiring every GraphQL type
+			.type("MyQueryType", typeWiring -> addWiringForMyQueryType(typeWiring))
+			.type("AnotherMutationType", typeWiring -> addWiringForAnotherMutationType(typeWiring))
+			.type("TheSubscriptionType", typeWiring -> addWiringForTheSubscriptionType(typeWiring))
+			.type("AllFieldCases", typeWiring -> addWiringForAllFieldCases(typeWiring))
+...
+			.build();
+	} // buildWiring()
+
+
+	// Declares a DataFetcher for each 
+	protected TypeRuntimeWiring.Builder addWiringForMyQueryType(TypeRuntimeWiring.Builder typeWiring) {
+		typeWiring.dataFetcher("withoutParameters", graphQLDataFetchers.dataFetchersDelegateMyQueryTypeWithoutParameters());
+		typeWiring.dataFetcher("withOneOptionalParam", graphQLDataFetchers.dataFetchersDelegateMyQueryTypeWithOneOptionalParam());
+...
+		return typeWiring;
+	}
+...
+}
+```
+
+Since version 1.12.4, you can override:
+1. The whole wiring (by overriding the `buildWiring()`) method of the `GraphQLWiring` class
+2. The wiring for one type, by overriding one of the `addWiringForXxxx(TypeRuntimeWiring.Builder)` method of the `GraphQLWiring` class (where Xxx is the name for the GraphQL object)
+3. The dataFetcher for one field of one object, by overriding just one method `GraphQLDataFetchers``class (see below)
+
+For points 1 and 2, see just below.
+For point 3, see in the paragraph below (_Override the DataFetchers_)
+
+To override the `GraphQLWiring` class, you'll just have to define a Spring Component, that inherits from the `GraphQLWiring` class. To do this:
+* Create a class in the package where the GraphQL classes is declared, or one of its subpackages, so that Spring can find it
+    * It's the package you declare in the _packageName_ plugin parameter of your pom or build.gradle file. If you didn't declare this, the package is the default one, that is: _com.generated.graphql_
+* Give it another name, like `CustomGraphQLWiring`
+* Make it inherit from the `GraphQLWiring` class. This is mandatory, so that it is recognized and used. This also allows you to benefit from the generated code. You may then override only part of the wiring.
+* Mark it as Spring bean, with the `@Component` Spring annotation
+* Mark it with the `@Primary` annotation, so that it overrides the one defined in the generated code
+
+Here is a sample, extracted from the provided [Forum sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server). This sample overrides the `GraphQLWiring` class, with the [CustomGraphQLWiring](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/CustomGraphQLWiring.java). 
+
+Here is the content of this class:
+
+```java
+@Component
+@Primary
+public class CustomGraphQLWiring extends GraphQLWiring {
+
+	@Override
+	protected TypeRuntimeWiring.Builder addWiringForSubscriptionType(TypeRuntimeWiring.Builder typeWiring) {
+		typeWiring.dataFetcher("subscribeToNewPost",
+				graphQLDataFetchers.dataFetchersDelegateSubscriptionTypeSubscribeToNewPost());
+		return typeWiring;
+	}
+
+}
+```
+
+
+## Override the DataFetchers (= change the way the data is fetched for one field of one object)
+
+As defined on [this page](https://www.graphql-java.com/documentation/master/data-fetching/), graphql-java uses data fetchers (also named resolvers) to fetch data. There is one data fetcher:
+* For each field of your query, mutation and subscription classes
+* For each field of your GraphQL type or interface that is not a scalar.
+
+As specified in the [[server page|server]], it's up to you to implement these data fetchers. So the generated code generates interfaces named `DataFetcherDelegate`, that define the expected method for each data fetcher, that you should implement. This should work for most GraphQL server implementations.
+
+But it may happen that you're not happy with these methods.
+
+So, since version 1.12.4, all the data fetchers for your server are defined in the generated `GraphQLDataFetchers` class. You can override this class, and provide an alternate data fetcher for any data fetcher.
+
+To override the `GraphQLDataFetchers` class, you'll just have to define a Spring Component, that inherits from the `GraphQLWiring` class. To do this:
+* Create a class in the package where the GraphQL classes is declared, or one of its subpackages, so that Spring can find it
+    * It's the package you declare in the _packageName_ plugin parameter of your pom or build.gradle file. If you didn't declare this, the package is the default one, that is: _com.generated.graphql_
+* Give it another name, like _CustomGraphQLDataFetchers_
+* Make it inherit from the `GraphQLDataFetchers` class. This is mandatory, so that it is recognized and used. This also allows you to benefit from the generated code. You may then override only part of the wiring.
+* Mark it as Spring bean, with the `@Component` Spring annotation
+* Mark it with the `@Primary` annotation, so that it overrides the one defined in the generated code
+
+Here is a sample, extracted from the provided [Forum sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server). This sample overrides the `GraphQLDataFetchers` class, with the [CustomGraphQLDataFetchers](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/CustomGraphQLDataFetchers.java). 
+
+Here is the content of this class:
+
+```java
+@Component("overridenGraphQLDataFetchers")
+@Primary
+public class CustomGraphQLDataFetchers extends org.forum.server.graphql.GraphQLDataFetchers {
+
+	@Override
+	public DataFetcher<Board> dataFetchersDelegateMutationTypeCreateBoard() {
+		return dataFetchingEnvironment -> {
+			String name = (String) graphqlUtils.getArgument(dataFetchingEnvironment.getArgument("name"),
+					"${argument.type.graphQLTypeSimpleName}", "java.lang.Long", String.class);
+			Boolean publiclyAvailable = (Boolean) graphqlUtils.getArgument(
+					dataFetchingEnvironment.getArgument("publiclyAvailable"), "${argument.type.graphQLTypeSimpleName}",
+					"java.lang.Long", Boolean.class);
+
+			Board ret = null;
+			try {
+				// HERE IS WHAT's CHANGED IN THIS OVERRIDEN VERSION:
+				// We add " (Overridden DataFetcher)" to the name
+				ret = dataFetchersDelegateMutationType.createBoard(dataFetchingEnvironment,
+						name + " (Overridden DataFetcher)", publiclyAvailable);
+			} catch (NoSuchElementException e) {
+				// There was no items in the Optional
+			}
+
+			if (ret != null)
+				logger.debug("createBoard (Overridden DataFetcher): 1 result found");
+			else
+				logger.debug("createBoard (Overridden DataFetcher): no result found");
+
+			return ret;
+		};
+	}
+}
+```
+
+## HowTo provide your GraphQL ExecutionInputCustomizer, ExecutionResultHandler, GraphQLInvocation, GraphQLController and JacksonJsonSerializer
+
+The plugin uses a clone of the [graphql-java-spring project](https://github.com/graphql-java/graphql-java-spring). We provided PR for this project, but as it seems to not be maintained, we cloned it into the plugin project, until the PR are accepted and a new version is published.
+
+As defined in the graphql-java-spring project, you can override the main GraphQL component, that is:
+* [DefaultExecutionInputCustomizer](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/DefaultExecutionInputCustomizer.java) implements the `customizeExecutionInput(ExecutionInput, WebRequest)`method
+* [DefaultExecutionResultHandler](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/DefaultExecutionResultHandler.java) implements the `handleExecutionResult(CompletableFuture<ExecutionResult>)` method
+* [DefaultGraphQLInvocation](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/DefaultGraphQLInvocation.java) implements the `invoke(GraphQLInvocationData, WebRequest)` method.
+    * To override this one, you'll have to use a different method, see below
+* [GraphQLController](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/GraphQLController.java) is the Spring Controller that receives the GET and POST requests, that is: the queries and mutations.
+    * Note: the subscriptions are managed by the generated `WebSocketHandler`
+* [JacksonJsonSerializer](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/JacksonJsonSerializer.java) manages the json serialization and deserialization
+
+To replace any of these implementation (out of the `DefaultGraphQLInvocation` one), you just have to provide a Spring Bean that implements the same interface, like this:
+* Create a class in the package where the GraphQL classes is declared, or one of its subpackages, so that Spring can find it
+    * It's the package you declare in the _packageName_ plugin parameter of your pom or build.gradle file. If you didn't declare this, the package is the default one, that is: _com.generated.graphql_
+* Give it another name, like _CustomXxxx_
+* Make it implement the interface of the component you want to override (or inherit from it)
+* Mark it as Spring bean, with the `@Component` Spring annotation
+* Mark it with the `@Primary` annotation, so that it overrides the one defined in the generated code
+
+The `DefaultGraphQLInvocation` is already overridden by the plugin. The way to override it depends on the plugin's version:
+* Until 1.13, you have to use [[custom templates|usage_customtemplates]] to change the generated code.
+* Starting from 1.13.1, the `DefaultGraphQLInvocation` is no more overridden by the plugin, so you can override it as the other Spring components, by using the method described here above.
+

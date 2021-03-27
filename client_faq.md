@@ -1,3 +1,6 @@
+<!--ts-->
+<!--te-->
+
 
 # Configuring the GraphQL client
 
