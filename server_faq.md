@@ -191,20 +191,15 @@ As defined in the graphql-java-spring project, you can override the main GraphQL
 * [DefaultExecutionInputCustomizer](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/DefaultExecutionInputCustomizer.java) implements the `customizeExecutionInput(ExecutionInput, WebRequest)`method
 * [DefaultExecutionResultHandler](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/DefaultExecutionResultHandler.java) implements the `handleExecutionResult(CompletableFuture<ExecutionResult>)` method
 * [DefaultGraphQLInvocation](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/DefaultGraphQLInvocation.java) implements the `invoke(GraphQLInvocationData, WebRequest)` method.
-    * To override this one, you'll have to use a different method, see below
 * [GraphQLController](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/GraphQLController.java) is the Spring Controller that receives the GET and POST requests, that is: the queries and mutations.
     * Note: the subscriptions are managed by the generated `WebSocketHandler`
 * [JacksonJsonSerializer](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-spring-mvc/src/main/java/graphql/spring/web/servlet/components/JacksonJsonSerializer.java) manages the json serialization and deserialization
 
-To replace any of these implementation (out of the `DefaultGraphQLInvocation` one), you just have to provide a Spring Bean that implements the same interface, like this:
+To replace any of these implementations, you just have to provide a Spring Bean that implements the same interface, like this:
 * Create a class in the package where the GraphQL classes is declared, or one of its subpackages, so that Spring can find it
     * It's the package you declare in the _packageName_ plugin parameter of your pom or build.gradle file. If you didn't declare this, the package is the default one, that is: _com.generated.graphql_
-* Give it another name, like _CustomXxxx_
+* Give it another name, like _CustomXxxx_, where _Xxx_ is the name of the interface you implement
 * Make it implement the interface of the component you want to override (or inherit from it)
 * Mark it as Spring bean, with the `@Component` Spring annotation
 * Mark it with the `@Primary` annotation, so that it overrides the one defined in the generated code
-
-The `DefaultGraphQLInvocation` is already overridden by the plugin. The way to override it depends on the plugin's version:
-* Until 1.13, you have to use [[custom templates|usage_customtemplates]] to change the generated code.
-* Starting from 1.13.1, the `DefaultGraphQLInvocation` is no more overridden by the plugin, so you can override it as the other Spring components, by using the method described here above.
 
