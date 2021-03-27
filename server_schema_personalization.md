@@ -69,7 +69,7 @@ Then you declare where to find this json file in the pom file, by using the __sc
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>1.12.5</version>
+				<version>1.13</version>
 				<executions>
 					<execution>
 						<goals>
