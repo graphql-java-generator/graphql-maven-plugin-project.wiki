@@ -1,4 +1,14 @@
 <!--ts-->
+   * [Configuring the GraphQL client](#configuring-the-graphql-client)
+      * [Define the GraphQL server URL](#define-the-graphql-server-url)
+      * [Connect to an OAuth2 protected server](#connect-to-an-oauth2-protected-server)
+      * [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
+   * [Questions about GraphQL request execution](#questions-about-graphql-request-execution)
+      * [HowTo retrieve the <em>extensions</em> GraphQL response field](#howto-retrieve-the-extensions-graphql-response-field)
+      * [Execution of a request with all parameters set in the String request](#execution-of-a-request-with-all-parameters-set-in-the-string-request)
+
+
+
 <!--te-->
 
 
