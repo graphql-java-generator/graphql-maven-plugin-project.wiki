@@ -4,8 +4,10 @@
       * [Connect to an OAuth2 protected server](#connect-to-an-oauth2-protected-server)
       * [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
    * [Questions about GraphQL request execution](#questions-about-graphql-request-execution)
-      * [HowTo retrieve the <em>extensions</em> GraphQL response field](#howto-retrieve-the-extensions-graphql-response-field)
-      * [Execution of a request with all parameters set in the String request](#execution-of-a-request-with-all-parameters-set-in-the-string-request)
+      * [What's the difference between <em>GraphQL variables</em> and <em>bind parameter</em>?](#whats-the-difference-between-graphql-variables-and-bind-parameter)
+      * [HowTo retrieve the <em>extensions</em> GraphQL response field?](#howto-retrieve-the-extensions-graphql-response-field)
+      * [How to execute a query/mutation which returns a scalar?](#how-to-execute-a-querymutation-which-returns-a-scalar)
+      * [How to execute a request with all parameters set in the String request?](#how-to-execute-a-request-with-all-parameters-set-in-the-string-request)
 
 
 

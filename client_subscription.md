@@ -3,6 +3,7 @@
 <!--ts-->
    * [Subscription in client mode](#subscription-in-client-mode)
    * [How to use subscriptions with the plugin?](#how-to-use-subscriptions-with-the-plugin)
+      * [Full requests](#full-requests)
       * [Partial requests](#partial-requests)
    * [Use direct queries](#use-direct-queries)
 
