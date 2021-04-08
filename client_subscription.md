@@ -15,13 +15,13 @@
 
 The client mode makes it easy for a Java GraphQL client-side application, to execute subscriptions against a GraphQL server. The graphql-maven-plugin generates all the necessary code, so that a Java application can call a GraphQL server by simply calling the relevant Java method.
 
-The subscription works only with __Partial Request__ , as a Callback class must be given for each Subscription. You'll find the difference between Full and Partial requests on the [[client page|client_exec_graphql_requests]].
+Since v1.14, subscriptions work with both __Partial Request__ and __Full Requests__. You'll find the differences between Full and Partial requests on the [[client page|client_exec_graphql_requests]].
 
 As for queries and mutations, subscription can be executed in two ways:
 * The __direct execution__: you call the generated method with the GraphQL request (partial or full), and you receive the result into Java objects. This is simpler, but slower: for technical reasons, the plugin has two analyze the content of the request. 
   	* As Subscription is usually executed once, the direct execution is the recommended way to execute subscriptions.
 * The __prepared execution__: 
-    * A GraphQLRequest object is created by the application, if possible at application startup. This allows to analyze the request only once. And it avoids errors during the app execution, as all the GraphQL requests have been checked at startup.
+    * A `GraphQLRequest` object is created by the application, if possible at application startup. This allows to analyze the request only once. And it avoids errors during the app execution, as all the GraphQL requests have been checked at startup.
     * Each GraphQL request execution is executed from this object. 
 
 Both kinds of requests, and both modes of execution allows to use bind parameters into your query definitions.  
@@ -34,9 +34,47 @@ First, you'll have to create or get your GraphQL schema. The GraphQL plugin expe
 Then, add the plugin to your Maven POM file, as described in the [[client page|client_exec_graphql_requests]].
 
 
-## Partial requests
+## Full requests
 
-Full request don't allow Subscription execution. So only Partial requests are described here.
+Since v1.14, you can execute subscriptions with full requests. The main advantage is that it allows you to use GraphQL variables.
+
+Here is a sample:
+
+```java
+@Component
+public class SubscriptionRequests {
+
+	@Autowired
+	SubscriptionTypeExecutor subscriptionTypeExecutor;
+	
+	GraphQLRequest subscriptionRequest;
+	
+	// Let's prepare the request, once the bean is ready (and the autowired attributes have been set by Spring)
+	@PostConstruct
+	public void init() {
+		subscriptionRequest = subscriptionTypeExecutor.getGraphQLRequest(
+				"subscription sub($boardNameParam: String!) {subscribeToNewPost(boardName: $boardNameParam){}}");
+				getSubscribeToNewPostGraphQLRequest("{id date author publiclyAvailable title content}");
+	}
+
+	public SubscriptionClient execSubscription(SubscriptionCallback<Post> callback, String boardName)
+			throws GraphQLRequestPreparationException, GraphQLRequestExecutionException, IOException {
+		
+		// Execution of the full request, with one GraphQL Variable: boardNameParam (as defined in the above query)
+		// Then you can provide the list of parameters, by pair: the parameter's name then its value, here: "boardNameParam", boardName
+		return subscriptionRequest.execSubscription(callback, Post.class, "boardNameParam", boardName);
+	}
+}
+```
+
+The `callback` is an instance of `[SubscriptionCallback<Post>](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-runtime/src/main/java/com/graphql_java_generator/client/SubscriptionCallback.java)`. This callback will receive all the notifications for this subscription, especially:
+
+* `onMessage(T t)`, will be called for each received message from the subscription. In our sample, T is a `Post`
+* `onClose(int statusCode, String reason)` when the subscription is closed
+* `onError(Throwable cause)` when an error occurs
+
+
+## Partial requests
 
 In each query/mutation/subscription class, the plugin also generates _Xxxx_ and _XxxxWithBindValues_ methods, where _Xxxx_ is successively each query/mutation/subscription defined in this query/mutation/subscription object.
 
@@ -47,40 +85,33 @@ In these methods:
     * This interface has only one method: _unsubscribe()_, which allows to unsubscribe from this subscribed subscription. This frees resources on both the client and the server, and the network of course. 
 
 Below is a sample of the client code:
-  
-```
-SubscriptionTypeExecutor subscriptionExecutor;
-GraphQLRequest subscriptionRequest;
-SubscriptionClient client;
 
-void setup() {
-		// Instantiate a Subscription executor, with the relevant GraphQL endpoint.
-		// The classname of the Subscription is the type name, as defined in the GraphQL schema 
-		subscriptionExecutor = new SubscriptionTypeExecutor("http://localhost:8180/graphql/subscription");
-				
-		// Create the GraphQL request
-		// The expected notifications are Post, with these fields: {id date author publiclyAvailable title content}
-		// As author is an object without fields defined, all its fields will be returned
-		subscriptionRequest = subscriptionExecutor
-				.getSubscribeToNewPostGraphQLRequest("{id date author publiclyAvailable title content}");
-}
 
-void subscribe() {
-	// We create the callback that'll receive the notifications. 
-	// It must be an instance of SubscriptionCallback<Post>, as this subscription returns a Post 
-	PostSubscriptionCallback<Post> postSubscriptionCallback = new PostSubscriptionCallback<>();
+```java
+@Component
+public class SubscriptionRequests {
+
+	@Autowired
+	SubscriptionTypeExecutor subscriptionTypeExecutor;
 	
-	// The subscription request accepts one parameter. If you don't want to provide it, you can give it the null value
-	client = subscriptionExecutor.subscribeToNewPost(subscriptionRequest, postSubscriptionCallback, "Board name 1");
+	GraphQLRequest subscriptionRequest;
+	
+	// Let's prepare the request, once the bean is ready (and the autowired attributes have been set by Spring)
+	@PostConstruct
+	public void init() {
+		subscriptionRequest = subscriptionTypeExecutor.getSubscribeToNewPostGraphQLRequest
+			("{id date author publiclyAvailable title content}");
+	}
 
+	public SubscriptionClient execSubscription(PostSubscriptionCallback callback)
+			throws GraphQLRequestPreparationException, GraphQLRequestExecutionException, IOException {
+		
+		// Execution of a partial request. The subscribeToNewPost has one parameter: boardName. This parameter is
+		// expected from the subscribeToNewPost, as this is a partial request.
+		return subscriptionTypeExecutor.subscribeToNewPost(subscriptionRequest, callback, "Board name 1");
+	}
 }
 ```
-
-Please note the particular URL, here: there seems to be a limitation in the Java implementation for Web Sockets. This impacts GraphQL subscription, as they are implemented by a Web Socket. This java limitation, is that it seems not possible to have both standard HTTP request (GET, POST) and Web Socket request on the same URL.
-
-So if your GraphQL server is a Java one, you need a specific path for the subscription.
-
-If you're using another GraphQL server implementation, then you should be able to have the same URL for queries, mutations and subscriptions, as expected by the GraphQL specification.
 
 The subscription specific part is the __creation of the callback__. The code for the _PostSubscriptionCallback_ class used in the above sample is [available on github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/c300871d4e92bbef8cae17abde6452447c69ce1c/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/samples/forum/client/subscription/PostSubscriptionCallback.java#).
 

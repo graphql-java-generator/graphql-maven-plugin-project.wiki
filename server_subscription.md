@@ -1,7 +1,6 @@
 
 <!--ts-->
    * [Subscription in server mode](#subscription-in-server-mode)
-   * [A (big) java limitation](#a-big-java-limitation)
    * [Sample explanation](#sample-explanation)
 
 
@@ -17,30 +16,27 @@ The graphql-java project documents how to create subscription, in [its subscript
 
 The plugin hides all its complexity to you. This page is based on one of the samples provided in the project.
 
-# A (big) java limitation
-
-The [spring page on Web Socket](https://docs.spring.io/spring-framework/docs/5.3.4/reference/html/web.html#websocket-server-deployment) describes this limitation.
-
-The consequence for GraphQL server is that a Java server can not serve both standard HTTP request (POST/GET) and WebSocket request on the same URL.
-
-As a consequence, Subscription must be exposed on a specific path.
-
-As a consequence, this plugin exposes the subscription on this URL:
-* If packaged as a jar: the path is /graphql/subscription
-* If packaged as a war: the paths is /{WebAppContext}/graphql/subscription
-
+Starting from v1.13, queries, mutations and subscriptions can be server from the same URL.
 
 # Sample explanation
 
-You'll find below an explanation of the Forum server sample. This sample is available on github in:
-* The Maven project, at [this URL]  TODO: put the URL
+On server side, the subscription request is received as queries or mutations: you just have to implement the DataFetchersDelegateSubscriptionType interface (if SubscriptionType is the name of your GraphQL subscription, in your GraphQL schema). It's a Data Fetcher like the others.
 
-The Subscription server sample, in the _graphql-maven-plugin-samples-Forum-server_ sample does this:
-* A Reactive Subject is created at startup, as a Spring Bean.
+With a little difference, still: it returns a `[org.reactivestreams.Publisher](https://www.reactive-streams.org/reactive-streams-1.0.1-javadoc/org/reactivestreams/Publisher.html)`. This interface is the main item for reactive programming in Java. It's them up to your code, to feed this flux by the needed data, for this subscription.
+
+You'll find below a description of what's done in the provided Forum sample.
+
+# Explanation, based on the Forum sample
+
+You'll find below an explanation of the Forum server sample. This sample is available in both the maven and the plugin, as both a sample, and the server part for integration tests. You can check the Java code on github on [on this page](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/DataFetchersDelegateSubscriptionTypeImpl.java).
+
+
+This Subscription server sample does this:
+* A [Reactive Subject](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/PostPublisher.java) is created at startup, as a Spring Bean.
     * You'll find information on Reactive Subject [here](http://reactivex.io/documentation/subject.html)
 * Every post creation is notified to the `onNext(Post)` method of this Subject.
-    * As of data creation, the relevant Data Fetcher is the mutation one, [available on github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/DataFetchersDelegateMutationTypeImpl.java). Take a look at the end of the `createPost` method.
-    * So this Subject is notified for each post creation
+    * The post creations are implemented in the relevant mutation Data Fetcher, [available on github](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/DataFetchersDelegateMutationTypeImpl.java). Take a look at the end of the `createPost` method: `postPublisher.onNext(newPost);`
+    * So the Reactive Subject is notified for each post creation
 * When a _subscribeToNewPost_ subscription arrives, the subscription datafetcher returns a new Publisher from this subject.
     * You can check the Data Fetcher code for this subscription [on this page](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server/src/main/java/org/forum/server/specific_code/DataFetchersDelegateSubscriptionTypeImpl.java).
     * This new Publisher will automagicaly receive each newly created post, as it is created from the Subject that receives the new Post, from the mutation Data Fetecher (see above).

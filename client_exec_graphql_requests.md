@@ -19,8 +19,8 @@ The client mode makes it easy for a Java GraphQL client-side application, to exe
 
 The plugin manages two kinds of request:
 * The __Full request__: it's actually a standard GraphQL request, that you can test within graphiql
-* The __Partial request__: you can call a java method that executes one of the queries/mutations/subscriptions defined in the schema. 
-  This java method accepts one parameter for each parameter of this query/mutation/subscription.
+* The __Partial request__: it's done through a java method that executes one of the queries/mutations/subscriptions defined in the schema. 
+  This java method accepts one parameter for each parameter of this query/mutation/subscription, and it returns directly the Java type that maps this query/mutation/subscription.
 
 It manages two ways of executing the request:
 * The __direct execution__: you call the generated method with the GraphQL request (partial or full), and you receive the result into Java objects. This is simpler, but slower: for technical reasons, the plugin has two analyze the content of the request. And it will do that at each execution. The main reason for that is to allow proper deserialization of GraphQL interfaces and unions: the __typename is injected into the query, for all returned object, union and interface types.
@@ -29,8 +29,10 @@ It manages two ways of executing the request:
     * Each GraphQL request execution is executed from this object. 
     * _Note: the GraphQLRequest object has been created in the 1.6 release. The prepared object was before stored into a ObjectResponse. This ObjectResponse has been maintained when used with the withQueryResponseDef Builder method, and the code that uses will continue to work. Support for other Builder method has been removed. There is no plan yet to remove the ObjectResponse object and the withQueryResponseDef Builder method. But they should be avoided in new code._
 
-Both kinds of requests, and both modes of execution allows to use __bind parameters__ into your queries/mutations/subscriptions (see below for more information on that).
-
+Both kinds of requests, and both modes of execution allows to use:
+* __bind parameters__ into your queries/mutations/subscriptions (see below for more information on that). Bind parameters are an extension that is proper to this plugin. They allow to map a field's argument (including query/mutation/subscription) to a Java value. It can be mandatory (starting by '&') or optional (starting by '?').
+* __GraphQL variables__ respect the [GraphQL spec](http://spec.graphql.org/June2018/index.html#sec-Language.Variables). This allow to map a field's argument (as bind parameters) or just a part of it (for instance a field of an Input Type). But it must respect strict syntax rules.
+    * GraphQL variables are only available for full requests, as they must be declared with the request name
 
 # Full requests versus Partial requests
 

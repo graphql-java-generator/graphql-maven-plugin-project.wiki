@@ -46,8 +46,36 @@ You'll find the needed info on the [[Custom Templates page|usage_customtemplates
 
 # Questions about GraphQL request execution
 
+## What's the difference between _GraphQL variables_ and _bind parameter_?
 
-## HowTo retrieve the _extensions_ GraphQL response field
+GraphQL Variables are defined in the [GraphQL spec](http://spec.graphql.org/June2018/index.html#sec-Language.Variables):
+* They are a GraphQL standard
+* They respect strict syntactic rules
+* They can be used only in Full Request, as they must be declared before used (with the exact GraphQL type)
+* They can map a full field argument. For instance: `"mutation creation($human:HumanInput!){createHuman(human:$human){...}}`
+* They can map just part of a field argument. For instance: `"mutation creation($name:String!){createHuman(human:{name:$name, ...}){...}}`
+* Technically :
+    * The GraphQL request is sent as is (with the '$human' or '$name' in it, in the previous samples). 
+    * The Graphql variable value is sent in the json `variables` field
+    * The variable content is resolved on server side
+
+
+Bind parameters are proper to this plugin:
+* They are _not_ a GraphQL standard
+* They are easier to use (you don't have to declare them first)
+* They can be used in both Full Requests and Partial Requests, as you don't have to declare them first
+* They can be mandatory (if starting with '&') or optional (if starting with '?')
+    * If no value is provided at request execution time for a mandatory bind parameter, a `GraphQLRequestExecutionException` exception is thrown
+    * If no value is provided at request execution time for an optional bind parameter, then this parameter is not sent to the GraphQL server
+* They _must_ map a full field argument.
+    * For instance, this full query is valid `"mutation {createHuman(human:&human){...}}`
+    * For instance, this full query is _not_ valid `"mutation {createHuman(human:{name:&name, ...}){...}}`
+* Technically :
+    * The bind parameters are replaced on client side by their value, before the GraphQL request is sent to the server
+*  A bind parameter value may not contain GraphQL variable in its field values.
+
+
+## HowTo retrieve the _extensions_ GraphQL response field?
 
 This field is an optional field, described in the [GraphQL spec](https://spec.graphql.org/June2018/#sec-Response). It contains a Map, and the values for this map is free, and may be anything, as choosed by the GraphQL server implementation.
 
@@ -76,7 +104,56 @@ class AClass {
 }
 ```
 
-## Execution of a request with all parameters set in the String request
+## How to execute a query/mutation which returns a scalar?
+
+For Full requests, the request is the same as in graphiql:
+
+```java
+@Component
+public class YourClass {
+
+	@Autowired
+	QueryTypeExecutor queryExecutor;
+
+	GraphQLRequest request;
+	
+	@PostConstruct
+	public void init() {
+		//From the Forum sample: nbBoards is a query that returns an Int, and has no arguments
+		request = queryExecutor.getTopicsGraphQLRequest("query {nbBoards}");
+	}
+	
+	int nbBoards() {
+		return request.execQuery().getNbBoards();
+	}
+}
+```
+
+For Partial Requests, just give an empty response field list:
+
+```java
+@Component
+public class YourClass {
+
+	@Autowired
+	QueryTypeExecutor queryExecutor;
+
+	GraphQLRequest request;
+	
+	@PostConstruct
+	public void init() {
+		//From the Forum sample: nbBoards is a query that returns an Int, and has no arguments
+		request = queryExecutor.getNbBoardsGraphQLRequest("");
+	}
+	
+	int nbBoards() {
+		return queryExecutor.nbBoards(request);
+	}
+}
+```
+
+
+## How to execute a request with all parameters set in the String request?
 
 If you provide a full string, that contains all the parameters, you can do this:
 
