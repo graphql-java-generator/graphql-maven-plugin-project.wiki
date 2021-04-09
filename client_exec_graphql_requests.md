@@ -30,7 +30,7 @@ It manages two ways of executing the request:
     * _Note: the GraphQLRequest object has been created in the 1.6 release. The prepared object was before stored into a ObjectResponse. This ObjectResponse has been maintained when used with the withQueryResponseDef Builder method, and the code that uses will continue to work. Support for other Builder method has been removed. There is no plan yet to remove the ObjectResponse object and the withQueryResponseDef Builder method. But they should be avoided in new code._
 
 Both kinds of requests, and both modes of execution allows to use:
-* __bind parameters__ into your queries/mutations/subscriptions (see below for more information on that). Bind parameters are an extension that is proper to this plugin. They allow to map a field's argument (including query/mutation/subscription) to a Java value. It can be mandatory (starting by '&') or optional (starting by '?').
+* __Bind parameters__ into your queries/mutations/subscriptions (see below for more information on that). Bind parameters are an extension that is proper to this plugin. They allow to map a field's argument (including query/mutation/subscription) to a Java value. It can be mandatory (starting by '&') or optional (starting by '?').
 * __GraphQL variables__ respect the [GraphQL spec](http://spec.graphql.org/June2018/index.html#sec-Language.Variables). This allow to map a field's argument (as bind parameters) or just a part of it (for instance a field of an Input Type). But it must respect strict syntax rules.
     * GraphQL variables are only available for full requests, as they must be declared with the request name
 
@@ -65,32 +65,6 @@ To use full request, you need to (sample follows):
   * Retrieves from the query/mutation response, the field the contains the structure for the query(ies)/mutation(s) you called. All the server response is stored in POJOs that have been generated from the GraphQL schema, including object types, input types, enums, interfaces, unions (as Java interfaces)...
 
 To execute the request, you must use the _execQuery_/_execMutation_ method of your _GraphQLRequest_ instance, to get the proper response. This response is the query/mutation response type. So, to get the real result from the server, you must call the getter that is link to your request, _getBoards()_ in the above sample.
-  
-```
-GraphQLRequest request;
-
-void setup() {
-		// If you have one GraphQL endpoint, use the static configuration.
-		// The classname of the Query or Mutation is the type name, as defined in the GraphQL schema
-		GraphQLRequest.setStaticConfiguration(new GraphQLConfiguration(Main.GRAPHQL_ENDPOINT_URL));
-		
-		// Create the GraphQL request
-		request = new GraphQLRequest("" //
-				+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: \"?\"){id} author{id}}\r"
-				+ "query{boards{id name topics {id ...topic}}}");
-}
-
-void exec(Date since) {
-	// This sample :
-	// - gives a value for the mandatory (as it starts with &) sinceParam bind parameter,
-	// - gives no value for the optional (as it starts with ?) memberIdParam bind parameter.
-	// So only the since bind parameter will be sent to the server. 
-	List<Board> boards = request.execQuery("sinceParam", since).getBoards();
-
-	// Do something with boards
-	...
-}
-```
 
 In the GraphQL query, you can use:
 * Fragments (inline or not)
@@ -98,12 +72,18 @@ In the GraphQL query, you can use:
 * Union, or interface types
 * input parameters for query/mutation and field input parameters, or in directives arguments. The given value for these input parameters may be:
     * Hard coded value in your GraphQL query. That is: the literal value for the input parameter, like for the _memberName_ parameter in the above sample.
+    * A GraphQL variable. It must be a valid identifier, prefixed with '$'. It must be declared (see the [GraphQL spec](http://spec.graphql.org/June2018/index.html#sec-Language.Variables) or the above sample) with the exact GraphQL type, according to where it will be used later.
     * An optional bind parameter, if it's a valid identifier, prefixed with ?, like the _memberIdParam_ parameter, here above. In this case, if you don't provide a value for this parameter at execution time, the parameter is not sent to the server. Of course, if this parameter is mandatory in your GraphQL schema, you'll get an error from the GraphQL server.
     * A mandatory bind parameter, if it's a valid identifier, prefixed with &, like the _sinceParam_ parameter, here above. In this case, if you don't provide a value for this parameter at execution time, the plugin throws a _GraphQLRequestExecutionException_ at execution time, as it expects a value for this parameter. A mandatory parameter in your query may be an optional one in the GraphQL schema: it's up to your use case to define if this parameter is mandatory or not.
+    
 
-Please note that the bind parameters can be provided as a map, where the key is the parameter name, by using the _xxxWithBindValues(GraphQLRequest, [xxx], Map)_, where [xxx] is the list of values for the query/mutation.
+Please note that the bind parameters and GraphQL variables can be provided by one of these two ways:
+* __As a map__, where the key is the parameter name, by using the _xxxWithBindValues(GraphQLRequest, [xxx], Map)_, where [xxx] is the list of values for the query/mutation.
+    * For instance: `request.execQuery(params)` (see below for a definition of this _params_)
+* __As a list of pairs of name and values__
+    * For instance: `request.execQuery("sinceParam", since, "memberName", memberName)`
 
-The previous sample then becomes:
+Here is a code sample:
 
 ```
 GraphQLRequest request;
@@ -113,22 +93,57 @@ void setup() {
 		// The classname of the Query or Mutation is the type name, as defined in the GraphQL schema		
 		GraphQLRequest.setStaticConfiguration(new GraphQLConfiguration(Main.GRAPHQL_ENDPOINT_URL));
 		
-		// Create the GraphQL request
+		// Create the GraphQL request, with a mix of :
+		// - A GraphQL variable ($memberName) that must be declared, in the named query "query1"
+		// - A mandatory Bind Parameter: &sinceParam
+		// - An optional Bind Parameter: ?memberIdParam
 		request = new GraphQLRequest("" //
-				+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: \"?\"){id} author{id}}\r"
-				+ "query{boards{id name topics {id ...topic}}}");
+				+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: $memberName){id} author{id}}\r"
+				+ "query query1($memberName: String){boards{id name topics {id ...topic}}}");
+}
+
+void exec(Date since, String memberName) {
+	// This sample :
+	// - gives a value for the GraphQL variable (as it starts with $) memberName
+	// - gives a value for the mandatory bind parameter (as it starts with &) sinceParam
+	// - gives no value for the optional bind parameter (as it starts with ?) memberIdParam
+	// So only the since and the memberName bind parameters will be sent to the server. 
+	List<Board> boards = request.execQuery(params, "sinceParam", since, "memberName", memberName).getBoards();
+
+	// Do something with boards
+	...
+}
+```
+
+The Bind Parameters and GraphQL variables can also be provided as a map:
+
+
+```
+GraphQLRequest request;
+
+void setup() {
+		// If you have one GraphQL endpoint, use the static configuration.
+		// The classname of the Query or Mutation is the type name, as defined in the GraphQL schema		
+		GraphQLRequest.setStaticConfiguration(new GraphQLConfiguration(Main.GRAPHQL_ENDPOINT_URL));
+		
+		// Create the GraphQL request, with a mix of :
+		// - A GraphQL variable ($memberName) that must be declared, in the named query "query1"
+		// - A mandatory Bind Parameter: &sinceParam
+		// - An optional Bind Parameter: ?memberIdParam
+		request = new GraphQLRequest("" //
+				+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: $memberName){id} author{id}}\r"
+				+ "query query1($memberName: String){boards{id name topics {id ...topic}}}");
 }
 
 void exec(Date since, String memberName, String memberId) {
 	Map<String, Object> params = new HashMap<>();
 	params.put("sinceParam", since);
 	params.put("memberName", memberName);
-	params.put("memberId", memberId);
 	
 	// This sample :
 	// - gives a value for the mandatory (as it starts with &) sinceParam bind parameter,
 	// - gives no value for the optional (as it starts with ?) memberIdParam bind parameter.
-	// So only the since bind parameter will be sent to the server. 
+	// So only the since and the memberName bind parameters will be sent to the server. 
 	List<Board> boards = request.execQuery(params).getBoards();
 
 	// Do something with boards
@@ -144,7 +159,8 @@ As subscriptions work differently, they are documented in the [[Client Subscript
 
 These methods are easier to use as:
 * The query/mutation/subscription parameters (as defined in the GraphQL schema) become parameters of the relevant generated java methods. So you don't need to define and map bind parameters for them.
-    * But you can still use bind parameters for input parameters of the fields you request, of course
+    * You can still use bind parameters for input parameters of the fields you request
+    * You can not use GraphQL variables with Partial Requests, as these variables must be declared in the GraphQL query
 * The methods return directly the response for the query/mutation/subscription: you don't need to call a getter to retrieve it. The returned data is stored in the POJOs that have been generated from the GraphQL schema. This includes the object types, input types, enums, interfaces, unions (as Java interfaces)...
 
 Below is a sample of the client code:
@@ -198,7 +214,7 @@ void exec(Date since, String memberName, String memberId) {
 	// The topic query, as defined in the GraphQL schema, has one parameter: the board name.
 	// This parameter is a paremeter of the topics method
 	// You can then as many couples ("bindParameterName", bindParameterValue) that you want, in any order
-	List<Topic> topics = queryExecutor.topics(topicsRequest, "a board name","sinceParam", since, "memberName", memberName, "memberId", memberId);
+	List<Topic> topics = queryExecutor.topics(topicsRequest, "a board name", "sinceParam", since, "memberName", memberName, "memberId", memberId);
 
 	// Do something with topics
 	...

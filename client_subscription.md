@@ -16,7 +16,7 @@
 
 The client mode makes it easy for a Java GraphQL client-side application, to execute subscriptions against a GraphQL server. The graphql-maven-plugin generates all the necessary code, so that a Java application can call a GraphQL server by simply calling the relevant Java method.
 
-Since v1.14, subscriptions work with both __Partial Request__ and __Full Requests__. You'll find the differences between Full and Partial requests on the [[client page|client_exec_graphql_requests]].
+Since v1.14, subscriptions work with both __Partial Request__ and __Full Requests__. You'll find the differences between Full and Partial requests on the [[client FAQ|client_faq]] and the [[client page|client_exec_graphql_requests]].
 
 As for queries and mutations, subscription can be executed in two ways:
 * The __direct execution__: you call the generated method with the GraphQL request (partial or full), and you receive the result into Java objects. This is simpler, but slower: for technical reasons, the plugin has two analyze the content of the request. 
