@@ -38,7 +38,7 @@ Here there's an example of plugin configuration to not generate runtime classes
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>1.14</version>
+				<version>1.14.1</version>
 				<executions>
 					<execution>
 						<goals>
@@ -58,7 +58,7 @@ Here there's an example of plugin configuration to not generate runtime classes
 </project>
 ```
 
-Remember that if you decide not to copy the runtime classes, __com.graphql-java-generator:graphql-java-runtime:1.14>>, or an equivalent dependency of you own must be somehow included in your classpath.
+Remember that if you decide not to copy the runtime classes, __com.graphql-java-generator:graphql-java-runtime:1.14.1>>, or an equivalent dependency of you own must be somehow included in your classpath.
 
   
 ```
@@ -69,7 +69,7 @@ Remember that if you decide not to copy the runtime classes, __com.graphql-java-
 		<dependency>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-java-runtime</artifactId>
-			<version>1.14</version>
+			<version>1.14.1</version>
 			<exclusions>
 				<exclusion>
 					<groupId>com.graphql-java-generator</groupId>
