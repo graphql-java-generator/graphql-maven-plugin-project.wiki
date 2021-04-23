@@ -2,8 +2,8 @@
 
 <!--ts-->
    * [Use GraphQL introspection with the GraphQL client mode](#use-graphql-introspection-with-the-graphql-client-mode)
+   * [Introspection queries](#introspection-queries)
    * [__typename in GraphQL types](#__typename-in-graphql-types)
-      * [Introspection queries](#introspection-queries)
    * [How the code is generated](#how-the-code-is-generated)
 
 

@@ -1,5 +1,6 @@
 <!--ts-->
    * [Configuring the GraphQL client](#configuring-the-graphql-client)
+      * [Use the Spring capabilities with a non-spring App](#use-the-spring-capabilities-with-a-non-spring-app)
       * [Define the GraphQL server URL](#define-the-graphql-server-url)
       * [Connect to an OAuth2 protected server](#connect-to-an-oauth2-protected-server)
       * [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
@@ -8,6 +9,8 @@
       * [HowTo retrieve the <em>extensions</em> GraphQL response field?](#howto-retrieve-the-extensions-graphql-response-field)
       * [How to execute a query/mutation which returns a scalar?](#how-to-execute-a-querymutation-which-returns-a-scalar)
       * [How to execute a request with all parameters set in the String request?](#how-to-execute-a-request-with-all-parameters-set-in-the-string-request)
+   * [Other questions](#other-questions)
+      * [There is a compilation error after a plugin upgrade](#there-is-a-compilation-error-after-a-plugin-upgrade)
 
 
 
