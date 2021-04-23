@@ -27,7 +27,7 @@ But this capability remains, and this page describes how to use it, and create a
 
 # Use the Spring capabilities with a non spring app
 
-You can use the Spring capabilities with a non spring app. Please check this FAQ for more information on this: [Use the Spring capabilities with a non-spring App](#use-the-spring-capabilities-with-a-non-spring-app).
+You can use the Spring capabilities with a non spring app. Please check this FAQ for more information on this: [Use the Spring capabilities with a non-spring App](https://github.com/graphql-java-generator/graphql-maven-plugin-project/wiki/client_faq#use-the-spring-capabilities-with-a-non-spring-app).
 
 # Tutorials
 
