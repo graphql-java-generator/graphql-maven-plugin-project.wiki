@@ -16,6 +16,108 @@
 
 # Configuring the GraphQL client
 
+## Use the Spring capabilities with a non-spring App
+
+To use advanced features (like Spring Security, OAuth2, https personalization...) you'll need to execute the app with a Spring Context.
+
+But you can keep your non-spring app with this context: you'll then have to start a spring app that will load the Spring Context, and the GraphQL components. Then you call your `main()` entry point, and your application starts. It can then retrieve the GraphQL query/mutation/subscription executors to execute GraphQL requests.
+
+You'll find the working samples in the [Forum sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/non_spring_app):
+
+
+The `NonSpringWithSpringGraphQLConfMain` is the new `main()`. It's a Spring app, and it load the Spring context. You'll see at the end of the class the static getters that allows to retrieve the `QueryTypeExecutor` and `MutationTypeExecutor` executors:
+
+```java
+@SpringBootApplication(scanBasePackageClasses = { MinimalSpringApp.class, GraphQLConfiguration.class,
+		QueryTypeExecutor.class })
+public class NonSpringWithSpringGraphQLConfMain implements CommandLineRunner {
+
+	/**
+	 * This singleton allows the static getters to retrieve the Spring components that have been autowired from Spring
+	 */
+	private static NonSpringWithSpringGraphQLConfMain nonSpringWithSpringGraphQLConfApp;
+
+	/**
+	 * The executor, that allows to execute GraphQL queries. The class name is the one defined in the GraphQL schema.
+	 */
+	@Autowired
+	QueryTypeExecutor queryExecutor;
+
+	/**
+	 * The executor, that allows to execute GraphQL mutations. The class name is the one defined in the GraphQL schema.
+	 * It will be null if no mutation has been defined.
+	 */
+	@Autowired(required = false)
+	MutationTypeExecutor mutationExecutor;
+
+	/**
+	 * The executor, that allows to execute GraphQL subscriptions. The class name is the one defined in the GraphQL
+	 * schema. It will be null if no subscription has been defined.
+	 */
+	@Autowired(required = false)
+	SubscriptionTypeExecutor subscriptionExecutor;
+
+	public static void main(String[] args) {
+		SpringApplication.run(MinimalSpringApp.class, args);
+	}
+
+	/**
+	 * This method is started by Spring, once the Spring context has been loaded. This is run, as this class implements
+	 * {@link CommandLineRunner}
+	 */
+	@Override
+	public void run(String... args) throws Exception {
+		nonSpringWithSpringGraphQLConfApp = this;
+		// The Spring context is now created, including the GraphQL stuff. Let's start the non Spring app
+		OldMain.main(args);
+	}
+
+	/**
+	 * Getter for the {@link QueryTypeExecutor} that has been loaded by Spring
+	 * 
+	 * @return
+	 */
+	public static QueryTypeExecutor getQueryTypeExecutor() {
+		return nonSpringWithSpringGraphQLConfApp.queryExecutor;
+	}
+
+	/**
+	 * Getter for the {@link SubscriptionTypeExecutor} that has been loaded by Spring
+	 * 
+	 * @return
+	 */
+	public static SubscriptionTypeExecutor getSubscriptionTypeExecutor() {
+		return nonSpringWithSpringGraphQLConfApp.subscriptionExecutor;
+	}
+}
+```
+
+
+The _old_ Main class uses the static 
+
+```java
+public class OldMain {
+
+	public static void main(String[] args) throws Exception {
+		// A basic demo of input parameters
+		@SuppressWarnings("deprecation")
+		Date date = new Date(2019 - 1900, 12 - 1, 20);
+
+		// For this simple sample, we execute a direct query. But prepared queries are recommended.
+		// Please note that input parameters are mandatory for list or input types.
+		System.out.println(
+				"Executing query: '{id name publiclyAvailable topics(since: &param){id}}', with input parameter param of value '"
+						+ date + "'");
+
+		// In the below line, NonSpringWithSpringGraphQLConfApp static getter is used to retrieve the QueryExecutor
+		System.out.println(NonSpringWithSpringGraphQLConfMain.getQueryTypeExecutor()
+				.boards("{id name publiclyAvailable topics(since: &param){id}}", "param", date));
+
+		System.out.println("Normal end of the application");
+	}
+}
+```
+
 ## Define the GraphQL server URL
 
 The way to define the GraphQL server endpoint varies, depending on the kind of app you uses:
