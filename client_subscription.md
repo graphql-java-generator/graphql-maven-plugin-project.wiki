@@ -127,23 +127,16 @@ You still need to provide the callback, that'll receive the notifications you've
 
 Here is a sample with the bind parameters value given as method parameters: 
 
-```
-SubscriptionTypeExecutor subscriptionExecutor;
-SubscriptionClient client;
+```java
+@Component
+public class SubscriptionRequests {
 
-void setup() {
-		// Instantiate a Subscription executor, with the relevant GraphQL endpoint.
-		// The classname of the Subscription is the type name (as defined in the GraphQL schema) suffixed by Executor
-		subscriptionExecutor = new SubscriptionTypeExecutor("http://localhost:8180/graphql/subscription");
-}
+	@Autowired
+	SubscriptionTypeExecutor subscriptionExecutor;
 
-void subscribe() {
-	// We create the callback that'll receive the notifications. 
-	// It must be an instance of SubscriptionCallback<Post>, as this subscription returns a Post 
-	PostSubscriptionCallback<Post> postSubscriptionCallback = new PostSubscriptionCallback<>();
-	
-	// The subscription request accepts one parameter. If you don't want to provide it, you can give it the null value
-	client = subscriptionExecutor.subscribeToNewPost("{id date author publiclyAvailable title content}", postSubscriptionCallback, "Board name 1");
-
+	public SubscriptionClient subscribe(PostSubscriptionCallback<Post> postSubscriptionCallback) {
+		// The subscription request accepts one parameter. If you don't want to provide it, you can give it the null value
+		return subscriptionExecutor.subscribeToNewPost("{id date author publiclyAvailable title content}", postSubscriptionCallback, "Board name 1");
+	}
 }
 ```

@@ -52,7 +52,11 @@ mvn release:perform
 
 Once this command succeeds, the maven plugin should be stored in the OSSRH repository, waiting to be replicated into the central repository. This can be checked by browsing into it: [https://repo1.maven.org/maven2/com/graphql-java-generator/graphql-maven-plugin/](https://repo1.maven.org/maven2/com/graphql-java-generator/graphql-maven-plugin/).
 
-At the end of the process, the plugin should be available [https://mvnrepository.com/artifact/com.graphql-java-generator/graphql-maven-plugin](https://mvnrepository.com/artifact/com.graphql-java-generator/graphql-maven-plugin). This last step can be long (up to several hours).
+At the end of the process, the plugin is available in the [OSSRH](https://oss.sonatype.org) repository. It will then be published into the [central Maven repository](https://mvnrepository.com/artifact/com.graphql-java-generator/graphql-maven-plugin). This last step can be long (up to several hours).
+
+This can be checked by accessing directly to the good page:
+* [plugin page of the OSS repository](https://oss.sonatype.org/#nexus-search;quick~com.graphql-java-generator)
+* [plugin page of the Central Maven Repository](https://mvnrepository.com/artifact/com.graphql-java-generator)
 
 # How to release the Gradle Plugin
 

@@ -85,69 +85,76 @@ Please note that the bind parameters and GraphQL variables can be provided by on
 
 Here is a code sample:
 
-```
-GraphQLRequest request;
+```java
+// This class is loaded as Java Bean. So mark it with the @Component
+@Component
+public class MyClass {
 
-void setup() {
-		// If you have one GraphQL endpoint, use the static configuration.
-		// The classname of the Query or Mutation is the type name, as defined in the GraphQL schema		
-		GraphQLRequest.setStaticConfiguration(new GraphQLConfiguration(Main.GRAPHQL_ENDPOINT_URL));
-		
-		// Create the GraphQL request, with a mix of :
-		// - A GraphQL variable ($memberName) that must be declared, in the named query "query1"
-		// - A mandatory Bind Parameter: &sinceParam
-		// - An optional Bind Parameter: ?memberIdParam
-		request = new GraphQLRequest("" //
-				+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: $memberName){id} author{id}}\r"
-				+ "query query1($memberName: String){boards{id name topics {id ...topic}}}");
-}
-
-void exec(Date since, String memberName) {
-	// This sample :
-	// - gives a value for the GraphQL variable (as it starts with $) memberName
-	// - gives a value for the mandatory bind parameter (as it starts with &) sinceParam
-	// - gives no value for the optional bind parameter (as it starts with ?) memberIdParam
-	// So only the since and the memberName bind parameters will be sent to the server. 
-	List<Board> boards = request.execQuery(params, "sinceParam", since, "memberName", memberName).getBoards();
-
-	// Do something with boards
-	...
+	// Spring will autowired the query executor at initialization time
+	@Autowired
+	QueryTypeExecutor myQuery;
+	
+	GraphQLRequest request;
+	
+	// Once Spring has autowired the executor, we can prepare the requests
+	@PostConstruct
+	void init() {
+			// Create the GraphQL request, with a mix of :
+			// - A GraphQL variable ($memberName) that must be declared, in the named query "query1"
+			// - A mandatory Bind Parameter: &sinceParam
+			// - An optional Bind Parameter: ?memberIdParam
+			request = myQuery.getGraphQLRequest("" //
+					+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: $memberName){id} author{id}} "
+					+ "query query1($memberName: String){boards{id name topics {id ...topic}}}");
+	}
+	
+	void exec(Date since, String memberName) {
+		// This sample :
+		// - gives a value for the GraphQL variable (as it starts with $) memberName
+		// - gives a value for the mandatory bind parameter (as it starts with &) sinceParam
+		// - gives no value for the optional bind parameter (as it starts with ?) memberIdParam
+		// So only the since and the memberName bind parameters will be sent to the server. 
+		List<Board> boards = request.execQuery("sinceParam", since, "memberName", memberName).getBoards();
+	
+		// Do something with boards
+		...
+	}
 }
 ```
 
 The Bind Parameters and GraphQL variables can also be provided as a map:
 
 
-```
-GraphQLRequest request;
+```java
+// This class is loaded as Java Bean. So mark it with the @Component
+@Component
+public class MyClass {
 
-void setup() {
-		// If you have one GraphQL endpoint, use the static configuration.
-		// The classname of the Query or Mutation is the type name, as defined in the GraphQL schema		
-		GraphQLRequest.setStaticConfiguration(new GraphQLConfiguration(Main.GRAPHQL_ENDPOINT_URL));
-		
-		// Create the GraphQL request, with a mix of :
-		// - A GraphQL variable ($memberName) that must be declared, in the named query "query1"
-		// - A mandatory Bind Parameter: &sinceParam
-		// - An optional Bind Parameter: ?memberIdParam
-		request = new GraphQLRequest("" //
-				+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: $memberName){id} author{id}}\r"
+	// Spring will autowired the query executor at initialization time
+	@Autowired
+	QueryTypeExecutor myQuery;
+
+	@PostConstruct
+	void init() {
+		request = myQuery.getGraphQLRequest("" //
+				+ "fragment topic on Topic {title posts(since: &sinceParam, memberId: ?memberIdParam, memberName: $memberName){id} author{id}} "
 				+ "query query1($memberName: String){boards{id name topics {id ...topic}}}");
-}
-
-void exec(Date since, String memberName, String memberId) {
-	Map<String, Object> params = new HashMap<>();
-	params.put("sinceParam", since);
-	params.put("memberName", memberName);
+	}
 	
-	// This sample :
-	// - gives a value for the mandatory (as it starts with &) sinceParam bind parameter,
-	// - gives no value for the optional (as it starts with ?) memberIdParam bind parameter.
-	// So only the since and the memberName bind parameters will be sent to the server. 
-	List<Board> boards = request.execQuery(params).getBoards();
-
-	// Do something with boards
-	...
+	void exec(Date since, String memberName, String memberId) {
+		Map<String, Object> params = new HashMap<>();
+		params.put("sinceParam", since);
+		params.put("memberName", memberName);
+		
+		// This sample :
+		// - gives a value for the mandatory (as it starts with &) sinceParam bind parameter,
+		// - gives no value for the optional (as it starts with ?) memberIdParam bind parameter.
+		// So only the since and the memberName bind parameters will be sent to the server. 
+		List<Board> boards = request.execQuery(params).getBoards();
+	
+		// Do something with boards
+		...
+	}
 }
 ```
   
@@ -165,25 +172,28 @@ These methods are easier to use as:
 
 Below is a sample of the client code:
   
-```
-QueryTypeExecutor queryExecutor;
-GraphQLRequest topicsRequest;
+```java
+@Component
+public class MyClass {
 
-void setup() {
-		// Instanciate a Query executor, with the relevant GraphQL endpoint
-		queryExecutor = new QueryTypeExecutor("https://your.server/graphql");
-				
-		// Create the GraphQL request
-		// This prepares a GraphQ Request that will execute: topics{id date author{name email alias id type} nbPosts}
+	@Autowired
+	QueryTypeExecutor queryExecutor;
+	
+	GraphQLRequest topicsRequest;
+
+	@PostConstruct
+	void init() {
+		// This prepares a GraphQL Request that will execute: topics{id date author{name email alias id type} nbPosts}
 		topicsRequest = queryExecutor.getTopicsGraphQLRequest("{id date author{name email alias id type} nbPosts}");
-}
-
-void exec() {
-	// The topic query accepts one parameter. If you don't want to provide it, you can give it the null value
-	List<Topic> topics = queryExecutor.topics(topicsRequest, "a board name");
-
-	// Do something with topics
-	...
+	}
+	
+	void exec() {
+		// The topic query accepts one parameter. If you don't want to provide it, you can give it the null value
+		List<Topic> topics = queryExecutor.topics(topicsRequest, "a board name");
+	
+		// Do something with topics
+		...
+	}
 }
 ```
 
@@ -195,29 +205,40 @@ The bind parameters works as specified for the Full queries.
 
 Of course, you can use input parameters for field or directives.
 
-Below is a sample of a request, with bind parameters:
+Below is a sample of a request, with bind parameters for a directive:
   
-```
-QueryTypeExecutor queryExecutor = new QueryTypeExecutor("https://your.server/graphql");
-GraphQLRequest topicsRequest;
+```java
+@Component
+public class MyClass {
 
-void setup() {
+	@Autowired
+	QueryTypeExecutor queryExecutor;
+	
+	GraphQLRequest topicsRequest;
+
+	@PostConstruct
+	void init() {
 		// ?memberId is an optional bind parameter, of name "memberId"
 		// ?memberName is an optional bind parameter, of name "memberName"
 		// ?sinceParam is an optional bind parameter, of name "sinceParam": you must provide it at execution time, or
 		// a GraphQLRequestExecutionException will be thrown.
 		topicsRequest = queryExecutor.getTopicsGraphQLRequest("{id date author{name email alias id type} nbPosts "
-			+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name email alias}}}");
+			+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name @yourDirective(param: &theDirParam) email alias}}}");
 }
 
-void exec(Date since, String memberName, String memberId) {
-	// The topic query, as defined in the GraphQL schema, has one parameter: the board name.
-	// This parameter is a paremeter of the topics method
-	// You can then as many couples ("bindParameterName", bindParameterValue) that you want, in any order
-	List<Topic> topics = queryExecutor.topics(topicsRequest, "a board name", "sinceParam", since, "memberName", memberName, "memberId", memberId);
-
-	// Do something with topics
-	...
+	void exec(Date since, String memberName, String memberId, boolean theParam) {
+		// The topic query, as defined in the GraphQL schema, has one parameter: the board name.
+		// This parameter is a parameter of the topics method
+		// You can then as many couples ("bindParameterName", bindParameterValue) that you want, in any order
+		List<Topic> topics = queryExecutor.topics(topicsRequest, "a board name", 
+			"sinceParam", since, 
+			"memberName", memberName, 
+			"memberId", memberId,
+			"theDirParam", theParam);
+	
+		// Do something with topics
+		...
+	}
 }
 ```
 
@@ -225,27 +246,40 @@ Please note that the bind parameters can be provided as a map, where the key is 
 
 The previous sample then becomes:
 
-```
-QueryTypeExecutor queryExecutor = new QueryTypeExecutor("https://your.server/graphql");
-GraphQLRequest topicsRequest;
+```java
+@Component
+public class MyClass {
 
-void setup() {
-		topicsRequest = queryExecutor.getTopicsGraphQLRequest("{id date author{name email alias id type} nbPosts "
-			+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name email alias}}}");
-}
-
-void exec(Date since, String memberName, String memberId) {
-	Map<String, Object> params = new HashMap<>();
-	params.put("sinceParam", since);
-	params.put("memberName", memberName);
-	params.put("memberId", memberId);
+	@Autowired
+	QueryTypeExecutor queryExecutor;
 	
-	// The topic query, as defined in the GraphQL schema, has one parameter: the board name
-	// This parameter is a parameter of the topics method
-	List<Topic> topics = queryExecutor.topicsWithBindValues(topicsRequest, "a board name", params);
+	GraphQLRequest topicsRequest;
 
-	// Do something with topics
-	...
+	@PostConstruct
+	void init() {
+		// ?memberId is an optional bind parameter, of name "memberId"
+		// ?memberName is an optional bind parameter, of name "memberName"
+		// ?sinceParam is an optional bind parameter, of name "sinceParam": you must provide it at execution time, or
+		// a GraphQLRequestExecutionException will be thrown.
+		topicsRequest = queryExecutor.getTopicsGraphQLRequest("{id date author{name email alias id type} nbPosts "
+			+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name @yourDirective(param: &theDirParam) email alias}}}");
+	}
+
+	void exec(Date since, String memberName, String memberId, boolean theParam) {
+		// The topic query, as defined in the GraphQL schema, has one parameter: the board name.
+		Map<String, Object> params = new HashMap<>();
+		params.put("sinceParam", since);
+		params.put("memberName", memberName);
+		params.put("memberId", memberId);
+		params.put("theDirParam", theParam);
+		
+		// The topic query, as defined in the GraphQL schema, has one parameter: the board name
+		// This parameter is a parameter of the topics method
+		List<Topic> topics = queryExecutor.topicsWithBindValues(topicsRequest, "a board name", params);
+	
+		// Do something with topics
+		...
+	}
 }
 ```
   
@@ -261,50 +295,55 @@ Direct queries are available only for partial queries. The input parameters for 
 
 Here is a sample with the bind parameters value given as method parameters: 
 
-```
-QueryTypeExecutor queryExecutor = new QueryTypeExecutor("https://your.server/graphql");
+```java
+@Component
+public class MyClass {
 
-void exec(Date since, String memberName, String memberId) {
+	@Autowired
+	QueryTypeExecutor queryExecutor;
+
+	void exec(Date since, String memberName, String memberId) {		
+		// The topic query accept one parameter: the board name
+		// You can then as many couples ("bindParameterName", bindParameterValue) that you want.
+		String request = "{id date author{name email alias id type} nbPosts "
+				+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name email alias}}}";
+		List<Topic> topics = queryExecutor.topicsWithBindValues(request, "a board name", 
+				// Then the parameters name and value: 
+				"sinceParam", since,
+				"memberName", memberName,
+				"memberId", memberId,
+				);
 	
-	// The topic query accept one parameter.
-	// You can then as many couples ("bindParameterName", bindParameterValue) that you want.
-	List<Topic> topics = queryExecutor.topicsWithBindValues("{id date author{name email alias id type} nbPosts "
-			+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name email alias}}}",
-			// One parameter for this query, in the GraphQL schema 
-			"a board name", 
-			// Then the parameters name and value: 
-			"sinceParam", since,
-			"memberName", memberName,
-			"memberId", memberId,
-			);
-
-	// Do something with topics
-	...
+		// Do something with these topics
+		...
+	}
 }
 ```
 
 Here is a sample with the bind parameters value given as a map: 
 
-```
-QueryTypeExecutor queryExecutor = new QueryTypeExecutor("https://your.server/graphql");
+```java
+@Component
+public class MyClass {
 
-void exec(Date since, String memberName, String memberId) {
-	Map<String, Object> params = new HashMap<>();
-	params.put("sinceParam", since);
-	params.put("memberName", memberName);
-	params.put("memberId", memberId);
+	@Autowired
+	QueryTypeExecutor queryExecutor;
+
+	void exec(Date since, String memberName, String memberId) {	
+		Map<String, Object> params = new HashMap<>();
+		params.put("sinceParam", since);
+		params.put("memberName", memberName);
+		params.put("memberId", memberId);
+		
+		// The topic query accept one parameter.
+		// You can then as many couples ("bindParameterName", bindParameterValue) that you want.
+		String request = "{id date author{name email alias id type} nbPosts "
+				+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name email alias}}}";
+		List<Topic> topics = queryExecutor.topicsWithBindValues(request, "a board name", params);
 	
-	// The topic query accept one parameter.
-	// You can then as many couples ("bindParameterName", bindParameterValue) that you want.
-	List<Topic> topics = queryExecutor.topicsWithBindValues("{id date author{name email alias id type} nbPosts "
-			+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name email alias}}}", 
-			// One parameter for this query, in the GraphQL schema 
-			"a board name",
-			// The bind values are in this map 
-			params);
-
-	// Do something with topics
-	...
+		// Do something with these topics
+		...
+	}
 }
 ```
 
@@ -315,7 +354,7 @@ This field is an optional field, described in the [GraphQL spec](https://spec.gr
 
 To retrieve its value, you can do, for instance:
 
-```
+```java
 @Component
 class AClass {
 	

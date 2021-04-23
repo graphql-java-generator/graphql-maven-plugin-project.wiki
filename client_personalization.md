@@ -16,6 +16,12 @@
 
 This page explains how to change the default plugin behavior, and adapt it to your needs.
 
+# Use the plugin parameters
+
+You can configure several things, from the _pom.xml_ or _build.gradle_ files.
+
+You'll find all the available parameters on the [plugin web site](https://graphql-maven-plugin-project.graphql-java-generator.com/graphql-maven-plugin/plugin-info.html).
+
 # [Spring app] provide Spring beans
 
 As explained on the [[Client Spring page|client_spring]], the GraphQL plugin defines an auto-configuration class, that provides default Spring beans. And the whole system is built as a Spring Boot app.
@@ -30,7 +36,7 @@ So, you can personalize the plugin behavior by:
 
 If you don't use the Spring app, you can use a preconfigured Jersey client instance to support customization of the rest request:
 
-```
+```java
     public QueryTypeExecutor(String graphqlEndpoint, Client client, ObjectMapper objectMapper)
 ```
 

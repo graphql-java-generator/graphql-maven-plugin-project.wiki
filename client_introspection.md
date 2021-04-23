@@ -20,54 +20,44 @@ On client side, graphql-java-generator makes it easy to execute GraphQL introspe
 As specified in the GraphQL specification, there are two main queries: __schema and __type.
 
 You can access to the introspection GraphQL capabilities through the _IntrospectionQuery class. This class is generated in the same package as the other classes (see the [[client exec GraphQL requests page|client_exec_graphql_requests]] for details).
+ 
 
+# Introspection queries
+
+You can then execute introspection queries like this:  
   
+```java
+// your.target.package is the package defined in the pom or build.gradle file, as the 'packageName'
+import your.target.package.QueryTypeExecutor;
+import your.target.package.__Schema;
+import your.target.package.__Type;
+
+@Component
+public class MyClass {
+
+	@Autowired
+	QueryTypeExecutor executor;
+
+	public __Schema getSchema() {
+		return executor.__schema("{types {name fields {name type {name}}}}");
+	}
+
+	public __Type getType() {
+		return executor.__type("{name fields {name type {name}}}", "MyGraphQLType");
+	}
+}
+```
+
 # __typename in GraphQL types
 
 In the generated code, a field named __typename is added into each java class that is actually a GraphQL type. So you can ask for the GraphQL type name of a response with a query request like this one:   
 
-```
-		MyQueryType queryType = new MyQueryType(Main.GRAPHQL_ENDPOINT);
-		AllFieldCases response = queryType.allFieldCases("{id __typename}", null);
-```
-
-## Introspection queries
-
-You can then execute introspection queries like this:  
-  
-```
-import com.graphql_java_generator.client.introspection.IntrospectionQuery;
-import com.graphql_java_generator.client.introspection.__Schema;
-import com.graphql_java_generator.client.introspection.__Type;
-
-...
-
-	void myIntrospection() {
-		IntrospectionQuery introspectionQuery = new IntrospectionQuery("https://my.graphql.endpoint/path");
-		__Schema schema = introspectionQuery.__schema("{types {name fields {name type {name}}}}");
-	}
-```
-
-Or  
-
-```
-import com.graphql_java_generator.client.introspection.IntrospectionQuery;
-import com.graphql_java_generator.client.introspection.__Schema;
-import com.graphql_java_generator.client.introspection.__Type;
-
-...
-
-	void myIntrospection() {
-		IntrospectionQuery introspectionQuery = new IntrospectionQuery("https://my.graphql.endpoint/path");
-		__Type type = introspectionQuery.__type("{name fields {name type {name}}}", "MyGraphQLType");
-	}
+```java
+AllFieldCases allFieldCases = queryTypeExecutor.allFieldCases("{id __typename {friends __typename}}", null);
 ```
   
     
 # How the code is generated
 
-When the plugin is in client mode, the introspection capabilities is generated in the same package as the other classes. This is done by applying the GraphQL plugin against the GraphQL introspection schema.
+When the plugin is in client mode, the introspection capabilities are added to the Query type defined in the GraphQL schema you've provided. And the __Schema and __Type are added to your GraphQL schema content. So these types are generated in the same package as the other classes.
 
-Then a specific query class is created: `__IntrospectionQuery`
-
-And the String field named ___typename is added as a requested scalar field (if not in the original query), for every java classes that represent a GraphQL type. This __allows deserialization for interfaces and unions: as the typename is known, the json framework knows what is the original type, and can create the proper class during deserialization.

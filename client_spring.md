@@ -93,7 +93,7 @@ Then, add the plugin either to your POM file (if you're using Maven) or your bui
 
 The POM file looks like this:
 
-```
+```xml
 <project ...>
 ...
 	<properties>
@@ -192,7 +192,7 @@ The POM file looks like this:
 
 The build.gradle file looks like this:
 
-```
+```Groovy
 plugins {
 	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.14"
 	id 'java'

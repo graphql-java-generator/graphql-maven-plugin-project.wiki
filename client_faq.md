@@ -179,3 +179,12 @@ public class MyClass {
 	}
 }
 ```
+
+# Other questions
+
+## There is a compilation error after a plugin upgrade
+
+Here are the main reasons (and solutions) that could be the source of this trouble:
+* If you changed the plugin version, you have to force the full regeneration of the generated code. So don't forget to do a `maven clean install` or a `gradlew clean build`.
+* Perhaps you changed the plugin's version, but not the plugin runtime's version? Double check that their version are 
+* If you used custom templates, check if there was changes in the original custom templates. We may great efforts to let them as stable as possible. But if they changed, you may have to report theses changes into your custom templates.

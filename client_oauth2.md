@@ -31,7 +31,7 @@ This page won't detail more the OAuth protocol. You'll find more information on 
 
 # Note for Jersey users, and old users of the plugin (prior to 1.12)
 
-To connect to an OAuth server, you must use Spring capabilities. So the Jersey implementation of this plugin (prior to 1.11) can't do that.
+To connect to an OAuth server, you must use Spring capabilities. So the Jersey implementation of this plugin can't do that.
 
 If you're using the (now old) `QueryExecutorImpl` class, you won't be able to use this feature. Since the 1.12 release, the default `QueryExecutor` is the `QueryExecutorSpringReactiveImpl` which is based on Spring, with Spring reactive. Once the configuration below is done, this allows to access to OAuth protected urls for queries, mutations and subscriptions.
 
@@ -98,7 +98,7 @@ If you included _com.graphql-java-generator:graphql-java-client-dependencies:pom
 
 If not, you need to include these dependencies:
 
-```
+```xml
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
@@ -146,7 +146,7 @@ We're starting with the [[basic Spring app|client_spring]].
   
 Adding the OAuth2 capability is as simple as adding the `ServerOAuth2AuthorizedClientExchangeFilterFunction`, like in the sample below:
 
-```
+```java
 @SpringBootApplication(scanBasePackageClasses = { MinimalOAuthApp.class, GraphQLConfiguration.class, MyQueryTypeExecutor.class })
 public class MinimalOAuthApp implements CommandLineRunner {
 
