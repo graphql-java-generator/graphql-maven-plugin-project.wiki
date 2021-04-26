@@ -96,7 +96,8 @@ public class NonSpringWithSpringGraphQLConfMain implements CommandLineRunner {
 ```
 
 
-The _old_ Main class uses the static 
+The _old_ Main class uses the static getters of the `NonSpringWithSpringGraphQLConfMain`, to retrieve the query, mutation and subscription executors:
+
 
 ```java
 public class OldMain {
