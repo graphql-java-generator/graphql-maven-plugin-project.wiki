@@ -67,7 +67,7 @@
 [[FAQ (server mode)|server_faq]]
 
 ***
-# Projet internal
+# Project internal
 
 [[How to build?|internal_howto_build]]
 

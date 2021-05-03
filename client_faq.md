@@ -286,7 +286,27 @@ public class MyClass {
 }
 ```
 
-# Other questions
+# General questions
+
+## What does the plugin generate?
+
+When configuring the graphql-maven-plugin in client mode, it reads a GraphQL schema file, and generates all the necessary code to make it easy to call a GraphQL server.
+
+As an overview, it generates:
+* One Executor class for each Query/Mutation/Subscription object. These Executors contain all the methods that allow to execute a full query, and shortcut methods to execute the queries, mutations and subscriptions.
+    * The introspection queries (__schema and __type) are added to the query defined in the GraphQL schema. For "memory", you must provide a query in every GraphQL schema.
+* One POJO for each standard object of the GraphQL object:
+    * One java interface for each GraphQL `union` and `interface`
+    * One java class for each GraphQL `type` and `input` type, including the query, mutation and subscription (if any). If the GraphQL type implements an interface, then its java class implements this same interface
+    * One java enum for each GraphQL enum
+* One `GraphQLRequest` object, that allows to store and use your prepared queries
+* All the necessary runtime is actually attached as source code into your project: the generated code is stand-alone.
+    * So, your project, when it runs, doesn't depend on any external dependency from graphql-java-generator.
+    * __This is why we call it an accelerator__: you can generate the code once, and get rid of graphql-java-generator if you wish. BTW: we think its better to continue using it! This allows you to benefit from the enhancements the come next. But you're free to leave, and keep the generated code. :)
+* You can change this default behavior, and use the runtime into an external dependency
+    * Read the [[Runtime classes page|client_runtimeclasses]] for more information.
+    * Read the [[Howto personalize the generated code|client_personalization]] for more information.
+    * You can also change the code generation templates, to totally change the generated code. See the [[custom templates|usage_customtemplates]] page for all the information.
 
 ## There is a compilation error after a plugin upgrade
 
