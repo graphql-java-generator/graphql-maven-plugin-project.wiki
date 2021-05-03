@@ -30,6 +30,20 @@ You can combine both styles in one pom or gradle.build file.
 
 To do this, you provide the path of the file, relative to the project or module root. You can check this sample:
 
+As these files are resources, you can to put your custom templates in the resources folder.
+As they are useless at runtime, my opinion is that it's better to put them in a specific folder, which can be: `src/graphql`.
+
+So, this leads to:
+* Your template is in the `src/graphql/customtemplates/object_type.vm.java` (where src is a subfolder of the folder that contains your pom.xml file)
+* Your pom configuration can look like this:
+
+```xml
+...
+        <templates>
+            <OBJECT>src/graphql/customtemplates/object_type.vm.java</OBJECT>
+        </templates>
+...
+
 ```
 <project ...>
 ...
