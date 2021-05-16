@@ -377,3 +377,62 @@ class AClass {
 }
 ```
 
+# Use of Bind variables and GraphQL variables to map Java variables into GraphQL requests
+
+As described here above, the plugin accepts:
+* GraphQL variables, as described in the [GraphQL spec](http://spec.graphql.org/June2018/index.html#sec-Language.Variables)
+* Bind variables
+
+They are described here above, with samples.
+
+You'll find a comparison of them in the [project's wiki](https://github.com/graphql-java-generator/graphql-maven-plugin-project/wiki/client_faq#whats-the-difference-between-graphql-variables-and-bind-parameter)
+
+# Use of GraphQL alias
+
+Since the release 1.15, you can use alias in GraphQL queries, mutations and subscriptions. The syntax is described in the [GraphQL spec](http://spec.graphql.org/June2018/#sec-Field-Alias).
+
+You can use them in either Partial or Full Requests, and Direct or Prepared requests.
+
+The value received in the GraphQL response is parsed into the relevant Java type, stored in a Map, and can be retrieved with the `Object getAliasValue(String alias)` method, in replacement of the getter to use for a regular field.
+
+Here are two samples:
+
+First with a Partial request:
+
+```java
+	void partialRequestWithAlias(List<FieldParameterInput> inputs) throws GraphQLRequestPreparationException, GraphQLRequestExecutionException {
+		GraphQLRequest graphQLRequest = queryType
+				.getAllFieldCasesGraphQLRequest("{alias65:issue65(inputs: &inputs) issue65(inputs: &inputs)}");
+		List<AllFieldCasesWithoutIdSubtype> issue65 = queryType.allFieldCases(graphQLRequest, null, "inputs", inputs).getIssue65();
+		
+		// Let's get the alias value
+		List<AllFieldCasesWithoutIdSubtype> alias65 = (List<AllFieldCasesWithoutIdSubtype>) ret
+				.getAliasValue("alias65");
+				
+		... Let's do something useful with this value
+	}
+```
+
+And with a Full request:
+
+```java
+	void fullRequestWithAlias() throws GraphQLRequestPreparationException, GraphQLRequestExecutionException {
+		// Preparation
+		GraphQLRequest multipleQueriesRequest = queryType.getGraphQLRequest("{"//
+				+ " withOneOptionalParam {aliasId:id id aliasName:name name aliasAppearsIn:appearsIn appearsIn aliasFriends:friends {id name} friends {aliasId:id id aliasName:name name aliasFriends:friends {id name} friends {aliasId:id id aliasName:name name}}}"//
+				+ " queryAlias:withOneOptionalParam  {aliasId:id id aliasName:name name aliasAppearsIn2:appearsIn appearsIn aliasFriends:friends {id name} friends {aliasId:id id aliasName:name name aliasFriends:friends {id name} friends {aliasId2:id id aliasName2:name name}}}"//
+				+ "}");
+
+		// Go, go, go
+		MyQueryType resp = multipleQueriesRequest.execQuery( //
+				"value", "An expected returned string", //
+				"skipAppearsIn", true, //
+				"skipName", false);
+		Character queryAlias = (Character) resp.getAliasValue("queryAlias");
+		String aliasId = (String) queryAlias.getAliasValue("aliasId");
+		List<Character> friends = (List<Character>) queryAlias.getAliasValue("aliasFriends");
+		String aliasIdOfFirstFriend = (String) queryAlias.getFriends().get(0).getAliasValue("aliasId");
+		
+		... Do something with the response for this query
+	}
+```
