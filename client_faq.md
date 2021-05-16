@@ -9,7 +9,8 @@
       * [HowTo retrieve the <em>extensions</em> GraphQL response field?](#howto-retrieve-the-extensions-graphql-response-field)
       * [How to execute a query/mutation which returns a scalar?](#how-to-execute-a-querymutation-which-returns-a-scalar)
       * [How to execute a request with all parameters set in the String request?](#how-to-execute-a-request-with-all-parameters-set-in-the-string-request)
-   * [Other questions](#other-questions)
+   * [General questions](#general-questions)
+      * [What does the plugin generate?](#what-does-the-plugin-generate)
       * [There is a compilation error after a plugin upgrade](#there-is-a-compilation-error-after-a-plugin-upgrade)
 
 
