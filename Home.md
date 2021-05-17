@@ -2,7 +2,7 @@
    * [Plugin usage](#plugin-usage)
    * [Client mode](#client-mode)
    * [Server mode](#server-mode)
-   * [Projet internal](#projet-internal)
+   * [Project internal](#project-internal)
 
 
 
