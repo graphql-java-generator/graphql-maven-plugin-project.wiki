@@ -207,8 +207,8 @@ dependencies {
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
 compileJava.dependsOn generateClientCode
 
-// The line below adds the generated sources as a java source folder
-sourceSets.main.java.srcDirs += '/build/generated/graphql-maven-plugin'
+// The line below adds the generated sources as a java source folder in the IDE
+sourceSets.main.java.srcDirs += '/build/generated/sources/graphqlGradlePlugin'
 
 // Let's configure the GraphQL Gradle Plugin:
 // All available parameters are described here: 
@@ -250,7 +250,9 @@ For Gradle, do:
 gradle clean build
 ```
   
-Once you've done that, the generated code is available in _target/generated-sources/graphql-maven-plugin_. Thanks to the _build-helper-maven-plugin_, this folder should be available as a source folder in your IDE.
+Once you've done that, the generated code is available:
+* For Maven: in _target/generated-sources/graphql-maven-plugin_. Thanks to the _build-helper-maven-plugin_, this folder should be available as a source folder in your IDE.
+* For Gradle: in the _/build/generated/sources/graphqlGradlePlugin_ (for Gradle, since 1.15), thanks to the `sourceSets.main.java.srcDirs[..]` line in the build.gradle file
 
 
 # The minimal app
