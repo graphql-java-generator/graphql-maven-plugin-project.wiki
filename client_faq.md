@@ -31,7 +31,7 @@ You'll find the working samples in the [Forum sample](https://github.com/graphql
 
 The `NonSpringWithSpringGraphQLConfMain` is the new Main class, with its `main()` method. It's a Spring app, and it load the Spring context to wire everything that is needed for the GraphQL requests to be executed. You'll see at the end of the class the static getters that allows to retrieve the `QueryTypeExecutor` and `MutationTypeExecutor` executors.
 
-This `NonSpringWithSpringGraphQLConfMain` calls your existing (or to be) `OldMain.main(args)` method, to start your code, once everything is ready.
+This `NonSpringWithSpringGraphQLConfMain.run(String... args)` calls your existing (or to be) `OldMain.main(args)` method, to start your code, once everything is ready.
 
 Doing this allows you to use all the GraphQL wiring, including using the generated code. And __your own code can remaing a 'standard' java code, without Spring injection__.
 
