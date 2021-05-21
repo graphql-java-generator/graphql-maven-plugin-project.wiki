@@ -29,7 +29,11 @@ But you can keep your non-spring app with this context: you'll then have to star
 You'll find the working samples in the [Forum sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/non_spring_app):
 
 
-The `NonSpringWithSpringGraphQLConfMain` is the new `main()`. It's a Spring app, and it load the Spring context. You'll see at the end of the class the static getters that allows to retrieve the `QueryTypeExecutor` and `MutationTypeExecutor` executors:
+The `NonSpringWithSpringGraphQLConfMain` is the new Main class, with its `main()` method. It's a Spring app, and it load the Spring context to wire everything that is needed for the GraphQL requests to be executed. You'll see at the end of the class the static getters that allows to retrieve the `QueryTypeExecutor` and `MutationTypeExecutor` executors.
+
+This `NonSpringWithSpringGraphQLConfMain` calls your existing (or to be) `OldMain.main(args)` method, to start your code, once everything is ready.
+
+Doing this allows you to use all the GraphQL wiring, including using the generated code. And __your own code can remaing a 'standard' java code, without Spring injection__.
 
 ```java
 @SpringBootApplication(scanBasePackageClasses = { MinimalSpringApp.class, GraphQLConfiguration.class,
