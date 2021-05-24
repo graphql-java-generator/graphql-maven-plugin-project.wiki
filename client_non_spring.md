@@ -95,7 +95,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>1.5</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>1.16</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -192,7 +192,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.5"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.16"
 	id 'java'
 }
 
@@ -203,7 +203,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-runtime:1.5"
+	implementation "com.graphql-java-generator:graphql-java-runtime:1.16"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
@@ -254,7 +254,7 @@ gradle clean build
   
 Once you've done that, the generated code is available:
 * For Maven: in _target/generated-sources/graphql-maven-plugin_. Thanks to the _build-helper-maven-plugin_, this folder should be available as a source folder in your IDE.
-* For Gradle: in the _/build/generated/sources/graphqlGradlePlugin_ (for Gradle, since 1.15), thanks to the `sourceSets.main.java.srcDirs[..]` line in the build.gradle file
+* For Gradle: in the _/build/generated/sources/graphqlGradlePlugin_ (for Gradle, since 1.16), thanks to the `sourceSets.main.java.srcDirs[..]` line in the build.gradle file
 
 
 # The minimal app
