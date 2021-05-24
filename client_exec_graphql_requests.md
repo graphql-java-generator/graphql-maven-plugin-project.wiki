@@ -391,7 +391,7 @@ You'll find a comparison of them in the [project's wiki](https://github.com/grap
 
 # Use of GraphQL alias
 
-Since the release 1.16, you can use alias in GraphQL queries, mutations and subscriptions. The syntax is described in the [GraphQL spec](http://spec.graphql.org/June2018/#sec-Field-Alias).
+Since the release 1.15, you can use alias in GraphQL queries, mutations and subscriptions. The syntax is described in the [GraphQL spec](http://spec.graphql.org/June2018/#sec-Field-Alias).
 
 You can use them in either Partial or Full Requests, and Direct or Prepared requests.
 
