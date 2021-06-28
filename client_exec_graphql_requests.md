@@ -7,7 +7,7 @@
       * [Partial requests](#partial-requests)
    * [Use direct queries](#use-direct-queries)
    * [HowTo retrieve the <em>extensions</em> GraphQL response field](#howto-retrieve-the-extensions-graphql-response-field)
-   * [Use of Bind variables and GraphQL variables to map Java variables into GraphQL requests](#use-of-bind-variables-and-graphql-variables-to-map-java-variables-into-graphql-requests)
+   * [Use of Bind parameters and GraphQL variables to map Java variables into GraphQL requests](#use-of-bind-variables-and-graphql-variables-to-map-java-variables-into-graphql-requests)
    * [Use of GraphQL alias](#use-of-graphql-alias)
 
 
@@ -379,11 +379,11 @@ class AClass {
 }
 ```
 
-# Use of Bind variables and GraphQL variables to map Java variables into GraphQL requests
+# Use of Bind parameters and GraphQL variables to map Java variables into GraphQL requests
 
 As described here above, the plugin accepts:
 * GraphQL variables, as described in the [GraphQL spec](http://spec.graphql.org/June2018/index.html#sec-Language.Variables)
-* Bind variables
+* Bind parameters
 
 They are described here above, with samples.
 

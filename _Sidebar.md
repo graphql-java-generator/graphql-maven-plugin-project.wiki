@@ -33,6 +33,8 @@
 
 [[Execute GraphQL requests|client_exec_graphql_requests]]
 
+[[Easily execute GraphQL requests with GraphQL Repositories|client_graphql_repository]]
+
 [[Client Tutorial|client_tutorial]]
 
 [[Subscription|client_subscription]]
