@@ -3,6 +3,7 @@
 <!--ts-->
 <!--te-->
 
+Starting with release 1.17, you can use GraphQL Repositories.
 
 # GraphQL Repositories
 
@@ -375,3 +376,22 @@ public class MyUsefulClass {
 	}
 }
 ```
+
+# Using GraphQL Repositories with Spring againsy several GraphQL servers
+
+In this case, two additional rules apply:
+* One GraphQL Repository may contain requests (queries, mutations and/or subscriptions) based on only one unique GraphQL schema
+* The `QueryExecutor` of this GraphQL schema must be provided in the `queryExecutor` parameter of the `GraphQLRepository` java annotation
+
+Here is a sample:
+
+```java
+@GraphQLRepository(queryExecutor = MyQueryTypeExecutor.class)
+public interface PartialRequestGraphQLRepository extends PartialQueries {
+
+... Your Request definitions go here
+
+}
+```
+
+As `MyQueryTypeExecutor` is the query executor for the _allGraphQLCases_ schema, all queries, mutations and/or subscriptions of this GraphQL Repositories must be based on this GraphQL schema.
