@@ -2,6 +2,7 @@
    * [Configuring the GraphQL client](#configuring-the-graphql-client)
       * [Use the Spring capabilities with a non-spring App](#use-the-spring-capabilities-with-a-non-spring-app)
       * [Define the GraphQL server URL](#define-the-graphql-server-url)
+      * [Connect to more than one GraphQL servers](#connect-to-more-than-one-graphql-servers)
       * [Connect to an OAuth2 protected server](#connect-to-an-oauth2-protected-server)
       * [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
    * [Questions about GraphQL request execution](#questions-about-graphql-request-execution)
