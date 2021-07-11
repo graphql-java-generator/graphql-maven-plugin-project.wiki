@@ -32,6 +32,8 @@
 
 [[Execute GraphQL requests|client_exec_graphql_requests]]
 
+[[Connect to more than one GraphQL servers|client_more_than_one_graphql_servers]]
+
 [[Easily execute GraphQL requests with GraphQL Repositories|client_graphql_repository]]
 
 [[Client Tutorial|client_tutorial]]
