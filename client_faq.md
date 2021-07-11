@@ -144,7 +144,11 @@ For non Spring app, you'll define the GraphQL server endpoint with one of these 
     * This allows to define various configuration, depending on your `GraphQLRequest`s, including calling several GraphQL servers.
 * Create your query, mutation or subscription executor instance, from the generated code. For instance, if your GraphQL schema defines a QueryType, you can create an instance of it like this: `QueryTypeExecutor executor = new QueryTypeExecutor("https://your.server.com/your/graphql/path");`
 
+## Connect to more than one GraphQL server
 
+Starting with the 1.17 release, when in client mode, you can execute requests against more than one GraphQL servers.
+
+You'll find all the information [[On this page|client_more_than_one_graphql_servers]]
 
 ## Connect to an OAuth2 protected server
 
