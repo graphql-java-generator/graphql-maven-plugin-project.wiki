@@ -91,3 +91,16 @@ To have all the output in the console (very useful when testing), you can start 
 ```
 GraphQLServerMain -Dlogging.config=classpath:logback-local.xml
 ```
+
+# Some tricks with gradle and eclipse
+
+Eclipse seems to be unable to update the dependencies, when there is a compilation error. Unfortunately, this happens from time to time when updating the graphql-maven-plugin-logic version: if they are new plugin parameters, then as they are not defined yet in the gradle project, they are compilation errors, and the build path is not refreshed properly.
+
+To still update the build path, with the new plugin logic version (or other dependencies), you can try the proposals from [this answer](https://stackoverflow.com/a/34515161/5056068):
+* `gradle cleanEclipse`
+    * Possibly:
+    * `gradle cleanEclipseProject`
+    * `gradle cleanEclipseClasspath`
+* `gradle eclipse`
+
+This works even without applying the eclipse plugin in the build.gradle file.

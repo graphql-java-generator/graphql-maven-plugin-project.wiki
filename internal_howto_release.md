@@ -99,16 +99,9 @@ gradle.publish.secret=...
 From the root of the Gradle project, execute:
 
 ```
-gradlew clean
+gradlew clean build
 ```
 
-Then
-
-```
-gradlew build
-```
-
-(the _gradlew clean build_ doesn't seem to work)
 
 7) Create and push the _git_ tag
 

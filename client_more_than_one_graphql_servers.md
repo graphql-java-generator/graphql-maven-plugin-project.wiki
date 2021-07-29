@@ -127,11 +127,13 @@ public class Main implements CommandLineRunner {
 ```
 
 What's noticeable here is:
-* The `@SpringBootApplication` annotation specifies these packages to scan:
+* __[VERY IMPORTANT]__ The `@SpringBootApplication` annotation specifies these packages to scan. This must include the query executor that has been generated for each schema. In the above sample, there is:
     * Main's package (the application one)
     * GraphQLConfiguration's package (the runtime)
-    * MyQueryTypeExecutor's package (the allGraphQLCases GraphQL schema)
-    * QueryTypeExecutor's package (the forum GraphQL schema)
+    * One QueryExecutor for each generated schema :
+        * MyQueryTypeExecutor's package (the allGraphQLCases GraphQL schema)
+        * QueryTypeExecutor's package (the forum GraphQL schema)
+    * No MutationExecutor or SubscriptionExecutor: __only one class per generated schema__
 * `@EnableAutoConfiguration(exclude` avoids to add Spring Data autoconfiguration stuff (Hibernate, JPA...)
 * The `@EnableGraphQLRepositories` allows to use the [GraphQL Repositories|client_graphql_repository] defined in these packages
 
