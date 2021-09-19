@@ -147,7 +147,7 @@ For non Spring app, you'll define the GraphQL server endpoint with one of these 
 
 ## Connect to more than one GraphQL servers
 
-Starting with the 1.17 release, when in client mode, you can execute requests against more than one GraphQL servers.
+Starting with the 1.17.2 release, when in client mode, you can execute requests against more than one GraphQL servers.
 
 You'll find all the information [[On this page|client_more_than_one_graphql_servers]]
 

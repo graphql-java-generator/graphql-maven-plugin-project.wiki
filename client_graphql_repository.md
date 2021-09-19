@@ -7,7 +7,7 @@
 
 <!--te-->
 
-Starting with release 1.17, you can use GraphQL Repositories.
+Starting with release 1.17.2, you can use GraphQL Repositories.
 
 # GraphQL Repositories
 

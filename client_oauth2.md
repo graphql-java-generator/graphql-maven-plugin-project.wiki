@@ -168,6 +168,8 @@ public class MinimalOAuthApp implements CommandLineRunner {
 		System.out.println(queryType.withoutParameters(query));
 	}
 
+	// If you're using the springBeanSuffix plugin parameter, this suffix MUST be added to
+	// the serverOAuth2AuthorizedClientExchangeFilterFunction bean name
 	@Bean
 	ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction(
 			ReactiveClientRegistrationRepository clientRegistrations) {
@@ -183,9 +185,9 @@ What happened there?
 
 Just some Spring magic... !  :)
 
-The `serverOAuth2AuthorizedClientExchangeFilterFunction` is marked as Spring bean (same as the _@Component_ on a class). So its auto loaded into the Spring's beans container. This tells Spring Boot to configure Spring Securities.
+The `serverOAuth2AuthorizedClientExchangeFilterFunction` (or `serverOAuth2AuthorizedClientExchangeFilterFunctionYourSuffix` if you're using the `springBeanSuffix` plugin parameter) is marked as Spring bean (same as the _@Component_ on a class). So its auto loaded into the Spring's beans container. This tells Spring Boot to configure Spring Securities.
 
-The _serverOAuth2AuthorizedClientExchangeFilterFunction_ is responsible for each subsequence http request to:
+The `serverOAuth2AuthorizedClientExchangeFilterFunction` is responsible for each subsequence http request to:
 * Check that there is a valid OAuth2 token
     * If there is no token, a request to the OAuth authorization server is issued
     * If there is an expired token, a refresh request is issued

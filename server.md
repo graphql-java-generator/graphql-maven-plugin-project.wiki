@@ -78,7 +78,7 @@ Create a new Maven Project, with this pom, for instance :
 			<plugin>
 				<groupId>com.graphql-java</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>1.16</version>
+				<version>1.17.2</version>
 				<executions>
 					<execution>
 						<goals>

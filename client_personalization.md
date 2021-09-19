@@ -33,6 +33,8 @@ So, you can personalize the plugin behavior by:
     * the beans defined in the GraphQL plugin's auto-configuration class. Take a look at the [[Client Spring page|client_spring]] for more information.
     * the beans defined by Sprint Boot. You'll find lots of documentation about this on the net.
 
+__Important note__: if you're using the `springBeanSuffix` plugin parameter, then all the bean you define must be suffixed by the suffix defined in `springBeanSuffix`.
+
 # [Deprecated] Use a preconfigured Jersey client
 
 If you don't use the Spring app, you can use a preconfigured Jersey client instance to support customization of the rest request:
