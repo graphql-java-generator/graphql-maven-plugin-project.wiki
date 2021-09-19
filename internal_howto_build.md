@@ -8,6 +8,7 @@
       * [Compile the samples](#compile-the-samples)
    * [Help for debugging](#help-for-debugging)
       * [View server output](#view-server-output)
+   * [Some tricks with gradle and eclipse](#some-tricks-with-gradle-and-eclipse)
 
 
 
