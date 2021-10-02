@@ -100,7 +100,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>1.17.2</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>1.17.3</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -197,7 +197,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.17.2"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.17.3"
 	id 'java'
 }
 
@@ -208,7 +208,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-runtime:1.17.2"
+	implementation "com.graphql-java-generator:graphql-java-runtime:1.17.3"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
@@ -293,32 +293,32 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.graphql_java_generator.client.GraphQLConfiguration;
-import com.graphql_java_generator.samples.forum.client.graphql.forum.client.MutationTypeExecutor;
-import com.graphql_java_generator.samples.forum.client.graphql.forum.client.QueryTypeExecutor;
-import com.graphql_java_generator.samples.forum.client.graphql.forum.client.SubscriptionTypeExecutor;
+import com.graphql_java_generator.samples.forum.client.graphql.forum.client.MutationExecutor;
+import com.graphql_java_generator.samples.forum.client.graphql.forum.client.QueryExecutor;
+import com.graphql_java_generator.samples.forum.client.graphql.forum.client.SubscriptionExecutor;
 
-@SpringBootApplication(scanBasePackageClasses = { MinimalSpringApp.class, GraphQLConfiguration.class, QueryTypeExecutor.class })
+@SpringBootApplication(scanBasePackageClasses = { MinimalSpringApp.class, GraphQLConfiguration.class, QueryExecutor.class })
 public class MinimalSpringApp implements CommandLineRunner {
 
 	/**
 	 * The executor, that allows to execute GraphQL queries. The class name is the one defined in the GraphQL schema.
 	 */
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 
 	/**
 	 * The executor, that allows to execute GraphQL mutations. The class name is the one defined in the GraphQL schema.
 	 * It will be null if no mutation has been defined.
 	 */
 	@Autowired(required = false)
-	MutationTypeExecutor mutationExecutor;
+	MutationExecutor mutationExecutor;
 
 	/**
 	 * The executor, that allows to execute GraphQL subscriptions. The class name is the one defined in the GraphQL
 	 * schema. It will be null if no subscription has been defined.
 	 */
 	@Autowired(required = false)
-	SubscriptionTypeExecutor subscriptionExecutor;
+	SubscriptionExecutor subscriptionExecutor;
 
 	public static void main(String[] args) {
 		SpringApplication.run(MinimalSpringApp.class, args);
@@ -344,7 +344,7 @@ public class MinimalSpringApp implements CommandLineRunner {
 Here are the main explanation about this class:
 * The _@SpringBootApplication_ annotation indicates to Spring that it's a Spring Boot app. 
     * Its _scanBasePackageClasses_ parameter contains three classes, that indicates the root packages, from which Spring will look for Spring beans. In this case, the Spring beans are the classes marked by the `@Configuration` annotation.
-    * _scanBasePackageClasses_ must contain at least your main class, and the _GraphQLConfiguration_ and _QueryTypeExecutor_ classes.
+    * _scanBasePackageClasses_ must contain at least your main class, and the _GraphQLConfiguration_ and _QueryExecutor_ classes.
 * The _@Autowired_ annotation indicates to Spring that it must initialize this attributes with the relevant Spring bean, found from the root packages indicated by _scanBasePackageClasses_.
     * This is the heart of the IoC capability, which itself is the core of Spring. You'll find lots of information on the net.
     * These attributes will be initialized, before the _run_ method is called.  
@@ -413,9 +413,9 @@ Here is a sample:
 public class GraphQLRequestsImpl implements GraphQLRequests {
 
 	@Autowired
-	QueryTypeExecutor queryTypeExecutor;
+	QueryExecutor queryTypeExecutor;
 	@Autowired
-	MutationTypeExecutor mutationTypeExecutor;
+	MutationExecutor mutationTypeExecutor;
 
 	// Below are the GraphQLRequests, that are created at initialization time.
 	GraphQLRequest boardsSimpleRequest;

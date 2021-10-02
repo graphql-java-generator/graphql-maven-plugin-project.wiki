@@ -114,9 +114,9 @@ Here is the content of this class:
 public class CustomGraphQLWiring extends GraphQLWiring {
 
 	@Override
-	protected TypeRuntimeWiring.Builder addWiringForSubscriptionType(TypeRuntimeWiring.Builder typeWiring) {
+	protected TypeRuntimeWiring.Builder addWiringForSubscription(TypeRuntimeWiring.Builder typeWiring) {
 		typeWiring.dataFetcher("subscribeToNewPost",
-				graphQLDataFetchers.dataFetchersDelegateSubscriptionTypeSubscribeToNewPost());
+				graphQLDataFetchers.dataFetchersDelegateSubscriptionSubscribeToNewPost());
 		return typeWiring;
 	}
 
@@ -154,7 +154,7 @@ Here is the content of this class:
 public class CustomGraphQLDataFetchers extends org.forum.server.graphql.GraphQLDataFetchers {
 
 	@Override
-	public DataFetcher<Board> dataFetchersDelegateMutationTypeCreateBoard() {
+	public DataFetcher<Board> dataFetchersDelegateMutationCreateBoard() {
 		return dataFetchingEnvironment -> {
 			String name = (String) graphqlUtils.getArgument(dataFetchingEnvironment.getArgument("name"),
 					"${argument.type.graphQLTypeSimpleName}", "java.lang.Long", String.class);
@@ -166,7 +166,7 @@ public class CustomGraphQLDataFetchers extends org.forum.server.graphql.GraphQLD
 			try {
 				// HERE IS WHAT's CHANGED IN THIS OVERRIDEN VERSION:
 				// We add " (Overridden DataFetcher)" to the name
-				ret = dataFetchersDelegateMutationType.createBoard(dataFetchingEnvironment,
+				ret = dataFetchersDelegateMutation.createBoard(dataFetchingEnvironment,
 						name + " (Overridden DataFetcher)", publiclyAvailable);
 			} catch (NoSuchElementException e) {
 				// There was no items in the Optional

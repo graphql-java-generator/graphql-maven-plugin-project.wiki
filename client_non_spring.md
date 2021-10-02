@@ -95,7 +95,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>1.17.2</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>1.17.3</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -192,7 +192,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.17.2"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.17.3"
 	id 'java'
 }
 
@@ -203,7 +203,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-runtime:1.17.2"
+	implementation "com.graphql-java-generator:graphql-java-runtime:1.17.3"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
@@ -268,14 +268,14 @@ import java.util.Date;
 
 import com.graphql_java_generator.exception.GraphQLRequestExecutionException;
 import com.graphql_java_generator.exception.GraphQLRequestPreparationException;
-import com.graphql_java_generator.samples.forum.client.graphql.forum.client.QueryTypeExecutor;
+import com.graphql_java_generator.samples.forum.client.graphql.forum.client.QueryExecutor;
 
 public class MinimalNonSpringApp {
 
 	public static void main(String[] args) throws GraphQLRequestExecutionException, GraphQLRequestPreparationException {
 		// The executor, that allows to execute GraphQL queries. The class name is the one defined in the GraphQL schema.
 		// You can instanciate in the same way the mutation and the subscription executors.
-		QueryTypeExecutor queryExecutor = new QueryTypeExecutor("http://localhost:8180/graphql");
+		QueryExecutor queryExecutor = new QueryExecutor("http://localhost:8180/graphql");
 
 		// A basic demo of input parameters
 		Date date = new Date(2019 - 1900, 12 - 1, 20);

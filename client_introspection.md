@@ -28,7 +28,7 @@ You can then execute introspection queries like this:
   
 ```java
 // your.target.package is the package defined in the pom or build.gradle file, as the 'packageName'
-import your.target.package.QueryTypeExecutor;
+import your.target.package.QueryExecutor;
 import your.target.package.__Schema;
 import your.target.package.__Type;
 
@@ -36,7 +36,7 @@ import your.target.package.__Type;
 public class MyClass {
 
 	@Autowired
-	QueryTypeExecutor executor;
+	QueryExecutor executor;
 
 	public __Schema getSchema() {
 		return executor.__schema("{types {name fields {name type {name}}}}");

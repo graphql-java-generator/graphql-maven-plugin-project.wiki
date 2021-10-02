@@ -94,7 +94,7 @@ public class MyClass {
 
 	// Spring will autowired the query executor at initialization time
 	@Autowired
-	QueryTypeExecutor myQuery;
+	QueryExecutor myQuery;
 	
 	GraphQLRequest request;
 	
@@ -134,7 +134,7 @@ public class MyClass {
 
 	// Spring will autowired the query executor at initialization time
 	@Autowired
-	QueryTypeExecutor myQuery;
+	QueryExecutor myQuery;
 
 	@PostConstruct
 	void init() {
@@ -179,7 +179,7 @@ Below is a sample of the client code:
 public class MyClass {
 
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 	
 	GraphQLRequest topicsRequest;
 
@@ -214,7 +214,7 @@ Below is a sample of a request, with bind parameters for a directive:
 public class MyClass {
 
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 	
 	GraphQLRequest topicsRequest;
 
@@ -253,7 +253,7 @@ The previous sample then becomes:
 public class MyClass {
 
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 	
 	GraphQLRequest topicsRequest;
 
@@ -302,7 +302,7 @@ Here is a sample with the bind parameters value given as method parameters:
 public class MyClass {
 
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 
 	void exec(Date since, String memberName, String memberId) {		
 		// The topic query accept one parameter: the board name
@@ -329,7 +329,7 @@ Here is a sample with the bind parameters value given as a map:
 public class MyClass {
 
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 
 	void exec(Date since, String memberName, String memberId) {	
 		Map<String, Object> params = new HashMap<>();
@@ -361,11 +361,11 @@ To retrieve its value, you can do, for instance:
 class AClass {
 	
 	@Autowired
-	MyQueryTypeExecutor myQuery;
+	MyQueryExecutor myQuery;
 		
 	public void doSomething() {
 		// Retrieve the result as a full query
-		MyQueryType resp = myQuery.exec("{directiveOnQuery}"); 
+		MyQuery resp = myQuery.exec("{directiveOnQuery}"); 
 		
 		// You can then retrieve the whole extensions field as a map
 		Map<String, JsonNode> map = resp.getExtensionsAsMap();
@@ -426,7 +426,7 @@ And with a Full request:
 				+ "}");
 
 		// Go, go, go
-		MyQueryType resp = multipleQueriesRequest.execQuery( //
+		MyQuery resp = multipleQueriesRequest.execQuery( //
 				"value", "An expected returned string", //
 				"skipAppearsIn", true, //
 				"skipName", false);

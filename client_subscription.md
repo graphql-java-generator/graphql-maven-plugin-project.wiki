@@ -46,7 +46,7 @@ Here is a sample:
 public class SubscriptionRequests {
 
 	@Autowired
-	SubscriptionTypeExecutor subscriptionTypeExecutor;
+	SubscriptionExecutor subscriptionTypeExecutor;
 	
 	GraphQLRequest subscriptionRequest;
 	
@@ -93,7 +93,7 @@ Below is a sample of the client code:
 public class SubscriptionRequests {
 
 	@Autowired
-	SubscriptionTypeExecutor subscriptionTypeExecutor;
+	SubscriptionExecutor subscriptionTypeExecutor;
 	
 	GraphQLRequest subscriptionRequest;
 	
@@ -132,7 +132,7 @@ Here is a sample with the bind parameters value given as method parameters:
 public class SubscriptionRequests {
 
 	@Autowired
-	SubscriptionTypeExecutor subscriptionExecutor;
+	SubscriptionExecutor subscriptionExecutor;
 
 	public SubscriptionClient subscribe(PostSubscriptionCallback<Post> postSubscriptionCallback) {
 		// The subscription request accepts one parameter. If you don't want to provide it, you can give it the null value

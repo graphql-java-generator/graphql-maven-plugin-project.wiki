@@ -7,7 +7,7 @@
 
 <!--te-->
 
-Starting with release 1.17.2, you can use GraphQL Repositories.
+Starting with release 1.17.3, you can use GraphQL Repositories.
 
 # GraphQL Repositories
 
@@ -227,7 +227,7 @@ When defining a method that is mapped to a GraphQL Partial Request, it must resp
 * The method must have these parameters:
     * _(for subscription only)_ The first parameter must be a `SubscriptionCallback<Xxxx>`, where _Xxxx_ is the type of the subscription field, that is: the GraphQL type that will be received for each subscription notification.
     * You must provide the exact same method parameters as the field parameters for the query, mutation or subscription field, as defined in the GraphQL schema
-        * For instance, for this `query1` query: `QueryType {query1(param1: Int!, param2: MyInputType): MyGraphQLType}`, the GraphQL Repository java method should like this: `public MyGraphQLType query1(Integer p1, MyInputType p2)`, where the method name is free if you used the requestName parameter of the `@PartialRequest` java annotation.
+        * For instance, for this `query1` query: `Query {query1(param1: Int!, param2: MyInputType): MyGraphQLType}`, the GraphQL Repository java method should like this: `public MyGraphQLType query1(Integer p1, MyInputType p2)`, where the method name is free if you used the requestName parameter of the `@PartialRequest` java annotation.
         * These parameters __must not__ be annotated by the `@BindParameter` java annotation.
         * Of course, of your query, mutation or subscription has no parameter, then the java method will have no such parameter.
     * You can then add any number of method parameters. Each of these parameters must map to a Bind Parameter. As such, they must be annotated with the `@BindParameter` java annotation. 
@@ -245,7 +245,7 @@ Here is a sample of a GraphQL Repository, with Partial Requests:
 @GraphQLRepository
 public interface GraphQLRepositoryTestCase {
 
-	// withOneOptionalParam is a field of the QueryType GraphQL type
+	// withOneOptionalParam is a field of the Query GraphQL type
 	@PartialRequest(request = "{appearsIn name}")
 	public Character withOneOptionalParam(CharacterInput character) throws GraphQLRequestExecutionException;
 
@@ -359,9 +359,9 @@ public class MyUsefulClass {
 	private MyGraphQLRepository myGraphQLRepo;
 
 	public MyUsefulClass(String endpoint) {
-		QueryTypeExecutor queryExecutor = new QueryTypeExecutor(endpoint);
-		MutationTypeExecutor mutationExecutor = new MutationTypeExecutor(endpoint);
-		SubscriptionTypeExecutor subscriptionExecutor = new SubscriptionTypeExecutor(endpoint);
+		QueryExecutor queryExecutor = new QueryExecutor(endpoint);
+		MutationExecutor mutationExecutor = new MutationExecutor(endpoint);
+		SubscriptionExecutor subscriptionExecutor = new SubscriptionExecutor(endpoint);
 		
 		//Step 1: create the invocationHandler
 		GraphQLRepositoryInvocationHandler<MyGraphQLRepository> invocationHandler = new GraphQLRepositoryInvocationHandler<MyGraphQLRepository>

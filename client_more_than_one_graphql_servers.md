@@ -19,7 +19,7 @@
 
 # Introduction
     
-Starting with release 1.17.2, the generated code can attack as many GraphQL servers as you want. Previous releases could be configured to connect to only one GraphQL server.
+Starting with release 1.17.3, the generated code can attack as many GraphQL servers as you want. Previous releases could be configured to connect to only one GraphQL server.
 
 This comes with little impact on the configuration. You'll find all the info on this page.
 
@@ -115,7 +115,7 @@ In the [allGraphQLCases provided sample](https://github.com/graphql-java-generat
 ```java
 @SuppressWarnings("deprecation")
 @SpringBootApplication(scanBasePackageClasses = { Main.class, GraphQLConfiguration.class, MyQueryTypeExecutor.class,
-		QueryTypeExecutor.class })
+		QueryExecutor.class })
 @EnableAutoConfiguration(exclude = { DataSourceAutoConfiguration.class,
 		DataSourceTransactionManagerAutoConfiguration.class, HibernateJpaAutoConfiguration.class })
 @EnableGraphQLRepositories({ "org.allGraphQLCases.demo.impl", "org.allGraphQLCases.subscription.graphqlrepository" })
@@ -132,7 +132,7 @@ What's noticeable here is:
     * GraphQLConfiguration's package (the runtime)
     * One QueryExecutor for each generated schema :
         * MyQueryTypeExecutor's package (the allGraphQLCases GraphQL schema)
-        * QueryTypeExecutor's package (the forum GraphQL schema)
+        * QueryExecutor's package (the forum GraphQL schema)
     * No MutationExecutor or SubscriptionExecutor: __only one class per generated schema__
 * `@EnableAutoConfiguration(exclude` avoids to add Spring Data autoconfiguration stuff (Hibernate, JPA...)
 * The `@EnableGraphQLRepositories` allows to use the [GraphQL Repositories|client_graphql_repository] defined in these packages

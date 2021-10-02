@@ -40,7 +40,7 @@ __Important note__: if you're using the `springBeanSuffix` plugin parameter, the
 If you don't use the Spring app, you can use a preconfigured Jersey client instance to support customization of the rest request:
 
 ```java
-    public QueryTypeExecutor(String graphqlEndpoint, Client client, ObjectMapper objectMapper)
+    public QueryExecutor(String graphqlEndpoint, Client client, ObjectMapper objectMapper)
 ```
 
 

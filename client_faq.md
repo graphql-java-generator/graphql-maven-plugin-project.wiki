@@ -30,7 +30,7 @@ But you can keep your non-spring app with this context: you'll then have to star
 You'll find the working samples in the [Forum sample](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client/src/main/java/com/graphql_java_generator/non_spring_app):
 
 
-The `NonSpringWithSpringGraphQLConfMain` is the new Main class, with its `main()` method. It's a Spring app, and it load the Spring context to wire everything that is needed for the GraphQL requests to be executed. You'll see at the end of the class the static getters that allows to retrieve the `QueryTypeExecutor` and `MutationTypeExecutor` executors.
+The `NonSpringWithSpringGraphQLConfMain` is the new Main class, with its `main()` method. It's a Spring app, and it load the Spring context to wire everything that is needed for the GraphQL requests to be executed. You'll see at the end of the class the static getters that allows to retrieve the `QueryExecutor` and `MutationExecutor` executors.
 
 This `NonSpringWithSpringGraphQLConfMain.run(String... args)` calls your existing (or to be) `OldMain.main(args)` method, to start your code, once everything is ready.
 
@@ -38,7 +38,7 @@ Doing this allows you to use all the GraphQL wiring, including using the generat
 
 ```java
 @SpringBootApplication(scanBasePackageClasses = { MinimalSpringApp.class, GraphQLConfiguration.class,
-		QueryTypeExecutor.class })
+		QueryExecutor.class })
 public class NonSpringWithSpringGraphQLConfMain implements CommandLineRunner {
 
 	/**
@@ -50,21 +50,21 @@ public class NonSpringWithSpringGraphQLConfMain implements CommandLineRunner {
 	 * The executor, that allows to execute GraphQL queries. The class name is the one defined in the GraphQL schema.
 	 */
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 
 	/**
 	 * The executor, that allows to execute GraphQL mutations. The class name is the one defined in the GraphQL schema.
 	 * It will be null if no mutation has been defined.
 	 */
 	@Autowired(required = false)
-	MutationTypeExecutor mutationExecutor;
+	MutationExecutor mutationExecutor;
 
 	/**
 	 * The executor, that allows to execute GraphQL subscriptions. The class name is the one defined in the GraphQL
 	 * schema. It will be null if no subscription has been defined.
 	 */
 	@Autowired(required = false)
-	SubscriptionTypeExecutor subscriptionExecutor;
+	SubscriptionExecutor subscriptionExecutor;
 
 	public static void main(String[] args) {
 		SpringApplication.run(MinimalSpringApp.class, args);
@@ -82,20 +82,20 @@ public class NonSpringWithSpringGraphQLConfMain implements CommandLineRunner {
 	}
 
 	/**
-	 * Getter for the {@link QueryTypeExecutor} that has been loaded by Spring
+	 * Getter for the {@link QueryExecutor} that has been loaded by Spring
 	 * 
 	 * @return
 	 */
-	public static QueryTypeExecutor getQueryTypeExecutor() {
+	public static QueryExecutor getQueryExecutor() {
 		return nonSpringWithSpringGraphQLConfApp.queryExecutor;
 	}
 
 	/**
-	 * Getter for the {@link SubscriptionTypeExecutor} that has been loaded by Spring
+	 * Getter for the {@link SubscriptionExecutor} that has been loaded by Spring
 	 * 
 	 * @return
 	 */
-	public static SubscriptionTypeExecutor getSubscriptionTypeExecutor() {
+	public static SubscriptionExecutor getSubscriptionExecutor() {
 		return nonSpringWithSpringGraphQLConfApp.subscriptionExecutor;
 	}
 }
@@ -120,7 +120,7 @@ public class OldMain {
 						+ date + "'");
 
 		// In the below line, NonSpringWithSpringGraphQLConfApp static getter is used to retrieve the QueryExecutor
-		System.out.println(NonSpringWithSpringGraphQLConfMain.getQueryTypeExecutor()
+		System.out.println(NonSpringWithSpringGraphQLConfMain.getQueryExecutor()
 				.boards("{id name publiclyAvailable topics(since: &param){id}}", "param", date));
 
 		System.out.println("Normal end of the application");
@@ -143,11 +143,11 @@ For non Spring app, you'll define the GraphQL server endpoint with one of these 
     * As this method is static, this configuration is then available for all your `GraphQLRequest`s. This is nice if you attack only one GraphQL server.
 * Call the `setInstanceConfiguration(GraphQLConfiguration)` method of your `GraphQLRequest` that you've got from the query, mutation or subscription class (see the [[Execute GraphQL Requests page|client_exec_graphql_requests]] for more info on getting a `GraphQLRequest`.
     * This allows to define various configuration, depending on your `GraphQLRequest`s, including calling several GraphQL servers.
-* Create your query, mutation or subscription executor instance, from the generated code. For instance, if your GraphQL schema defines a QueryType, you can create an instance of it like this: `QueryTypeExecutor executor = new QueryTypeExecutor("https://your.server.com/your/graphql/path");`
+* Create your query, mutation or subscription executor instance, from the generated code. For instance, if your GraphQL schema defines a Query, you can create an instance of it like this: `QueryExecutor executor = new QueryExecutor("https://your.server.com/your/graphql/path");`
 
 ## Connect to more than one GraphQL servers
 
-Starting with the 1.17.2 release, when in client mode, you can execute requests against more than one GraphQL servers.
+Starting with the 1.17.3 release, when in client mode, you can execute requests against more than one GraphQL servers.
 
 You'll find all the information [[On this page|client_more_than_one_graphql_servers]]
 
@@ -204,11 +204,11 @@ To retrieve its value, you can do, for instance:
 class AClass {
 	
 	@Autowired
-	MyQueryTypeExecutor myQuery;
+	MyQueryExecutor myQuery;
 		
 	public void doSomething() {
 		// Retrieve the result as a full query
-		MyQueryType resp = myQuery.exec("{directiveOnQuery}"); 
+		MyQuery resp = myQuery.exec("{directiveOnQuery}"); 
 		
 		// You can then retrieve the whole extensions field as a map
 		Map<String, JsonNode> map = resp.getExtensionsAsMap();
@@ -231,7 +231,7 @@ For Full requests, the request is the same as in graphiql:
 public class YourClass {
 
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 
 	GraphQLRequest request;
 	
@@ -254,7 +254,7 @@ For Partial Requests, just give an empty response field list:
 public class YourClass {
 
 	@Autowired
-	QueryTypeExecutor queryExecutor;
+	QueryExecutor queryExecutor;
 
 	GraphQLRequest request;
 	
