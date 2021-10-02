@@ -46,14 +46,14 @@ Here is a sample:
 public class SubscriptionRequests {
 
 	@Autowired
-	SubscriptionExecutor subscriptionTypeExecutor;
+	SubscriptionExecutor subscriptionExecutor;
 	
 	GraphQLRequest subscriptionRequest;
 	
 	// Let's prepare the request, once the bean is ready (and the autowired attributes have been set by Spring)
 	@PostConstruct
 	public void init() {
-		subscriptionRequest = subscriptionTypeExecutor.getGraphQLRequest(
+		subscriptionRequest = subscriptionExecutor.getGraphQLRequest(
 				"subscription sub($boardNameParam: String!) {subscribeToNewPost(boardName: $boardNameParam){}}");
 				getSubscribeToNewPostGraphQLRequest("{id date author publiclyAvailable title content}");
 	}
@@ -93,14 +93,14 @@ Below is a sample of the client code:
 public class SubscriptionRequests {
 
 	@Autowired
-	SubscriptionExecutor subscriptionTypeExecutor;
+	SubscriptionExecutor subscriptionExecutor;
 	
 	GraphQLRequest subscriptionRequest;
 	
 	// Let's prepare the request, once the bean is ready (and the autowired attributes have been set by Spring)
 	@PostConstruct
 	public void init() {
-		subscriptionRequest = subscriptionTypeExecutor.getSubscribeToNewPostGraphQLRequest
+		subscriptionRequest = subscriptionExecutor.getSubscribeToNewPostGraphQLRequest
 			("{id date author publiclyAvailable title content}");
 	}
 
@@ -109,7 +109,7 @@ public class SubscriptionRequests {
 		
 		// Execution of a partial request. The subscribeToNewPost has one parameter: boardName. This parameter is
 		// expected from the subscribeToNewPost, as this is a partial request.
-		return subscriptionTypeExecutor.subscribeToNewPost(subscriptionRequest, callback, "Board name 1");
+		return subscriptionExecutor.subscribeToNewPost(subscriptionRequest, callback, "Board name 1");
 	}
 }
 ```

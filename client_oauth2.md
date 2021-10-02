@@ -147,11 +147,11 @@ We're starting with the [[basic Spring app|client_spring]].
 Adding the OAuth2 capability is as simple as adding the `ServerOAuth2AuthorizedClientExchangeFilterFunction`, like in the sample below:
 
 ```java
-@SpringBootApplication(scanBasePackageClasses = { MinimalOAuthApp.class, GraphQLConfiguration.class, MyQueryTypeExecutor.class })
+@SpringBootApplication(scanBasePackageClasses = { MinimalOAuthApp.class, GraphQLConfiguration.class, QueryExecutor.class })
 public class MinimalOAuthApp implements CommandLineRunner {
 
 	@Autowired
-	MyQueryTypeExecutor queryType;
+	QueryExecutor queryExecutor;
 
 	public static void main(String[] args) {
 		SpringApplication.run(MinimalOAuthApp.class, args);
@@ -165,7 +165,7 @@ public class MinimalOAuthApp implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		String query = "{appearsIn name }";
 		System.out.println("Executing this query: '" + query + "'");
-		System.out.println(queryType.withoutParameters(query));
+		System.out.println(queryExecutor.withoutParameters(query));
 	}
 
 	// If you're using the springBeanSuffix plugin parameter, this suffix MUST be added to

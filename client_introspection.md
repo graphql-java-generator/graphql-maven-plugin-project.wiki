@@ -53,7 +53,7 @@ public class MyClass {
 In the generated code, a field named __typename is added into each java class that is actually a GraphQL type. So you can ask for the GraphQL type name of a response with a query request like this one:   
 
 ```java
-AllFieldCases allFieldCases = queryTypeExecutor.allFieldCases("{id __typename {friends __typename}}", null);
+AllFieldCases allFieldCases = queryExecutor.allFieldCases("{id __typename {friends __typename}}", null);
 ```
   
     

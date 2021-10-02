@@ -290,7 +290,7 @@ Here is a sample:
 import com.graphql_java_generator.client.graphqlrepository.EnableGraphQLRepositories;
 
 @Configuration
-@ComponentScan(basePackageClasses = { GraphQLConfiguration.class, MyQueryTypeExecutor.class })
+@ComponentScan(basePackageClasses = { GraphQLConfiguration.class, QueryExecutor.class })
 @EnableGraphQLRepositories({ "org.allGraphQLCases.demo.impl", "org.allGraphQLCases.subscription.graphqlrepository" })
 public class SpringTestConfig {
 
@@ -390,7 +390,7 @@ In this case, two additional rules apply:
 Here is a sample:
 
 ```java
-@GraphQLRepository(queryExecutor = MyQueryTypeExecutor.class)
+@GraphQLRepository(queryExecutor = QueryExecutor.class)
 public interface PartialRequestGraphQLRepository extends PartialQueries {
 
 ... Your Request definitions go here
@@ -398,4 +398,4 @@ public interface PartialRequestGraphQLRepository extends PartialQueries {
 }
 ```
 
-As `MyQueryTypeExecutor` is the query executor for the _allGraphQLCases_ schema, all queries, mutations and/or subscriptions of this GraphQL Repositories must be based on this GraphQL schema.
+As `QueryExecutor` is the query executor for the _Forum_ schema, all queries, mutations and/or subscriptions of this GraphQL Repositories must be based on this GraphQL schema.

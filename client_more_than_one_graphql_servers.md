@@ -127,7 +127,7 @@ public class Main implements CommandLineRunner {
 ```
 
 What's noticeable here is:
-* __[VERY IMPORTANT]__ The `@SpringBootApplication` annotation specifies these packages to scan. This must include the query executor that has been generated for each schema. In the above sample, there is:
+* __[VERY IMPORTANT]__ The `@SpringBootApplication` annotation specifies these packages to scan. This must include the query executors that has been generated for each schema. In the above sample, there is:
     * Main's package (the application one)
     * GraphQLConfiguration's package (the runtime)
     * One QueryExecutor for each generated schema :
@@ -208,7 +208,9 @@ public interface PartialRequestGraphQLRepository extends PartialQueries {
 }
 ```
 
-As `MyQueryTypeExecutor` is the query executor for the _allGraphQLCases_ schema, all queries, mutations and/or subscriptions of this GraphQL Repositories must be based on this GraphQL schema.
+As `MyQueryTypeExecutor` is the query executor for the _allGraphQLCases_ schema, all queries, mutations and/or subscriptions of this GraphQL Repositories must be based on this GraphQL schema. It's name this way, as the Query type's name in this GraphQL schema is `MyQueryType`.
+
+The default name for a Query type is actually `Query`. In this case, the query executor is named `QueryExecutor`.
 
 
 

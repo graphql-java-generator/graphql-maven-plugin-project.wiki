@@ -413,9 +413,9 @@ Here is a sample:
 public class GraphQLRequestsImpl implements GraphQLRequests {
 
 	@Autowired
-	QueryExecutor queryTypeExecutor;
+	QueryExecutor queryExecutor;
 	@Autowired
-	MutationExecutor mutationTypeExecutor;
+	MutationExecutor mutationExecutor;
 
 	// Below are the GraphQLRequests, that are created at initialization time.
 	GraphQLRequest boardsSimpleRequest;
@@ -425,27 +425,27 @@ public class GraphQLRequestsImpl implements GraphQLRequests {
 	@PostConstruct
 	public void init() throws GraphQLRequestPreparationException {
 		// No field specified: all scalar fields of the root type will be queried
-		boardsSimpleRequest = queryTypeExecutor.getBoardsGraphQLRequest(null);
-		boardsAndTopicsRequest = queryTypeExecutor.getBoardsGraphQLRequest("{id name publiclyAvailable topics(since:?since){id}}");
-		topicAuthorPostAuthorRequest = queryTypeExecutor
+		boardsSimpleRequest = queryExecutor.getBoardsGraphQLRequest(null);
+		boardsAndTopicsRequest = queryExecutor.getBoardsGraphQLRequest("{id name publiclyAvailable topics(since:?since){id}}");
+		topicAuthorPostAuthorRequest = queryExecutor
 				.getTopicsGraphQLRequest("{id date author{name email alias id type} nbPosts title content "
 						+ "posts(memberId:?memberId, memberName: ?memberName, since: &sinceParam){id date author{name email alias} title content}}");
 	}
 
 	@Override
 	public List<Board> boardsSimple() throws GraphQLRequestExecutionException {
-		return queryTypeExecutor.boards(boardsSimpleRequest);
+		return queryExecutor.boards(boardsSimpleRequest);
 	}
 
 	@Override
 	public List<Board> boardsAndTopicsWithFieldParameter(Date since)
 			throws GraphQLRequestExecutionException, GraphQLRequestPreparationException {
-		return queryTypeExecutor.boards(boardsAndTopicsRequest, "since", since);
+		return queryExecutor.boards(boardsAndTopicsRequest, "since", since);
 	}
 
 	@Override
 	public List<Topic> topicAuthorPostAuthor(String boardName, Date since) throws GraphQLRequestExecutionException {
-		return queryTypeExecutor.topics(topicAuthorPostAuthorRequest, boardName, "sinceParam", since);
+		return queryExecutor.topics(topicAuthorPostAuthorRequest, boardName, "sinceParam", since);
 	}
 }
 ```

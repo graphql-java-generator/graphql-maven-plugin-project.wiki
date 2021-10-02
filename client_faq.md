@@ -279,7 +279,7 @@ If you provide a full string, that contains all the parameters, you can do this:
 public class MyClass {
 
 	@Autowired
-	AnotherMutationTypeExecutor mutationType;
+	MutationExecutor mutationExecutor;
 	
 	public void myMethod() {
 		GraphQLRequest graphQLRequest = new GraphQLRequest(//
@@ -291,7 +291,7 @@ public class MyClass {
 		);
 
 		// You can can execute the full query, without providing any parameter (as everything is set in the provided request
-		Human human = mutationType.execWithBindValues(graphQLRequest, null).getCreateHuman();
+		Human human = mutationExecutor.execWithBindValues(graphQLRequest, null).getCreateHuman();
 	}
 }
 ```
