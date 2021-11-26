@@ -147,13 +147,58 @@ For non Spring app, you'll define the GraphQL server endpoint with one of these 
 
 ## Connect to more than one GraphQL servers
 
-Starting with the 1.17.3 release, when in client mode, you can execute requests against more than one GraphQL servers.
+Starting with the 1.18 release, when in client mode, you can execute requests against more than one GraphQL servers.
 
 You'll find all the information [[On this page|client_more_than_one_graphql_servers]]
 
 ## Connect to an OAuth2 protected server
 
 You'll find all the info on the [[OAuth2 client page|client_oauth2]]
+
+## Add new Exchange Filter Function (includes add specific headers to the request)
+
+A Spring Exchange Filter Function allows to interact with the request or with the response. You'll find more information in the [Spring apidoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/reactive/function/client/ExchangeFunction.html), and a sample in the [Baeldung site](https://www.baeldung.com/spring-webclient-filters).
+
+To do this, you'll need to define your own Spring Exchange Filter Function, than to override the Spring webClient provided by the plugin.
+
+__Step 1: define your own Spring Exchange Filter Function__
+
+To do this, you can take a look at the com.graphql_java_generator.client.OAuthTokenExtractor class, that builds an exchange filter that adds OAuth headers. It's located in the graphql-java-runtime module.
+
+There a lots of other samples on the net, depending on your own use case.
+
+__Step 2: override the Spring webClient provided by the plugin__
+
+To do this, you must override the webClient bean.
+
+Before 1.17 version, you just have to mark your own Spring bean with `@Primary`. This overrides the bean provided by the default configuration.
+
+__Starting with 1.17 version__, it's possible to attack several GraphQL servers, and each server has it's own generated `SpringConfiguration` class. So there is no more Spring autoconfiguration class.
+
+You now need to allow Spring bean overriding. This is done by adding this parameter into the application.properties (or application.yml) file:
+```
+spring.main.allow-bean-definition-overriding = true
+```
+
+Then you can define your own webClient bean, that can accept other Exchange Filter Function, for instance:
+
+_(do not forget to add the bean suffix in all beans and parameters name, if you defined one in your pom.xml or gradle.build file)_
+
+```java
+@Bean
+	public WebClient webClient(String graphqlEndpoint, //
+			@Autowired(required = false) @Qualifier("httpClient") HttpClient httpClient,
+			@Autowired(required = false) @Qualifier("serverOAuth2AuthorizedClientExchangeFilterFunction") 			ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction,
+			...
+			your own exchange filter functions or other specific parameters
+			...) {
+		return GraphQLConfiguration.getWebClient(graphqlEndpoint, httpClient,
+				serverOAuth2AuthorizedClientExchangeFilterFunction,
+				... your own exchange filter functions
+				);
+	}
+```
+
 
 ## Change the generated code (custom templates)
 
@@ -295,6 +340,44 @@ public class MyClass {
 	}
 }
 ```
+
+## How to use the graphql-transport-ws for all requests (query, mutation and subscription)
+
+In its standard behavior, the generated code uses the [graphql-transport-ws](https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md) only for subscriptions.
+
+To use it also for queries and mutations, you have to override the default `RequestExecution` component.
+
+With Spring, you'll have to override the default one, by adding a bean declaration in your spring configuration class, like below:
+
+_(do not forget to add the bean suffix in all beans and parameters name, if you defined one in your pom.xml or gradle.build file)_
+
+```java
+@Configuration
+public class MySpringConfigurationClass {
+
+		@Bean
+		@Primary // Allows 'your' bean to override the default one
+		public RequestExecution requestExecution(String graphqlEndpoint, //
+				@Autowired(required = false) @Qualifier("graphqlSubscriptionEndpoint") String graphqlSubscriptionEndpoint, //
+				@Autowired(required = false) @Qualifier("webClient") WebClient webClient, //
+				@Autowired(required = false) @Qualifier("webSocketClient") WebSocketClient webSocketClient,
+				@Autowired(required = false) @Qualifier("serverOAuth2AuthorizedClientExchangeFilterFunction") ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction,
+				@Autowired(required = false) @Qualifier("oAuthTokenExtractor") OAuthTokenExtractor oAuthTokenExtractor) {
+			// Returns the Request executor that can execute queries, mutations and subscriptions according to the
+			// graphql-transport-ws protocol
+			return new RequestExecutionGraphQLTransportWSImpl(graphqlEndpoint,
+					graphqlSubscriptionEndpoint, webClient,
+					webSocketClient, serverOAuth2AuthorizedClientExchangeFilterFunction,
+					oAuthTokenExtractor);
+		}
+
+...
+
+}
+```
+
+You'll find a working sample in [this test](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client/src/test/java/org/allGraphQLCases/GraphQLTransportWSIT.java).
+
 
 # General questions
 

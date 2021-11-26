@@ -55,14 +55,16 @@ public class SubscriptionRequests {
 	public void init() {
 		subscriptionRequest = subscriptionExecutor.getGraphQLRequest(
 				"subscription sub($boardNameParam: String!) {subscribeToNewPost(boardName: $boardNameParam){}}");
-				getSubscribeToNewPostGraphQLRequest("{id date author publiclyAvailable title content}");
 	}
 
 	public SubscriptionClient execSubscription(SubscriptionCallback<Post> callback, String boardName)
 			throws GraphQLRequestPreparationException, GraphQLRequestExecutionException, IOException {
 		
-		// Execution of the full request, with one GraphQL Variable: boardNameParam (as defined in the above query)
-		// Then you can provide the list of parameters, by pair: the parameter's name then its value, here: "boardNameParam", boardName
+		// Execution of the full request, with one GraphQL Variable: 
+		// * The callback that will receive the notification (and errors, if any occurs during subscription execution)
+		// * The message type, that is the Java class that matches the notification type of the executed subscription. 
+		//  Here, the `subscribeToNewPost` subscription returns Post items.
+		// * The boardNameParam (as defined in the above query): you can provide the list of parameters, by pair: the parameter's name then its value, here: "boardNameParam", boardName
 		return subscriptionRequest.execSubscription(callback, Post.class, "boardNameParam", boardName);
 	}
 }
