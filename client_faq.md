@@ -149,7 +149,7 @@ For non Spring app, you'll define the GraphQL server endpoint with one of these 
 
 ## Connect to more than one GraphQL servers
 
-Starting with the 1.18 release, when in client mode, you can execute requests against more than one GraphQL servers.
+Starting with the 1.17 release, when in client mode, you can execute requests against more than one GraphQL servers.
 
 You'll find all the information [[On this page|client_more_than_one_graphql_servers]]
 
@@ -165,7 +165,7 @@ To do this, you'll need to define your own Spring Exchange Filter Function, than
 
 __Step 1: define your own Spring Exchange Filter Function__
 
-To do this, you can take a look at the com.graphql_java_generator.client.OAuthTokenExtractor class, that builds an exchange filter that adds OAuth headers. It's located in the graphql-java-runtime module.
+To do this, you can take a look at the com.graphql_java_generator.client.OAuthTokenExtractor class, that builds an exchange filter that adds OAuth headers. It's located in the graphql-java-client-runtime module.
 
 There a lots of other samples on the net, depending on your own use case.
 

@@ -70,7 +70,7 @@ public class SubscriptionRequests {
 }
 ```
 
-The `callback` is an instance of `[SubscriptionCallback<Post>](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-runtime/src/main/java/com/graphql_java_generator/client/SubscriptionCallback.java)`. This callback will receive all the notifications for this subscription, especially:
+The `callback` is an instance of `[SubscriptionCallback<Post>](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-client-runtime/src/main/java/com/graphql_java_generator/client/SubscriptionCallback.java)`. This callback will receive all the notifications for this subscription, especially:
 
 * `onMessage(T t)`, will be called for each received message from the subscription. In our sample, T is a `Post`
 * `onClose(int statusCode, String reason)` when the subscription is closed
@@ -84,7 +84,7 @@ In each query/mutation/subscription class, the plugin also generates _Xxxx_ and 
 In these methods:
 * The query/mutation/subscription parameters (as defined in the GraphQL schema) become parameters of the relevant generated java methods. So you don't need to define and map bind parameters for them.
     * But you can still use bind parameters for input parameters of the fields you request, of course
-* The subscription methods return an instance of [SubscriptionClient](https://graphql-maven-plugin-project.graphql-java-generator.com/graphql-java-runtime/apidocs/com/graphql_java_generator/client/SubscriptionClient.html). 
+* The subscription methods return an instance of [SubscriptionClient](https://graphql-maven-plugin-project.graphql-java-generator.com/graphql-java-client-runtime/apidocs/com/graphql_java_generator/client/SubscriptionClient.html). 
     * This interface has only one method: _unsubscribe()_, which allows to unsubscribe from this subscribed subscription. This frees resources on both the client and the server, and the network of course. 
 
 Below is a sample of the client code:

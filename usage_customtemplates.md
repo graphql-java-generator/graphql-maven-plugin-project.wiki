@@ -54,7 +54,7 @@ So, this leads to:
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>1.18</version>
+			<version>1.18.1</version>
 
 			<executions>
 				<execution>
@@ -91,7 +91,7 @@ Here there's an example of plugin configuration to use customized templates
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>1.18</version>
+			<version>1.18.1</version>
 
 			<executions>
 				<execution>
@@ -161,5 +161,5 @@ The available template IDs that can be configured for customization are:
 #  Examples
 
 Available on the project there is an example of this behavior:
-* [graphql-maven-plugin-samples-customtemplates-resttemplate](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-CustomTemplates-resttemplate): contains an example of a template customization for QUERY_MUTATION_SUBSCRIPTION template. Code generated uses a Spring implementation of [com.graphql_java_generator.client.QueryExecutor](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-runtime/src/main/java/com/graphql_java_generator/client/QueryExecutor.java) that uses RestTemplate as the client
+* [graphql-maven-plugin-samples-customtemplates-resttemplate](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-CustomTemplates-resttemplate): contains an example of a template customization for QUERY_MUTATION_SUBSCRIPTION template. Code generated uses a Spring implementation of [com.graphql_java_generator.client.RequestExecution](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-client-runtime/src/main/java/com/graphql_java_generator/client/RequestExecution.java) that uses RestTemplate as the client
 * [graphql-maven-plugin-samples-customtemplates-client](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-CustomTemplates-client): a Spring-based client generated with the previous customized template.

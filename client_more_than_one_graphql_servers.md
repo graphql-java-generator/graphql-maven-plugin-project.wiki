@@ -19,7 +19,7 @@
 
 # Introduction
     
-Starting with release 1.18, the generated code can attack as many GraphQL servers as you want. Previous releases could be configured to connect to only one GraphQL server.
+Starting with release 1.17, the generated code can attack as many GraphQL servers as you want. Previous releases could be configured to connect to only one GraphQL server.
 
 This comes with little impact on the configuration. You'll find all the info on this page.
 
