@@ -27,7 +27,8 @@ This a muti-module projects. The modules are (in build order)
 * graphql-maven-plugin-project: The root pom.  It contains the pages for the site, and its pom contains the declaration for every dependency and plugin version.
 * graphql-java-client-dependencies: This project is just a pom, that contains the dependencies for the client mode.
 * graphql-java-server-dependencies: This project is just a pom, that contains the dependencies for the server mode.
-* graphql-java-runtime: This project contains the code that is necessary at runtime. Its source is copied along with the generated source, so that no dependency from graphql-java-generator is necessary at runtime. And this insures that the runtime is of the good version, as expected by the generated code.
+* graphql-java-common-runtime: This project contains runtime code that is common to both client and server mode.
+* graphql-java-client-runtime and graphql-java-server-runtime: This project contains the code that is necessary at runtime, for both client and for server mode. Its source is copied along with the generated source, so that no dependency from graphql-java-generator is necessary at runtime. And this insures that the runtime is of the good version, as expected by the generated code.
 * graphql-maven-plugin-logic: The heart of the plugin. This project contains the code that parses the GraphQL schema, then generates the code. It's reused for the Maven plugin and the Gradle plugin.
 * graphql-maven-plugin: This project embeds the graphql-maven-plugin-logic into a Maven plugin.   
 * graphql-maven-plugin-samples: Just a container for all the samples for this project. All these projects are both samples and integration tests. For each sample, there is a server and a client. The client project depends on the server one: the integration tests are in the client project. The client project starts the server, then execute integration tests against it.

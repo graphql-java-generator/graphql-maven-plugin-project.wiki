@@ -45,7 +45,7 @@ public interface MyGraphQLRepository extends PartialQueries {
 
 This GraphQL Repository can be used as described below, in a Spring application:
 
-````java
+```java
 @Component
 public class MyCode {
 
@@ -64,7 +64,7 @@ And that's all: you don't write any boilerplate code for the GraphQL request exe
 
 __Importante notices__:
 * When in Spring app (like in the sample above), you must enable the GraphQL Repositories in the Spring Context. See below how to use GraphQL Repositories in Spring apps.
-* When in non-Spring app, you'll have to copy/paste two lines of codes to build the dynamic proxy that will execute the GraphQL queries. See below how to use GraphQL Repositories in non-Spring apps.
+* When in non-Spring app, you will have to copy/paste two lines of codes to build the dynamic proxy that will execute the GraphQL queries. See below how to use GraphQL Repositories in non-Spring apps.
 
 # Rules to respect, to define a GraphQL Repository
 

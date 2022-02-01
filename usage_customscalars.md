@@ -53,7 +53,7 @@ You can create your own implementation of any GraphQL Custom Scalar.
 
 The main issue here, is that the `graphql.schema.GraphQLScalarType` isn't very documented, especially the `graphql.schema.Coercing` interface that you'll use to implement the serialization and deserialization methods.
 
-To help you implement a `graphql.schema.GraphQLScalarType`, we provided you a good sample, that you can copy/paste/change: the [com.graphql_java_generator.customscalars.GraphQLScalarTypeDate)](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-runtime/src/main/java/com/graphql_java_generator/customscalars/GraphQLScalarTypeDate.java). We pasted the javadoc for the `graphql.schema.Coercing` interface, so that you properly understand what's expected.
+To help you implement a `graphql.schema.GraphQLScalarType`, we provided you a good sample, that you can copy/paste/change: the [com.graphql_java_generator.customscalars.GraphQLScalarTypeDate)](https://github.com/graphql-java-generator/graphql-maven-plugin-project/blob/master/graphql-java-common-runtime/src/main/java/com/graphql_java_generator/customscalars/GraphQLScalarTypeDate.java). We pasted the javadoc for the `graphql.schema.Coercing` interface, so that you properly understand what's expected.
 
 ## Use a Custom Scalar implemented by graphql-java
 
