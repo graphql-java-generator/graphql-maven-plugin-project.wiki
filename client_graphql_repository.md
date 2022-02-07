@@ -30,7 +30,7 @@ import com.graphql_java_generator.client.graphqlrepository.PartialRequest;
 import com.graphql_java_generator.exception.GraphQLRequestExecutionException;
 
 @GraphQLRepository
-public interface MyGraphQLRepository extends PartialQueries {
+public interface MyGraphQLRepository {
 
 	@PartialRequest(request = "{appearsIn name}")
 	List<Character> withoutParameters() throws GraphQLRequestExecutionException;

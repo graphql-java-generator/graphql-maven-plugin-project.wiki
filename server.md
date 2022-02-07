@@ -66,29 +66,39 @@ Create a new Maven Project, with this pom, for instance :
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.1.3.RELEASE</version>
+		<version>2.4.4</version>
 	</parent>
 
 	<groupId>com.graphql-java</groupId>
 	<artifactId>mytest-of-graphql-maven-plugin</artifactId>
 	<version>0.1.0-SNAPSHOT</version>
 
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!-- The graphql plugin's version -->
+		<graphql-maven-plugin.version>1.18.2</graphql-maven-plugin.version>
+	</properties>
+
 	<build>
 		<plugins>
 			<plugin>
 				<groupId>com.graphql-java</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>1.18.1</version>
+				<version>${graphql-maven-plugin.version}</version>
 				<executions>
 					<execution>
 						<goals>
-							<goal>graphql</goal>
+							<goal>generateServerCode</goal>
 						</goals>
 					</execution>
 				</executions>
 				<configuration>
 					<packageName>org.my.package</packageName>
-					<mode>server</mode>
+					<!-- The parameters below change the 1.x default behavior. They are set to respect the behavior of the future 2.x versions -->
+					<copyRuntimeSources>false</copyRuntimeSources>
+					<generateBatchLoaderEnvironment>true</generateBatchLoaderEnvironment>
+					<separateUtilityClasses>true</separateUtilityClasses>
+					<skipGenerationIfSchemaHasNotChanged>true</skipGenerationIfSchemaHasNotChanged>
 				</configuration>
 			</plugin>
 			<plugin>
@@ -120,48 +130,16 @@ Create a new Maven Project, with this pom, for instance :
 	</build>
 
 	<dependencies>
-		<!-- Dependencies for tests -->
-		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>spring-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.junit.jupiter</groupId>
-			<artifactId>junit-jupiter-api</artifactId>
-			<scope>test</scope>
-		</dependency>
 
 		<!-- Dependencies for GraphQL -->
 		<dependency>
-			<groupId>com.graphql-java-kickstart</groupId>
-			<artifactId>graphql-spring-boot-starter</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.graphql-java-kickstart</groupId>
-			<artifactId>graphql-java-tools</artifactId>
-		</dependency>
-		<dependency>
-			<!-- gives a GUI to test the GraphQL request on the generated server: http://localhost:8080/graphiql -->
-			<groupId>com.graphql-java-kickstart</groupId>
-			<artifactId>graphiql-spring-boot-starter</artifactId>
-			<scope>runtime</scope>
+			<groupId>com.graphql-java-generator</groupId>
+			<artifactId>graphql-java-server-runtime</artifactId>
+			<version>${graphql-maven-plugin.version}</version>
 		</dependency>
 
-		<!-- Other dependencies -->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>com.h2database</groupId>
-			<artifactId>h2</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.dbunit</groupId>
-			<artifactId>dbunit</artifactId>
-		</dependency>
+...
+
 	</dependencies>
 </project>
 ```
