@@ -2,6 +2,16 @@
 
 <!--ts-->
    * [GraphQL Repositories](#graphql-repositories)
+   * [Rules to respect, to define a GraphQL Repository](#rules-to-respect-to-define-a-graphql-repository)
+   * [Define your GraphQL Repository](#define-your-graphql-repository)
+      * [Prerequisite for Spring](#prerequisite-for-spring)
+      * [Prerequisite for non-Spring app](#prerequisite-for-non-spring-app)
+      * [Define Full Requests in a GraphQL Repository](#define-full-requests-in-a-graphql-repository)
+      * [Define Partial Requests in a GraphQL Repository](#define-partial-requests-in-a-graphql-repository)
+   * [Execute GraphQL requests defined in a GraphQL Repository](#execute-graphql-requests-defined-in-a-graphql-repository)
+      * [In a Spring app](#in-a-spring-app)
+      * [In a non-Spring app](#in-a-non-spring-app)
+   * [Using GraphQL Repositories with Spring againsy several GraphQL servers](#using-graphql-repositories-with-spring-againsy-several-graphql-servers)
 
 
 
