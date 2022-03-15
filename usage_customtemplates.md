@@ -54,7 +54,7 @@ So, this leads to:
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>1.18.2</version>
+			<version>1.18.3</version>
 
 			<executions>
 				<execution>
@@ -91,7 +91,7 @@ Here there's an example of plugin configuration to use customized templates
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>1.18.2</version>
+			<version>1.18.3</version>
 
 			<executions>
 				<execution>

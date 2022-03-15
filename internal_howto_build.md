@@ -23,6 +23,17 @@ You'll find here all the needed information to properly build the project.
 
 # Project organization
 
+## Maven build
+
+The maven build is the heart of the plugin. It contains:
+* The dependencies necessary to execute the generated code
+* The plugin's logic
+* Several samples, that are used both as samples, and for integration tests. All these samples are within the `graphql-maven-plugin-samples` folder. There are three main samples:
+    * _allGraphQLCases_ is based on a GraphQL schema the contains lots of various use cases, hence its name. The use cases added to test specific issues are in this project. The GraphQL schema file is stored in a unique place for all Maven modules: graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client/src/graphqls/allGraphQLCases.
+    * _Forum_ is a sample for a posting boards, with Board, Topic, Post and Member objects
+    * _StarWars_ is a sample based on the StarWars sample found on the net (Droid, Human, Character...). Its server part is run as was on tomcat (whereas the other are Spring Boot executables)
+
+
 This a muti-module projects. The modules are (in build order)
 * graphql-maven-plugin-project: The root pom.  It contains the pages for the site, and its pom contains the declaration for every dependency and plugin version.
 * graphql-java-client-dependencies: This project is just a pom, that contains the dependencies for the client mode.
@@ -42,6 +53,13 @@ This a muti-module projects. The modules are (in build order)
 * graphql-maven-plugin-samples-StarWars-server. The server is package as a WAR application, and is executed on a https URL.
 * graphql-maven-plugin-samples-StarWars-client. For integration tests, the WAR server is started into a tomcat, and exposed as an https URL.
 
+
+## Gradle build
+
+The Gradle build reuses the plugin's logic coming from the Maven `graphql-maven-plugin-logic`. It encapsulate so that this logic can be used as a Gradle plugin.
+
+It contains the `allGraphQLCases` and `Forum` samples, whose code is a copy of the code of the relevant Maven module. So the integration tests for these samples, that are executed when building the Gradle project, are exactly the same code. The code from the Maven modules is copied into the Gradle project by the `copySamplesFromMavenPlugin` Gradle task. See the [HowTo Release page]() for more information
+The only difference is the plugin configuration, that is defined in the `build.gradle` file, instead of the Maven `pom.xml` file.
 
 # HowTo compile
 
@@ -78,6 +96,34 @@ To compile the samples (at least with eclipse), you need to add the generated co
     * Alternatively, you can open the project properties, and update directly the Build Path there.
     * _Note: if you compile the project from a terminal window (outside eclipse), and eclipse is configure to refresh the project "with native hooks", it can happen that eclipse interferes with the build. This generates strange bugs when building the plugin-logic module. You'll then have to deactivate the automatic build (menu Project / Build Automaticaly) during the external build_ 
 * For other IDE: please fork the project on github, and provide a Pull Request with the relevant doc.
+
+## Full local build
+
+### Just Maven
+
+To have a full build of the Maven part, it's standard and easy:
+* Check out the Maven project
+* Run the `mvn clean install` command
+
+### Both Maven and Gradle
+
+To have a full build of the plugin, including the Gradle part, you need to build both the Maven and the Gradle projects. And the two must be linked.
+
+Here are the steps to do this:
+* Check out the Maven project
+* Run the `mvn clean install` command
+* Check out the Gradle project
+* Update the `graphql-gradle-plugin/common_conf.gradle` file:
+    * Change the `version` property to `local-SNAPSHOT`. This will make the Gradle build use the artefacts generated locally from the Maven build.
+* Run the `gradlew build` command. This will build the plugin, then all the samples, and run the integration tests.
+
+When working on a full build (Gradle+Maven), it may happen that you have to update the integration tests, in the Maven project. Doing this may break the Gradle build, or at least, the newly created test won't be in the Gradle build. To copy into the Gradle project the whole code from the `allGraphQLCases` and `Forum` samples from the relevant Maven modules, do this:
+* Update your main Gradle configuration file (`.gradle/gradle.properties`) file:
+    * Define the `systemProp.graphqlGradlePlugin.graphqlMavenPluginProject.path` property, with the absolute path of the Maven project.
+    * Note: a future version should make it easier, by just expecting all git projects to be stored in the same folder.
+* Go to the Gradle project folder
+* Execute this command: `gradlew copySamplesFromMavenPlugin`
+* Then a `gradlew clean build` allows to execute the whole Gradle project, including the integration tests that where developed in the Maven module.
 
 
 # Help for debugging
