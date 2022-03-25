@@ -144,6 +144,8 @@ Create a new Maven Project, with this pom, for instance :
 </project>
 ```
 
+# The server implementation
+
 Take care of the two parameters of the Maven Plugin that have been set there:
 
 * mode: as client is the default mode, you must define the mode as server, here, to generate the server code.
@@ -252,6 +254,8 @@ public class DataFetchersDelegateTopicImpl implements DataFetchersDelegateTopic 
 	public CompletableFuture<Member> author(DataFetchingEnvironment dataFetchingEnvironment,
 			DataLoader<UUID, Member> dataLoader, Topic source) {
 		return dataLoader.load(source.getAuthorId());
+		
+		// Use the dataLoader.loadMany for CompletableFuture<List<Xxx>> (that is: if the GraphQL field is a list)
 	}
 
 	@Override
@@ -262,10 +266,113 @@ public class DataFetchersDelegateTopicImpl implements DataFetchersDelegateTopic 
 			return graphQLUtil.iterableToList(postRepository.findByTopicIdAndSince(source.getId(), since));
 	}
 
+	// Since 1.18.4, two methods are available for batch loading: batchLoader and unorderedReturnBatchLoader
+	// The unorderedReturnBatchLoader is generally easier to implement
+	// (see below for more details)
+	// The javadoc in the generated code for the DataFetchersDelegate interface gives all the needed information
+	//
+	// For version until 1.18.3, only the batchLoader is available. This method MUST sort the returned list in the
+	// same order as the given keys list (and contain null values, for keys that don't match a value)
 	@Override
-	public List<Topic> batchLoader(List<UUID> keys) {
+	public List<Topic> unorderedReturnBatchLoader(List<UUID> keys) {
 		return topicRepository.findByIds(keys);
 	}
 }
 ```
 
+# More information about Data Loaders and Batch Loading
+
+The use of DataLoader is a very important optimization, on server side. You'll find the details in the [java dataloader github page](https://github.com/graphql-java/java-dataloader) and in the [graphql-java site](https://www.graphql-java.com/documentation/batching).
+
+Based on this, the DataFetchersDelegate implementations will:
+* In each method that returns a `CompletableFuture`: add the keys to be loaded, into the Data Loader (see the sample, here above)
+* Implement one of `batchLoader` or `unorderedReturnBatchLoader` methods
+
+## `CompletableFuture` methods
+
+These methods use DataLoader to minimize the number of requests to execute against the data storage backend. The DataLoader that will group and execute the asynchronous read request is provided as a method parameter.
+
+So all this subject is only about GraphQL fields whose type are objects with an id:
+* Scalar fields are managed directly
+* Fields whose type is a GraphQL object that don't have an idea can't be loaded through a DataLoader
+
+__Until release 1.18.3__, these DataLoader and batch loader methods are generated only for GraphQL field that are not lists.
+
+__Starting from release 1.18.4__, these methods can be generated (or not), dependending on:
+* The `generateDataLoaderForLists` plugin parameter. The default value is false. 
+    * If false: the data loaders are used only for fields that don't return a list. That is: the behavior is the same as previous releases. In other words, for fields which type is a sub-object with an id, two methods are generated in the DataFetchersDelegate: one which returns a {@link CompletableFuture}, and one which returns a none {@link CompletableFuture} result (that is used by the generated code only if no data loader is available).
+    * If true: the above behavior is extended to GRaphQL fields that are lists. If the field's type is a type with an id (whether it is a list or not), then a method which returns a {@link CompletableFuture} is generated.
+* The `GenerateDataLoaderForLists` directive can be added to a specific GraphQL field, which type is a list of GraphQL objects, which have an id. The generated code will then make use of a Data Loader for the DataFetcherDelegate that matches this field.
+    * Take care of the uppercase 'G' to start this directive name, necessary to respect naming convention
+    * A this is not a standard directive, the Directive must be defined in your GraphQL schema, before being associated to a GraphQL field
+
+
+`DataLoader` have four methods  to add ids to the data loader:
+* `dataLoader.load(id)` allows to add one id to the data loader. The associated value will be batch loaded and added later to the response
+    * See the `author` method, in the above sample
+* `dataLoader.load(id, context)` does as the above method. But it associate a context to this id. This context is associated to this id, and is available when executing the batch loading, as shown below.
+* `dataLoader.loadMany(ids)` allows to add a list of ids to the data loader. The associated values will be batch loaded and added later to the response
+    * See the below sample
+* `dataLoader.loadMany(ids, contexts)` allows to add a list of ids to the data loader. A list of contexts is provided. The provided lists must be in the same order (for instance, the third id is associated with the third context).
+
+
+Here is a sample of the use of the `loadMany` method:
+
+```java
+	@Override
+	public CompletableFuture<List<AllFieldCasesWithIdSubtype>> listWithIdSubTypes(
+			DataFetchingEnvironment dataFetchingEnvironment, DataLoader<UUID, AllFieldCasesWithIdSubtype> dataLoader,
+			Boolean uppercaseName, String textToAppendToTheForname) {
+
+		List<UUID> uuids = getIdsList();
+
+		// We store the parameter that'll allow the datafetcher to return a AllFieldCasesWithIdSubtype that respects
+		// what the GraphQL request expects
+		List<Object> keyContexts = new ArrayList<>();
+		KeyContext kc = new KeyContext(uppercaseName, textToAppendToTheForname);
+		for (int i = 0; i < uuids.size(); i += 1) {
+			// In this sample, each key has the same context, but they may be different
+			keyContexts.add(kc);
+		}
+
+		return dataLoader.loadMany(uuids, keyContexts);
+	}
+```
+
+## Implement one of `batchLoader` or `unorderedReturnBatchLoader` methods
+
+
+For object that can be loaded by a DataLoader, the generated `DataFetcherDelegate` interfaces have two methods for batch loading:
+* `batchLoader`: it's the historical method. The implementation for this method MUST return the loaded items in the exact same order as the provided key list. If you override this method, it's up to you to sort the returned list, and to fill the gaps (that is: insert null values when a key has no matching value)
+    * New since 1.18.4: a default implementation is provided, that calls the `unorderedReturnBatchLoader` method, then sort the list according to the provided _keys_ list, and fills the gaps (insert null when a key has no matching value).
+    * If your backend has issues returning values in the proper order AND insure you that a value for key is returned (null if there is no value matching a given key), then you'd better call the `unorderedReturnBatchLoader` method.
+* `unorderedReturnBatchLoader` is the method you should override, unless you are sure that your implementation respect the above rule.
+    * The default implementation of `batchLoader` calls this method, then makes sure that the returned list is valid:
+        * The values are sorted in the same order as the keys list (to be sure that they are properly dispatched in the server response)
+        * If a key has not matching value, a null value is inserted at this key's position
+        * If the returned list contains a value with another key (wwich would be a bug), it will be ignored
+
+
+If none of `batchLoader` and `unorderedReturnBatchLoader` is implemented, then a NullPointerException will be thrown at runtime, with a proper error message.
+
+Here is a sample of the implementation of the `unorderedReturnBatchLoader` method:
+
+
+```java
+@Component
+public class DataFetchersDelegatePostImpl implements DataFetchersDelegatePost {
+
+	// A Spring data repository that access the Post entity
+	@Resource
+	PostRepository postRepository;
+
+	@Override
+	public List<Post> unorderedReturnBatchLoader(List<Long> keys, BatchLoaderEnvironment env) {
+		return postRepository.findByIds(keys);
+	}
+
+...
+Some other useful methods
+...
+}
+```
