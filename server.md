@@ -302,9 +302,8 @@ __Starting from release 1.18.4__, these methods can be generated (or not), depen
 * The `generateDataLoaderForLists` plugin parameter. The default value is false. 
     * If false: the data loaders are used only for fields that don't return a list. That is: the behavior is the same as previous releases. In other words, for fields which type is a sub-object with an id, two methods are generated in the DataFetchersDelegate: one which returns a {@link CompletableFuture}, and one which returns a none {@link CompletableFuture} result (that is used by the generated code only if no data loader is available).
     * If true: the above behavior is extended to GRaphQL fields that are lists. If the field's type is a type with an id (whether it is a list or not), then a method which returns a {@link CompletableFuture} is generated.
-* The `GenerateDataLoaderForLists` directive can be added to a specific GraphQL field, which type is a list of GraphQL objects, which have an id. The generated code will then make use of a Data Loader for the DataFetcherDelegate that matches this field.
-    * Take care of the uppercase 'G' to start this directive name, necessary to respect naming convention
-    * A this is not a standard directive, the Directive must be defined in your GraphQL schema, before being associated to a GraphQL field
+* The `generateDataLoaderForLists` directive can be added to a specific GraphQL field, which type is a list of GraphQL objects, which have an id. The generated code will then make use of a Data Loader for the DataFetcherDelegate that matches this field.
+    * As this is not a standard directive, the Directive must be defined in your GraphQL schema, before being associated to a GraphQL field
 
 
 `DataLoader` have four methods  to add ids to the data loader:
