@@ -100,7 +100,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>1.18.4</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>1.18.5</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -197,7 +197,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.18.4"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.18.5"
 	id 'java'
 }
 
@@ -208,7 +208,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-client-runtime:1.18.4"
+	implementation "com.graphql-java-generator:graphql-java-client-runtime:1.18.5"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
@@ -271,10 +271,10 @@ This file is the __standard Spring Boot configuration file__. So you'll find doc
 
 ```
 graphql.endpoint.url = http://localhost:8180/graphql
-#You may specify a different URL for subscription. If not defined, subscription are executed against the above url (standard case)
+# You may specify a different URL for subscription. If not defined, subscription are executed against the above url (standard case)
 graphql.endpoint.subscriptionUrl = http://localhost:8180/graphql/subscription
 
-#We don't need the Netty web server to start
+# We don't need the Netty web server to start (but its dependencies are mandatory)
 spring.main.web-application-type = none
 ```
 

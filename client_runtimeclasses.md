@@ -37,7 +37,7 @@ Do this, set the plugin parameter __copyRuntimeSources__ (-Dcom.graphql_java_gen
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>1.18.4</version>
+				<version>1.18.5</version>
 				<executions>
 					<execution>
 						<goals>
@@ -69,7 +69,7 @@ For Maven projects:
 		<dependency>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-java-client-runtime</artifactId>
-			<version>1.18.4</version>
+			<version>1.18.5</version>
 		</dependency>
   		...
   	</dependencies>
@@ -109,7 +109,7 @@ Here there's an example of plugin configuration to not generate runtime classes
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>1.18.4</version>
+				<version>1.18.5</version>
 				<executions>
 					<execution>
 						<goals>
@@ -129,7 +129,7 @@ Here there's an example of plugin configuration to not generate runtime classes
 </project>
 ```
 
-Remember that if you decide not to copy the runtime classes, __com.graphql-java-generator:graphql-java-client-runtime:1.18.4__, or an equivalent dependency of you own must be somehow included in your classpath. To do this, the plugin provide the `graphql-java-client-dependencies` pom dependency. You can use it this way:  
+Remember that if you decide not to copy the runtime classes, __com.graphql-java-generator:graphql-java-client-runtime:1.18.5__, or an equivalent dependency of you own must be somehow included in your classpath. To do this, the plugin provide the `graphql-java-client-dependencies` pom dependency. You can use it this way:  
   
 For Maven projects:
 
@@ -142,7 +142,7 @@ For Maven projects:
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-java-client-dependencies</artifactId>
 			<type>pom</type>
-			<version>1.18.4</version>
+			<version>1.18.5</version>
 		</dependency>
   		...
   	</dependencies>
@@ -156,7 +156,7 @@ For gradle projects:
 dependencies {
 ...
 	// The graphql-java-client-dependencies module agregates all dependencies for the generated code
-    implementation "com.graphql-java-generator:graphql-java-client-dependencies:1.18.4"
+    implementation "com.graphql-java-generator:graphql-java-client-dependencies:1.18.5"
 ...
 }
 ```

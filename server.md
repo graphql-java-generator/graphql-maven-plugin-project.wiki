@@ -80,7 +80,7 @@ Create a new Maven Project, with this pom, for instance :
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- The graphql plugin's version -->
-		<graphql-maven-plugin.version>1.18.4</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>1.18.5</graphql-maven-plugin.version>
 	</properties>
 
 	<build>
