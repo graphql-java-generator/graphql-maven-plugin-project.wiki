@@ -21,9 +21,13 @@
 
 
 
-# How-to build the project
-
 You'll find here all the needed information to properly build the project.
+
+# Prerequisite
+
+* To build the project, you need at least Java 9
+    * But the build result (the plugin) is compatible with Java 8
+* When using an IDE, you need to install Lombok, [see below](#lombok) for the details
 
 
 # Project organization
