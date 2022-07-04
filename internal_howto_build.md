@@ -1,7 +1,7 @@
 <!-- GraphQL Maven Plugin (HowTo Build the project) -->
 
 <!--ts-->
-   * [How-to build the project](#how-to-build-the-project)
+   * [Prerequisite](#prerequisite)
    * [Project organization](#project-organization)
       * [Maven build](#maven-build)
       * [Gradle build](#gradle-build)
