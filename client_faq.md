@@ -409,3 +409,10 @@ Here are the main reasons (and solutions) that could be the source of this troub
 * If you changed the plugin version, you have to force the full regeneration of the generated code. So don't forget to do a `maven clean install` or a `gradlew clean build`.
 * Perhaps you changed the plugin's version, but not the plugin runtime's version? Double check that their version are 
 * If you used custom templates, check if there was changes in the original custom templates. We may great efforts to let them as stable as possible. But if they changed, you may have to report theses changes into your custom templates.
+
+## Use graphqls in a jar dependency
+
+To do this, you currently need to unzip the jar (typically in the target or buid folder), and use the `schemaFileFolder` parameter to indicate to the plugin where the GraphQL schema are.
+More info on the [plugin doc page](https://graphql-maven-plugin-project.graphql-java-generator.com/graphql-maven-plugin/generateClientCode-mojo.html).
+
+To unzip the jar, you can use the plugin [Apache Maven Dependency Plugin](https://maven.apache.org/plugins/maven-dependency-plugin/index.html), in its [dependency:unpack](https://maven.apache.org/plugins/maven-dependency-plugin/unpack-mojo.html)

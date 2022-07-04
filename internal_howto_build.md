@@ -74,7 +74,9 @@ The only difference is the plugin configuration, that is defined in the `build.g
 
 ## Lombok
 
-[Lombok](https://projectlombok.org/) is an excellent tool that generated getters, setters, construtors (and mode) from one annotation. The plugin code uses it a lot, to make the code lighter and easier to read.
+[Lombok](https://projectlombok.org/) is an excellent tool that generated getters, setters, constructors (and mode) from one annotation. The plugin code uses it a lot, to make the code lighter and easier to read.
+
+Caution: you should use version 1.18.24 or above, to avoid issues with eclipse.
 
 You need to install lombok, for your favorite IDE:
 * Download the last version: [https://projectlombok.org/downloads/lombok.jar](https://projectlombok.org/downloads/lombok.jar)
