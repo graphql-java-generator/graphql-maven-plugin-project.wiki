@@ -31,7 +31,7 @@ This page won't detail more the OAuth protocol. You'll find more information on 
 
 # Note for Jersey users, and old users of the plugin (prior to 1.12)
 
-To connect to an OAuth server, you must use Spring capabilities. So the Jersey implementation of this plugin can't do that.
+To connect to an OAuth server, you must use Spring capabilities: the Jersey implementation of this plugin can't do that.
 
 If you're using the (now old) `QueryExecutorImpl` class, you won't be able to use this feature. Since the 1.12 release, the default `QueryExecutor` is the `QueryExecutorSpringReactiveImpl` which is based on Spring, with Spring reactive. Once the configuration below is done, this allows to access to OAuth protected urls for queries, mutations and subscriptions.
 
