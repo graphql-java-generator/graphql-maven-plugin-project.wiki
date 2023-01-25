@@ -174,20 +174,14 @@ __Step 2: override the Spring webClient provided by the plugin__
 
 To do this, you must override the webClient bean.
 
-Before 1.17 version, you just have to mark your own Spring bean with `@Primary`. This overrides the bean provided by the default configuration.
+To do this, you'll just have to mark your own Spring bean with `@Primary`. This makes your bean override the bean provided by the default configuration.
 
-__Starting with 1.17 version__, it's possible to attack several GraphQL servers, and each server has it's own generated `SpringConfiguration` class. So there is no more Spring autoconfiguration class.
+__Starting with 1.18 version__, it's possible to attack __several GraphQL servers__ AND each server has its own generated Spring autoconfiguration class. The Spring beans each GraphQL server is identified thanks to the bean suffix. So if you defined a bean suffix in your pom.xml or gradle.build file (mandatory for several GraphQL server), do not forget to add it in all beans and parameters name for this server, 
 
-You now need to allow Spring bean overriding. This is done by adding this parameter into the application.properties (or application.yml) file:
-```
-spring.main.allow-bean-definition-overriding = true
-```
-
-Then you can define your own webClient bean, that can accept other Exchange Filter Function, for instance:
-
-_(do not forget to add the bean suffix in all beans and parameters name, if you defined one in your pom.xml or gradle.build file)_
+Then you can define your own webClient bean, that can accept other Exchange Filter Function, and mark it with `@Primary` for instance:
 
 ```java
+@Primary
 @Bean
 	public WebClient webClient(String graphqlEndpoint, //
 			@Autowired(required = false) @Qualifier("httpClient") HttpClient httpClient,
