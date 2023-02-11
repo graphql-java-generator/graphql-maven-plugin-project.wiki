@@ -5,7 +5,6 @@
    * [The pom.xml file](#the-pomxml-file)
    * [The server implementation](#the-server-implementation)
    * [More information about Data Loaders and Batch Loading](#more-information-about-data-loaders-and-batch-loading)
-      * [CompletableFuture methods](#completablefuture-methods)
       * [Implement one of batchLoader or unorderedReturnBatchLoader methods](#implement-one-of-batchloader-or-unorderedreturnbatchloader-methods)
 
 
