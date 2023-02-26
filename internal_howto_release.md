@@ -109,6 +109,8 @@ You can copy/paste what's changed in the tag comment
 
 8) Publish the plugin
 
+Don't forget to check the __project's version__
+
 From the _graphql-gradle-plugin_ folder, execute:
 
 ```
@@ -142,11 +144,19 @@ The use of [maven-site-plugin](https://maven.apache.org/plugins/maven-site-plugi
 
 Here are the steps to execute:
 
-* cd target/checkout
-    * This allows to go to the just performed release, and get all the code in the relevant version
-* publish_site    which is a Windows command file, that wraps:
-    * mvn antrun:run -Prelease 
-    * git push
+```
+cd target/checkout
+```
+
+This allows to go to the just performed release, and get all the code in the relevant version
+
+```
+publish_site
+```
+
+which is a Windows command file, that wraps:
+* mvn antrun:run -Prelease 
+* git push
 
 This script asks for the release version. But it seems that this entry is not taken into account. Only the project version is used.
 

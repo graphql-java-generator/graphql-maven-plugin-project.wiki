@@ -62,9 +62,54 @@ Like all the beans defined in the generated Spring auto configuration class, the
 
 The `javax.ws.rs.client.Client` is no more accepted. The Spring stack must be used instead.
 
+# Other changes
+
 ## OAuth
 
-__OAuth__ is now supported by the standard Spring Boot parameters.
+__OAuth__ is now supported by the standard Spring Boot configuration classes.
+
+
+You'll still have to declare the oauth provider. For instance, for an `application.properties` that contains:
+
+```
+...
+
+# Configuration for OAuth2, for our local OAuth authorization server
+spring.security.oauth2.client.registration.provider_test.authorization-grant-type=client_credentials
+spring.security.oauth2.client.registration.provider_test.client-id=clientId
+spring.security.oauth2.client.registration.provider_test.client-secret=secret
+
+...
+```
+
+then you'll have to define these beans in your configuration class:
+
+```java
+	@Bean
+	@Primary
+	ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction(
+			ReactiveClientRegistrationRepository clientRegistrations) {
+		ServerOAuth2AuthorizedClientExchangeFilterFunction oauth = new ServerOAuth2AuthorizedClientExchangeFilterFunction(
+				clientRegistrations, new UnAuthenticatedServerOAuth2AuthorizedClientRepository());
+		oauth.setDefaultClientRegistrationId("provider_test");
+		return oauth;
+	}
+
+	@Bean
+	@Primary
+	public WebClient webClient(String graphqlEndpoint,
+			CodecCustomizer defaultCodecCustomizer,
+			@Autowired(required = false) @Qualifier("httpClient") HttpClient httpClient,
+			@Autowired(required = false) @Qualifier("serverOAuth2AuthorizedClientExchangeFilterFunction") 				ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction) {
+		return WebClient.builder()
+				.baseUrl(graphqlEndpoint)
+				.defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+				.defaultUriVariables(Collections.singletonMap("url", graphqlEndpoint))
+				.filter(serverOAuth2AuthorizedClientExchangeFilterFunction)
+				.build();
+	}
+```
+
 
 ## `@SpringBootApplication` annotation (and removal of `GraphQLConfiguration`)
 
@@ -79,7 +124,7 @@ public class SpringMain {
 }
 ```
 
-## How to get the query, mutation and subscription executors
+## How to get the query, mutation and subscription executors?
 
 The generated `Executors` are Spring beans, and should now be retrieved only as Spring bean, like this:
 
@@ -101,48 +146,33 @@ public class MyComponent {
 
 It is used to execute full requests. It is now suffixed by the schema suffix defined in the `springBeanSuffix` defined in the plugin configuration, which is an empty string by default.
 
+Prepared full requests can be prepared like this:
 
+```Java
+@Component
+class MySpringComponent {
 
-
-TODO finish here 
-
-
-
-### Sample of the `ServerOAuth2AuthorizedClientExchangeFilterFunction`
-For instance:
-```java
-	// AllGraphQLCases is the value of the springBeanSuffix plugin parameter
-	// If you attack only one GraphQL server, this parameter may remain unset (that is: an empty string)
-	@Bean
-	@Primary
-	ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunctionAllGraphQLCases(
-			ReactiveClientRegistrationRepository clientRegistrations) {
-		ServerOAuth2AuthorizedClientExchangeFilterFunction oauth = new ServerOAuth2AuthorizedClientExchangeFilterFunction(
-				clientRegistrations, new UnAuthenticatedServerOAuth2AuthorizedClientRepository());
-		oauth.setDefaultClientRegistrationId("provider_test");
-		return oauth;
+	@Autowired
+	AnotherMutationTypeExecutor mutationExecutor;
+	
+	private GraphQLRequest GraphQLRequest;
+	
+	public MySpringComponent() {
+		GraphQLRequest = new GraphQLRequest("mutation{createHuman (human: &humanInput) {id name appearsIn friends {id name}}}");
 	}
 
-	@Bean
-	@Primary
-	public WebClient webClientAllGraphQLCases(String graphqlEndpointAl	lGraphQLCases, //
-			CodecCustomizer defaultCodecCustomizer, //
-			@Autowired(required = false) @Qualifier("httpClientAllGraphQLCases") HttpClient httpClientAllGraphQLCases,
-			@Autowired(required = false) @Qualifier("serverOAuth2AuthorizedClientExchangeFilterFunctionAllGraphQLCases") ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunctionAllGraphQLCases) {
-		return WebClient.builder()//
-				.baseUrl(graphqlEndpointAllGraphQLCases)//
-				.defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-				.defaultUriVariables(Collections.singletonMap("url", graphqlEndpointAllGraphQLCases))
-				.filter(serverOAuth2AuthorizedClientExchangeFilterFunctionAllGraphQLCases)//
-				.build();
+	void doSomething(Human humanParam) {
+		Human human = mutationExecutor.exec(GraphQLRequest, "humanInput", humanParam).getCreateHuman();
+		
+		... Do something useful with human
 	}
 ```
 
-# Query and Mutation
+# Query and Mutation (choice of the transport protocol)
 
-* The `GraphQLRequestExecutionException` has been updated. It now contains a `getErrors()` method, that allows to retrieve the list of errors returned by the GraphQL server.
-* Protocol choice for GraphQL queries and mutations: the new `queryMutationExecutionProtocol` plugin parameter allows to choose between http (default) and webSocket.
-s
+The new `queryMutationExecutionProtocol` plugin parameter allows to choose between http (default) and webSocket.
+
+
 # Subscription
 
 The `SubscriptionClient` now contains only the `unsubscribe()` method. The `getSession()` (that allows to retrieve the `WebSocketSession` has been removed, as all the web socket management is now done by spring-graphql)
