@@ -1,5 +1,27 @@
 <!--ts-->
    * [Introduction](#introduction)
+   * [Changes that impact the existing code](#changes-that-impact-the-existing-code)
+   * [Other changes](#other-changes)
+      * [Exception management:](#exception-management)
+         * [For Queries and Mutations](#for-queries-and-mutations)
+         * [For Subscription](#for-subscription)
+      * [Server endpoint](#server-endpoint)
+      * [Support of WebSocket (mandatory for subscriptions)](#support-of-websocket-mandatory-for-subscriptions)
+   * [Other changes, for information](#other-changes-for-information)
+      * [Schema files at runtime](#schema-files-at-runtime)
+      * [Allow the RSocket protocol](#allow-the-rsocket-protocol)
+      * [Internal wiring of the Data Fetchers](#internal-wiring-of-the-data-fetchers)
+   * [TODO : re-write this part](#todo--re-write-this-part)
+   * [Step to remove the DataFetchers](#step-to-remove-the-datafetchers)
+   * [Current step](#current-step)
+   * [GraphQLServerMain](#graphqlservermain)
+   * [CustomGraphQLController](#customgraphqlcontroller)
+   * [RuntimeWiring](#runtimewiring)
+   * [DataLoader](#dataloader)
+   * [TypeResolver](#typeresolver)
+
+
+
 <!--te-->
 
 __Work in progress (2.x is about to be released)__

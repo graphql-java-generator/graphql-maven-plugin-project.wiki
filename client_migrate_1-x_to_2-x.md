@@ -4,11 +4,11 @@
       * [Basic configuration (GraphQL schema, server url...)](#basic-configuration-graphql-schema-server-url)
       * [Spring GraphQlClient](#spring-graphqlclient)
       * [Support removed for javax.ws.rs.client.Client](#support-removed-for-javaxwsrsclientclient)
+   * [Other changes](#other-changes)
       * [OAuth](#oauth)
-      * [How to get the query, mutation and subscription executors](#how-to-get-the-query-mutation-and-subscription-executors)
+      * [How to get the query, mutation and subscription executors?](#how-to-get-the-query-mutation-and-subscription-executors)
       * [The GraphQLRequest class](#the-graphqlrequest-class)
-         * [Sample of the ServerOAuth2AuthorizedClientExchangeFilterFunction](#sample-of-the-serveroauth2authorizedclientexchangefilterfunction)
-   * [Query and Mutation](#query-and-mutation)
+   * [Query and Mutation (choice of the transport protocol)](#query-and-mutation-choice-of-the-transport-protocol)
    * [Subscription](#subscription)
 
 
