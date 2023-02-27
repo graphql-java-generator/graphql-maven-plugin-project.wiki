@@ -160,9 +160,17 @@ You'll find all the info on the [[OAuth2 client page|client_oauth2]]
 
 ## Add new Exchange Filter Function (includes add specific headers to the request)
 
+### Base tutorial (baeldung)
+
 A Spring Exchange Filter Function allows to interact with the request or with the response. You'll find more information in the [Spring apidoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/reactive/function/client/ExchangeFunction.html), and a sample in the [Baeldung site](https://www.baeldung.com/spring-webclient-filters).
 
 To do this, you'll need to define your own Spring Exchange Filter Function, than to override the Spring webClient provided by the plugin.
+
+### Sample for this plugin, to manage Shopify client token
+
+A sample for this is available in this sample made by Latsode: [Shopify Client Spring](https://github.com/Latsode/spring-graphql-shopify-client-sample).
+
+### Steps to reproduce
 
 __Step 1: define your own Spring Exchange Filter Function__
 
