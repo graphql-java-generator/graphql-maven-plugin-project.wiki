@@ -28,6 +28,11 @@ This page details how to use Spring Boot to configure Spring Security. This allo
 
 This page won't detail more the OAuth protocol. You'll find more information on the web. And a good idea is to start by [OAuth presentation](https://aaronparecki.com/oauth-2-simplified/).
 
+# JWT versus opaque token
+
+The OAuth protocol doesn't specify what is actually the OAuth token. There are two main options:
+* Opaque token, used in the 1.x version. The token contain no information. Only the OAuth server knows what data maps to this token.
+* JWT, used in the 2.x version. The token ecnrypts a set of data about the user that is behind this token.
 
 # Note for Jersey users, and old users of the plugin (prior to 1.12)
 
@@ -40,7 +45,7 @@ If you don't know if you're using `QueryExecutorImpl` class or not, that is, if 
 
 # Sample
 
-This page is based on the [graphql-maven-plugin-samples-allGraphQLCases-client](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client) sample.
+This page is based on the `graphql-maven-plugin-samples-allGraphQLCases-client` sample. The link for this sample on the 1.x branch is [graphql-maven-plugin-samples-allGraphQLCases-client](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client).
 
 This sample can be executed, when the servers below are started. They are available in the maven plugin project:
 * The OAuth2 Authorization server is in the _graphql-maven-plugin-samples-OAuth-authorization-server_ module.
@@ -90,7 +95,9 @@ curl -i -X GET "http://localhost:8181/profile/me" --noproxy "*" -H "Authorizatio
 ```
 
 
-# Enable the proper dependencies
+# OAuth2 for releases v1.x
+
+## Enable the proper dependencies
 
 Of course, in order to make all this work, you need some code in your classpath.
   
@@ -110,7 +117,7 @@ If not, you need to include these dependencies:
 ```
 
 
-# Configure OAuth2 on client side, with Spring Boot
+## Configure OAuth2 on client side, with Spring Boot
 
 To configure OAuth2, there are tons of documentations on the web. But you should start from this sample. Below is the _application.properties_ file of the _graphql-maven-plugin-samples-allGraphQLCases-client_ module. This file must on the root of the resource folder. Here it is:
 
@@ -140,7 +147,7 @@ The second part deals with OAuth:
 If you need some __other grant types__, check on the web, for more information on the Spring Boot configuration to do that. All the job is done in this configuration file. There should be no impact on the code, out of defining the `ServerOAuth2AuthorizedClientExchangeFilterFunction as explained below.
   
 
-# Enable OAuth2 on client side, with Spring Boot
+## Enable OAuth2 on client side, with Spring Boot
 
 We're starting with the [[basic Spring app|client_spring]].
   
@@ -194,4 +201,155 @@ The `serverOAuth2AuthorizedClientExchangeFilterFunction` is responsible for each
 * Add the relevant header into the http request
 
 The important point, here, is to __define the provider's name__ as it is named in the _application.properties_ file. In this sample, its name is _provider_test_.
-   
+
+
+# OAuth2 for releases v2.x
+
+
+## Enable the proper dependencies
+
+The 2.x version is based on spring WebFlux. The only dependency needed for OAuth2 is:
+
+```
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-oauth2-client</artifactId>
+		</dependency>
+```
+
+## Configure OAuth2 on client side, with Spring Boot
+
+To configure OAuth, you'll have to add these properties to the `application.properties` file:
+
+```
+# Configuration for OAuth2, for our local OAuth authorization server
+spring.security.oauth2.client.registration.provider_test.authorization-grant-type=client_credentials
+spring.security.oauth2.client.registration.provider_test.client-id=clientId
+spring.security.oauth2.client.registration.provider_test.client-secret=secret
+
+# Definition of the token provider url
+spring.security.oauth2.client.provider.provider_test.token-uri=http://localhost:8181/oauth2/token
+```
+
+
+## Enable OAuth2 on client side, with Spring Boot
+
+
+The `graphql-maven-plugin-samples-allGraphQLCases-client` on the 2.x contains the `SpringConfig` the defines the necessary beans for OAuth authorization. This sample uses the bean suffix, that allows to call more than one GraphQL servers.
+
+The below version is a simplified version, when you need to call only one GraphQL server:
+
+```java
+/**
+ * 
+ */
+package org.allGraphQLCases.demo;
+
+import java.net.URI;
+import java.util.Collections;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.web.codec.CodecCustomizer;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.graphql.client.GraphQlClient;
+import org.springframework.graphql.client.WebSocketGraphQlClient;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.security.oauth2.client.registration.ReactiveClientRegistrationRepository;
+import org.springframework.security.oauth2.client.web.reactive.function.client.ServerOAuth2AuthorizedClientExchangeFilterFunction;
+import org.springframework.security.oauth2.client.web.server.UnAuthenticatedServerOAuth2AuthorizedClientRepository;
+import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
+import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.socket.WebSocketHandler;
+import org.springframework.web.reactive.socket.client.ReactorNettyWebSocketClient;
+
+import com.graphql_java_generator.client.OAuthTokenExtractor;
+
+import reactor.core.publisher.Mono;
+import reactor.netty.http.client.HttpClient;
+
+@Configuration
+public class SpringConfig {
+
+	private static Logger logger = LoggerFactory.getLogger(SpringConfig.class);
+
+	@Bean
+	@Primary
+	ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction(
+			ReactiveClientRegistrationRepository clientRegistrations) {
+		ServerOAuth2AuthorizedClientExchangeFilterFunction oauth = new ServerOAuth2AuthorizedClientExchangeFilterFunction(
+				clientRegistrations, new UnAuthenticatedServerOAuth2AuthorizedClientRepository());
+		oauth.setDefaultClientRegistrationId("provider_test");
+		return oauth;
+	}
+
+	@Bean
+	@Primary
+	public WebClient webClient(String graphqlEndpoint, //
+			CodecCustomizer defaultCodecCustomizer, //
+			@Autowired(required = false) HttpClient httpClient,
+			@Autowired(required = false) ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction) {
+		return WebClient.builder()//
+				.baseUrl(graphqlEndpoint)//
+				.defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+				.defaultUriVariables(Collections.singletonMap("url", graphqlEndpoint))
+				.filter(serverOAuth2AuthorizedClientExchangeFilterFunction)//
+				.build();
+	}
+
+	/**
+	 * This overrides the default one provided by the plugin, to add OAuth2 capacity to Web Socket connection.<br/>
+	 * This bean is USELESS if you don't use web socket transport, that is in general: if you don't use subscriptions.
+	 * 
+	 * @param graphqlEndpoint
+	 *            The endpoint that is protected by OAuth
+	 * @param serverOAuth2AuthorizedClientExchangeFilterFunction
+	 *            the {@link ExchangeFilterFunction} that adds the OAuth capability to the http {@link WebClient} for
+	 *            this endpoint. It used by the {@link OAuthTokenExtractor} to retrieve a OAuth bearer token, that will
+	 *            be used for WebSocket connections.
+	 * @return
+	 */
+	@Bean
+	@Primary
+	GraphQlClient webSocketGraphQlClient(String graphqlEndpoint,
+			@Qualifier("serverOAuth2AuthorizedClientExchangeFilterFunction") ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction) {
+
+		logger.debug("Creating SpringConfig webSocketGraphQlClient");
+
+		// Creation of an OAuthTokenExtractor based on this OAuth ExchangeFilterFunction
+		OAuthTokenExtractor oAuthTokenExtractor = new OAuthTokenExtractor(
+				serverOAuth2AuthorizedClientExchangeFilterFunction);
+
+		// The OAuth token must be checked at each execution. The spring WebSocketClient doesn't provide any way to
+		// update the headers just before the request execution. So we override the WebSocketClient to add this
+		// capability:
+		ReactorNettyWebSocketClient client = new ReactorNettyWebSocketClient() {
+			@Override
+			public Mono<Void> execute(URI url, HttpHeaders requestHeaders, WebSocketHandler handler) {
+				// Let's retrieve the valid OAuth token
+				String authorizationHeaderValue = oAuthTokenExtractor.getAuthorizationHeaderValue();
+
+				// Then we apply it to the given headers
+				if (requestHeaders == null) {
+					requestHeaders = new HttpHeaders();
+				} else {
+					requestHeaders.remove(OAuthTokenExtractor.AUTHORIZATION_HEADER_NAME);
+				}
+				logger.trace("Adding the bearer token to the Subscription websocket request");
+				requestHeaders.add(OAuthTokenExtractor.AUTHORIZATION_HEADER_NAME, authorizationHeaderValue);
+
+				// Then, let's execute the Web Socket request
+				return super.execute(url, requestHeaders, handler);
+			}
+		};
+
+		return WebSocketGraphQlClient.builder(graphqlEndpoint, client).build();
+	}
+
+}
+```
