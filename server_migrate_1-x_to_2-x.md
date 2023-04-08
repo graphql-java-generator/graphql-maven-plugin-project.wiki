@@ -53,12 +53,19 @@ The 2.x version is based on [spring-graphql](https://spring.io/projects/spring-g
 
 As the generated code is based on spring-graphql, spring dependencies are mandatory. spring-graphql doesn't choose between spring-mvc and spring-WebFlux. But the implementation that is done, based on spring-graphql, must choose between these two.
 
-The generated code is based on __Spring WebFlux__.
+The generated code is based on __Spring mvc__.
 
 As a consequence, in 2.x, the following dependencies are not needed by the generated code:
 * activation and spring-boot-starter: they are no more directly needd.
 * graphql-java-spring-mvc (the applications are now web flux apps)
 * spring-boot-starter-websocket (the Web Socket protocol is managed directly by `spring-boot-starter-graphql`)
+
+## Compatibility with Spring 3
+
+The generated code is compatible with Spring 3.
+If you use the _generateJPAAnnotation_ plugin parameter with Spring 3, you must set the _useJakartaEE9_ plugin parameter to _true_.
+
+TODO : Document this in the Gradle doc for the _generateJPAAnnotation_ plugin parameter.
 
 
 ## Local path of the server endpoint
@@ -90,6 +97,15 @@ It is undocumented, but the same mecanism exists for subscriptions exceptions. T
 The web socket transport is mandatory for subscription. To allow it, a line like this must be added in the `application.properties` (or `application.yml` ) file:
 ```
 spring.graphql.websocket.path=/graphql
+```
+
+For `spring-mvc`, you also need add this dependency to your pom or gradle file:
+```xml
+		<!-- Mandatory to enable Web Sockets for Spring-mvc application (mandatory for subscription) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-websocket</artifactId>
+		</dependency>
 ```
 
 

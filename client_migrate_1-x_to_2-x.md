@@ -42,6 +42,10 @@ The 2.x version is based on [spring-graphql](https://spring.io/projects/spring-g
 
 This project is based __in Spring WebFlux__.
 
+## Compatibility with Spring 3
+
+The generated code is compatible with Spring 3.
+
 
 ## Base configuration (GraphQL schema, server url...)
 
