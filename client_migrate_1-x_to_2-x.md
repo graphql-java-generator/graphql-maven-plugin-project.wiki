@@ -18,7 +18,7 @@
 __Work in progress (2.x is about to be released)__
 
 TODO - The plugin parameters are still the same as in the 1.x release. This will chang before the first official release, that is: the following parameters will be removed.
-* copyRuntimeSources: will be forced to _false_
+* copyRuntimeSources: will be forced to _false_ (it must be done manually with 2.0RC1, if you're using Spring Boot 3)
 * generateBatchLoaderEnvironment: will be forced to true _(server only)_
 * generateDeprecatedRequestResponse: will be forced to false _(client only)_
 * separateUtilityClasses: will be forced to true _(both client and server mode)_
