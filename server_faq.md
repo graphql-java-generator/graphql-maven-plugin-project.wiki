@@ -8,6 +8,8 @@
       * [Override the type wiring and/or the DataFetcher definitions](#override-the-type-wiring-andor-the-datafetcher-definitions)
       * [Override the DataFetchers (= change the way the data is fetched for one field of one object)](#override-the-datafetchers--change-the-way-the-data-is-fetched-for-one-field-of-one-object)
       * [HowTo provide your GraphQL ExecutionInputCustomizer, ExecutionResultHandler, GraphQLInvocation, GraphQLController and JacksonJsonSerializer](#howto-provide-your-graphql-executioninputcustomizer-executionresulthandler-graphqlinvocation-graphqlcontroller-and-jacksonjsonserializer)
+   * [Errors during execution](#errors-during-execution)
+      * [WebSocketClientHandshakeException: Invalid handshake response getStatus: 405](#websocketclienthandshakeexception-invalid-handshake-response-getstatus-405)
 
 
 
