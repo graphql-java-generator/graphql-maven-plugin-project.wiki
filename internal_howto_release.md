@@ -60,21 +60,17 @@ This can be checked by accessing directly to the good page:
 
 # How to release the Gradle Plugin
 
+## Configure the project
+
 1) You'll first have to change the plugin's version:
 * Open the _graphql-gradle-plugin/common_conf.gradle_ file
 * Change the project version to the plugin's version to publish. The __Maven plugin__ of this version __must be available__ in maven repository (either local or central)
 
 2) Adapt the plugin code, if things have changed due to changed in the plugin-logic module
 
-3) Copy the code and resources for the samples, from the maven project:
+3) Configure the global gradle.properties 
 
-From the root of the Gradle project, execute:
-
-```
-gradlew copySamplesFromMavenPlugin
-```
-
-In order to make this command work, you need to update the `.gradle/gradle.properties` file, and add these lines:
+In order to make this work, you need to update the `.gradle/gradle.properties` file, and add these lines:
 
 ```
 systemProp.http.proxyHost=...
@@ -90,11 +86,21 @@ gradle.publish.key=...
 gradle.publish.secret=...
 ```
 
-4) [not always] Adapt the dependencies version(see the _graphql-gradle-plugin/common_conf.gradle_ file)
+## Copy the samples
 
-5) [not always] Adapt the _build.gradle_ files, for instance if some plugin options have changed in the samples
+4) Copy the code and resources for the samples, from the maven project:
 
-6) Build the whole project 
+From the root of the Gradle project, execute:
+
+```
+gradlew copySamplesFromMavenPlugin
+```
+
+5) [not always] Adapt the dependencies version(see the _graphql-gradle-plugin/common_conf.gradle_ file)
+
+6) [not always] Adapt the _build.gradle_ files, for instance if some plugin options have changed in the samples
+
+7) Build the whole project 
 
 From the root of the Gradle project, execute:
 
@@ -102,12 +108,47 @@ From the root of the Gradle project, execute:
 gradlew clean build
 ```
 
+## Test the plugin locally
 
-7) Create and push the _git_ tag
+8) Test the plugin by using a local publication
+
+The plugin is configured with a local maven repository in the `graphql-gradle-plugin/build/local-plugin-repository` folder, thanks to:
+* The maven publish plugin
+* These configuration lines in the plugins's build.gradle file:
+```
+publishing {
+    repositories {
+        maven {
+            name = 'localPluginRepository'
+            url = 'build/local-plugin-repository'
+        }
+    }
+}
+```
+
+Then to use the plugin in a local project, you'll have to add _on the top_ of its `settings.gradle` file these lines:
+```
+pluginManagement {
+    repositories {
+        maven {
+            url = '../graphql-gradle-plugin-project/graphql-gradle-plugin/build/local-plugin-repository'
+        }
+        gradlePluginPortal()
+    }
+}
+```
+Of course, you'll may have to change the path, according to your configurarion. This configuration if both the `graphql-gradle-plugin-project` and your local test project are in the same folder, for instance your git folder, where all your git projects are locally copied. This will be the case if you check out on of the gradle tutorials: the [graphql-maven-plugin-samples-Forum-client](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_2.x/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client) or [graphql-maven-plugin-samples-Forum-server](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_2.x/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server)
+
+
+## Publish the plugin
+
+9) Create and push the _git_ tag
 
 You can copy/paste what's changed in the tag comment
 
-8) Publish the plugin
+
+
+10) Publish the plugin
 
 Don't forget to check the __project's version__
 
