@@ -22,10 +22,6 @@
 
 <!--te-->
 
-__Work in progress (2.x is about to be released)__
-
-TODO : Document that the graphql goal is not valid any more
-
 
 # Introduction
 

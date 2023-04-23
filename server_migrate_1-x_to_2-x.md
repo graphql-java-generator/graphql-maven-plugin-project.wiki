@@ -28,9 +28,6 @@
 
 <!--te-->
 
-__Work in progress (2.x is about to be released)__
-TODO : Document that the graphql goal is not valid any more
-
 
 # Introduction
 
@@ -63,7 +60,6 @@ As a consequence, in 2.x, the following dependencies are not needed by the gener
 The generated code is compatible with Spring 3.
 If you use the _generateJPAAnnotation_ plugin parameter with Spring 3, you must set the _useJakartaEE9_ plugin parameter to _true_.
 
-TODO : Document this in the Gradle doc for the _generateJPAAnnotation_ plugin parameter.
 
 ## Mandatory values for these plugin parameters: copyRuntimeSources, generateBatchLoaderEnvironment, generateDeprecatedRequestResponse and skipGenerationIfSchemaHasNotChanged
 
