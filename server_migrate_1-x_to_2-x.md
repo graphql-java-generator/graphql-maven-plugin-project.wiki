@@ -23,13 +23,7 @@
 <!--te-->
 
 __Work in progress (2.x is about to be released)__
-
-TODO - The plugin parameters are still the same as in the 1.x release. This will chang before the first official release, that is: the following parameters will be removed.
-* copyRuntimeSources: will be forced to _false_
-* generateBatchLoaderEnvironment: will be forced to true _(server only)_
-* generateDeprecatedRequestResponse: will be forced to false _(client only)_
-* separateUtilityClasses: will be forced to true _(both client and server mode)_
-* skipGenerationIfSchemaHasNotChanged: will be forced to true _(both client and server mode)_
+TODO : Document that the graphql goal is not valid any more
 
 
 # Introduction
@@ -65,6 +59,95 @@ If you use the _generateJPAAnnotation_ plugin parameter with Spring 3, you must 
 
 TODO : Document this in the Gradle doc for the _generateJPAAnnotation_ plugin parameter.
 
+## Mandatory values for these plugin parameters: copyRuntimeSources, generateBatchLoaderEnvironment, generateDeprecatedRequestResponse and skipGenerationIfSchemaHasNotChanged
+
+These parameters must now be unset from your configuration, or have these versions (which is there new default value):
+* copyRuntimeSources: will be forced to _false_ (it must be done manually with 2.0RC1, if you're using Spring Boot 3)
+* generateBatchLoaderEnvironment: will be forced to true _(server only)_
+* generateDeprecatedRequestResponse: will be forced to false _(client only)_
+* skipGenerationIfSchemaHasNotChanged: will be forced to true _(both client and server mode)_
+
+A build error will be thrown, if it's not the case.
+
+## separateUtilityClasses default value is now true
+
+This parameter separates the utility classes generates by the plugin, from the generated classes that match the GraphQL schema (POJO...). This allows a better code structure, and may avoid some class name conflict.
+But changing this may have impact on existing code.
+
+So, in 2.x versions:
+* Its default value changed from false to true
+* It is recommended to accept this default value, and adapt your code, as this separates the generated code that maps the GraphQL schema from the utility code that helps to start the server or execute the requests.
+* You can define its value to false, to avoid impact on your code.
+
+
+## Change your plugin from `dependencies` to `runtime`
+
+
+A note about the `copyRuntimeSources` plugin parameter. If its previous value was unset, or set to true, then you must change your project dependency from `dependencies` to `runtime`. That is: change `graphql-java-server-dependencies:pom` (or `graphql-java-client-dependencies:pom`) to `graphql-java-server-runtime:jar` (or `graphql-java-server-runtime:jar`).
+
+For instance, _if you're using the plugin for a server_, you must change:
+
+```xml
+		<dependency>
+			<groupId>com.graphql-java-generator</groupId>
+			<artifactId>graphql-java-server-dependencies</artifactId>
+			<version>Plugin's version</version>
+			<type>pom</type>
+		</dependency>
+```
+
+to this:
+
+```xml
+		<dependency>
+			<groupId>com.graphql-java-generator</groupId>
+			<artifactId>graphql-java-server-runtime</artifactId>
+			<version>Plugin's version</version>
+		</dependency>
+```
+
+That is: change `dependencies` to `runtime`, and remove `<type>pom</type>`.
+
+
+For Gradle, _if you're using the plugin for a server_, you must change:
+
+```
+    implementation "com.graphql-java-generator:graphql-java-server-dependencies:${project.pluginRuntimeVersion}" 
+```
+
+to this:
+
+```
+    implementation "com.graphql-java-generator:graphql-java-server-runtime:${project.pluginRuntimeVersion}" 
+```
+
+
+
+## Gradle plugin
+
+### Change of the id plugin
+
+The id changed from `com.graphql_java_generator.graphql-gradle-plugin` to `com.graphql-java-generator.graphql-gradle-plugin`
+
+So the plugins section of the _build.gradle_ is now:
+
+```
+
+plugins {
+	// Starting from 2.0RC1, the top level domain changed from "com.graphql_java_generator" to "com.graphql-java-generator"
+	id "com.graphql-java-generator.graphql-gradle-plugin" version "${graphQLPluginVersion}"
+...
+}
+```
+
+### Add the generated resources
+
+To run the project from your IDE, you must add the generated source folder and (which is new to 2.x version) the generated resources folder, like this:
+
+```
+sourceSets.main.java.srcDirs += '/build/generated/sources/graphqlGradlePlugin'
+sourceSets.main.resources.srcDirs += '/build/generated/resources/graphqlGradlePlugin'
+```
 
 ## Local path of the server endpoint
 

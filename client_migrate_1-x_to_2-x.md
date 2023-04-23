@@ -20,13 +20,7 @@
 
 __Work in progress (2.x is about to be released)__
 
-TODO - The plugin parameters are still the same as in the 1.x release. This will chang before the first official release, that is: the following parameters will be removed.
-* copyRuntimeSources: will be forced to _false_ (it must be done manually with 2.0RC1, if you're using Spring Boot 3)
-* generateBatchLoaderEnvironment: will be forced to true _(server only)_
-* generateDeprecatedRequestResponse: will be forced to false _(client only)_
-* separateUtilityClasses: will be forced to true _(both client and server mode)_
-* skipGenerationIfSchemaHasNotChanged: will be forced to true _(both client and server mode)_
-
+TODO : Document that the graphql goal is not valid any more
 
 
 # Introduction
@@ -49,6 +43,81 @@ This project is based __in Spring WebFlux__.
 
 The generated code is compatible with Spring 3.
 
+## Mandatory values for these plugin parameters: copyRuntimeSources, generateBatchLoaderEnvironment, generateDeprecatedRequestResponse and skipGenerationIfSchemaHasNotChanged
+
+These parameters must now be unset from your configuration, or have these versions (which is there new default value):
+* copyRuntimeSources: will be forced to _false_ (it must be done manually with 2.0RC1, if you're using Spring Boot 3)
+* generateBatchLoaderEnvironment: will be forced to true _(server only)_
+* generateDeprecatedRequestResponse: will be forced to false _(client only)_
+* skipGenerationIfSchemaHasNotChanged: will be forced to true _(both client and server mode)_
+
+A build error will be thrown, if it's not the case.
+
+## separateUtilityClasses default value is now true
+
+This parameter separates the utility classes generates by the plugin, from the generated classes that match the GraphQL schema (POJO...). This allows a better code structure, and may avoid some class name conflict.
+But changing this may have impact on existing code.
+
+So, in 2.x versions:
+* Its default value changed from false to true
+* It is recommended to accept this default value, and adapt your code, as this separates the generated code that maps the GraphQL schema from the utility code that helps to start the server or execute the requests.
+* You can define its value to false, to avoid impact on your code.
+
+## Change your plugin dependencies from `dependencies` to `runtime`
+
+A note about the `copyRuntimeSources` plugin parameter. If its previous value was unset, or set to true, then you must change your project dependency from `dependencies` to `runtime`. That is: change `graphql-java-server-dependencies:pom` (or `graphql-java-client-dependencies:pom`) to `graphql-java-server-runtime:jar` (or `graphql-java-server-runtime:jar`).
+
+For instance, _if you're using the plugin for a server_, you must change:
+
+```xml
+		<dependency>
+			<groupId>com.graphql-java-generator</groupId>
+			<artifactId>graphql-java-server-dependencies</artifactId>
+			<version>Plugin's version</version>
+			<type>pom</type>
+		</dependency>
+```
+
+to this:
+
+```xml
+		<dependency>
+			<groupId>com.graphql-java-generator</groupId>
+			<artifactId>graphql-java-server-runtime</artifactId>
+			<version>Plugin's version</version>
+		</dependency>
+```
+
+That is: change `dependencies` to `runtime`, and remove `<type>pom</type>`.
+
+
+For Gradle, _if you're using the plugin for a server_, you must change:
+
+```
+    implementation "com.graphql-java-generator:graphql-java-server-dependencies:${project.pluginRuntimeVersion}" 
+```
+
+to this:
+
+```
+    implementation "com.graphql-java-generator:graphql-java-server-runtime:${project.pluginRuntimeVersion}" 
+```
+
+
+## Gradle plugin
+
+The id changed from `com.graphql_java_generator.graphql-gradle-plugin` to `com.graphql-java-generator.graphql-gradle-plugin`
+
+So the plugins section of the _build.gradle_ is now:
+
+```
+
+plugins {
+	// Starting from 2.0RC1, the top level domain changed from "com.graphql_java_generator" to "com.graphql-java-generator"
+	id "com.graphql-java-generator.graphql-gradle-plugin" version "${graphQLPluginVersion}"
+...
+}
+```
 
 ## Base configuration (GraphQL schema, server url...)
 
@@ -61,6 +130,19 @@ Here are some impact to consider:
     * Note: take care that Spring's properties ends with path, whereas the client is an url.
 * Exception management for Subscription
     * It is slightly different, as connection errors are now received by the callback, as the IO are now non blocking.
+
+## `SpringBootApplication` annotation (and removal of `GraphQLConfiguration`)
+
+The `GraphQLConfiguration` class has been removed. It was used to manage GraphQL configuration for non Spring apps based on the Jersey http client. The support for these apps has been removed, as the generated code is based on Spring. Non-spring apps are still supported, provided that they are encapsulated in a Spring app, like documented in the [[non Spring app|client_non_spring]] page.
+
+An impact is the use of the `@SpringBootApplication` annotation, on the main app class. The `GraphqlClientUtils` should be used instead, along with the `QueryExecutor` that must be loaded as Spring Bean, like this:
+
+```java
+@SpringBootApplication(scanBasePackageClasses = { SpringMain.class, GraphqlClientUtils.class, QueryExecutor.class })
+public class SpringMain {
+	... Do something that uses GraphQL
+}
+```
 
 ## Spring `GraphQlClient`
 
@@ -127,18 +209,6 @@ then you'll have to define these beans in your configuration class:
 ```
 
 
-## `@SpringBootApplication` annotation (and removal of `GraphQLConfiguration`)
-
-The `GraphQLConfiguration` class has been removed. It was used to manage GraphQL configuration for non Spring apps based on the Jersey http client. The support for these apps has been removed, as the generated code is based on Spring. Non-spring apps are still supported, provided that they are encapsulated in a Spring app, like documented in the [[non Spring app|client_non_spring]] page.
-
-An impact is the use of the `@SpringBootApplication` annotation, on the main app class. The `GraphqlClientUtils` should be used instead, along with the `QueryExecutor` that must be loaded as Spring Bean, like this:
-
-```java
-@SpringBootApplication(scanBasePackageClasses = { SpringMain.class, GraphqlClientUtils.class, QueryExecutor.class })
-public class SpringMain {
-	... Do something that uses GraphQL
-}
-```
 
 ## How to get the query, mutation and subscription executors?
 
