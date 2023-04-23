@@ -203,3 +203,13 @@ To replace any of these implementations, you just have to provide a Spring Bean 
 * Mark it as Spring bean, with the `@Component` Spring annotation
 * Mark it with the `@Primary` annotation, so that it overrides the one defined in the generated code
 
+
+# Errors during execution
+
+## WebSocketClientHandshakeException: Invalid handshake response getStatus: 405 
+
+It means that the server doesn't properly manage web sockets.
+
+Please read the [[Subscription|server_subscription]] page.
+
+For 2.x versions, please read the [[Server migration from 1.x to 2.x|server_migrate_1-x_to_2-x]] page, especially the _Support of WebSocket (mandatory for subscriptions)_ part.
