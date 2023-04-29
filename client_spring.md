@@ -73,9 +73,6 @@ As an overview, it generates:
     * One java class for each GraphQL `type` and `input` type, including the query, mutation and subscription (if any). If the GraphQL type implements an interface, then its java class implements this same interface
     * One java enum for each GraphQL enum
 * One `GraphQLRequest` object, that allows to store and use your prepared queries
-* All the necessary runtime is actually attached as source code into your project: the generated code is stand-alone.
-    * So, your project, when it runs, doesn't depend on any external dependency from graphql-java-generator.
-    * __This is why we call it an accelerator__: you can generate the code once, and get rid of graphql-java-generator if you wish. BTW: we think its better to continue using it! This allows you to benefit from the enhancements the come next. But you're free to leave, and keep the generated code. :)
 * You can change this default behavior, and use the runtime into an external dependency
     * Read the [[Runtime classes page|client_runtimeclasses]] for more information.
     * Read the [[Howto personalize the generated code|client_personalization]] for more information.
@@ -100,7 +97,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>1.18.11</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>2.0</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -197,7 +194,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "1.18.11"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.0"
 	id 'java'
 }
 
@@ -208,7 +205,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-client-runtime:1.18.11"
+	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.0"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time

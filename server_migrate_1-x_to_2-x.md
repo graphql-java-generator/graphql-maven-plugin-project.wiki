@@ -61,17 +61,42 @@ The generated code is compatible with Spring 3.
 If you use the _generateJPAAnnotation_ plugin parameter with Spring 3, you must set the _useJakartaEE9_ plugin parameter to _true_.
 
 
-## Mandatory values for these plugin parameters: copyRuntimeSources, generateBatchLoaderEnvironment, generateDeprecatedRequestResponse and skipGenerationIfSchemaHasNotChanged
+## Impact on plugin parameters: change of some default values
 
-These parameters must now be unset from your configuration, or have these versions (which is there new default value):
-* copyRuntimeSources: will be forced to _false_ (it must be done manually with 2.0RC1, if you're using Spring Boot 3)
-* generateBatchLoaderEnvironment: will be forced to true _(server only)_
-* generateDeprecatedRequestResponse: will be forced to false _(client only)_
-* skipGenerationIfSchemaHasNotChanged: will be forced to true _(both client and server mode)_
+It was planned to force some plugin parameters to specific values. But this would have to much impact in existing code.  So only the default value changed: new users will have a better code generation. "Old" users can keep the behavior they had, to avoid any code modification.
 
-A build error will be thrown, if it's not the case.
+The recommendation is to follow these default value. But you can force these parameters to their previous value, if it has too much impact on your code.
 
-## separateUtilityClasses default value is now true
+### copyRuntimeSources (no defaults to false)
+
+The default value was _true_. It is now _false_.
+
+* If copyRuntimeSources=true, the runtime is copied along with the generated code. The project configuration (pom.xml or build.gradle) must contain the <code>com.graphql-java-generator:graphql-java-dependencies</code> dependency, with the same version as the GraphQL plugin
+* If copyRuntimeSources=false, the runtime is NOT copied along with the generated code. The project configuration (pom.xml or build.gradle) must contain the <code>com.graphql-java-generator:graphql-java-runtime</code> dependency, with the same version as the GraphQL plugin
+
+### generateBatchLoaderEnvironment (now defaults to true)
+
+It defines if the `environment` parameter is added to the `batchLoader()` methods of the generated `DataFetchersDelegateXxxx` interfaces. This `environment` parameter allows to get information from the GraphQL context.
+
+Here is a sample of such a method:
+
+```Java
+@Override
+public List<AllFieldCasesWithIdSubtype> batchLoader(List<UUID> keys, BatchLoaderEnvironment environment) {
+	List<AllFieldCasesWithIdSubtype> list = new ArrayList<>(keys.size());
+	for (UUID id : keys) {
+		// Let's manage the uppercase parameter, that was associated with each key (and accessible through the environment)
+		Boolean uppercase = (Boolean) environment.getKeyContexts().get(id);
+		if (uppercase != null && uppercase) {
+			item.setName(item.getName().toUpperCase());
+		}
+	}
+	return list;
+}
+```
+
+### separateUtilityClasses (now defaults to true)
+
 
 This parameter separates the utility classes generates by the plugin, from the generated classes that match the GraphQL schema (POJO...). This allows a better code structure, and may avoid some class name conflict.
 But changing this may have impact on existing code.
@@ -124,6 +149,12 @@ to this:
 ```
 
 
+## Task/Goal generatePojo
+
+The default value for the `copyRuntimeSources` is false since 2.0. This implies to add the `graphql-java-server-runtime:jar` dependency to the project, that in turn implies other dependencies.
+
+Thus, when using the Task/Goal `generatePojo`, it is recommended to set `copyRuntimeSources` to true. This avoid to add this runtime dependency.
+
 
 ## Gradle plugin
 
@@ -150,6 +181,33 @@ To run the project from your IDE, you must add the generated source folder and (
 sourceSets.main.java.srcDirs += '/build/generated/sources/graphqlGradlePlugin'
 sourceSets.main.resources.srcDirs += '/build/generated/resources/graphqlGradlePlugin'
 ```
+
+
+### Configuration to build with Spring Boot 3
+
+The GraphQL plugin is compiled with Spring Boot 2.7. When the build declared other plugins, and these plugins use Spring  dependencies, there may be dependencies 'contentions'. 
+
+The error you could encounter are typically:
+* ClassNotFound Error for the  `org.springframework.core.NestedIOException` class
+* Issues when searching for the `com.graphql-java-generator:graphql-maven-plugin-logic` dependency
+
+To solve this, you have to update these dependencies, like this buildscript block: 
+
+```
+// The GraphQL plugin is compiled with Spring Boot 2.7.
+// If you want to use it with Spring Boot 3.x, you have to update these dependencies, like this buildscript block: 
+buildscript {
+    repositories {
+    	// The GraphQL plugin depends on libraries that are available with maven
+        mavenLocal()
+        mavenCentral()
+    }
+	dependencies {
+		classpath "org.springframework.boot:spring-boot-starter-graphql:${springBootVersion}"
+    }
+}
+```
+
 
 ## Local path of the server endpoint
 

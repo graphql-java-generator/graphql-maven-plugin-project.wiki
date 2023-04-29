@@ -43,17 +43,32 @@ This project is based __in Spring WebFlux__.
 
 The generated code is compatible with Spring 3.
 
-## Mandatory values for these plugin parameters: copyRuntimeSources, generateBatchLoaderEnvironment, generateDeprecatedRequestResponse and skipGenerationIfSchemaHasNotChanged
+## Impact on plugin parameters: change of some default values
 
-These parameters must now be unset from your configuration, or have these versions (which is there new default value):
-* copyRuntimeSources: will be forced to _false_ (it must be done manually with 2.0RC1, if you're using Spring Boot 3)
-* generateBatchLoaderEnvironment: will be forced to true _(server only)_
-* generateDeprecatedRequestResponse: will be forced to false _(client only)_
-* skipGenerationIfSchemaHasNotChanged: will be forced to true _(both client and server mode)_
+It was planned to force some plugin parameters to specific values. But this would have to much impact in existing code.  So only the default value changed: new users will have a better code generation. "Old" users can keep the behavior they had, to avoid any code modification.
 
-A build error will be thrown, if it's not the case.
+The recommendation is to follow these default value. But you can force these parameters to their previous value, if it has too much impact on your code.
 
-## separateUtilityClasses default value is now true
+TODO: change the test code accordingly.
+
+### copyRuntimeSources (no defaults to false)
+
+The default value was _true_. It is now _false_.
+
+* If copyRuntimeSources=true, the runtime is copied along with the generated code. The project configuration (pom.xml or build.gradle) must contain the <code>com.graphql-java-generator:graphql-java-dependencies</code> dependency, with the same version as the GraphQL plugin
+* If copyRuntimeSources=false, the runtime is NOT copied along with the generated code. The project configuration (pom.xml or build.gradle) must contain the <code>com.graphql-java-generator:graphql-java-runtime</code> dependency, with the same version as the GraphQL plugin
+
+### generateDeprecatedRequestResponse (now defaults to false)
+
+The default value changed from true (in 1.x version) to false (since 2.0).
+
+The first versions of the plugin generate classes that are actually useless, and pollute the generated code. The recommended value for this parameter is _false_.
+
+The main change, then, is that your code will have to use the `Executor`s method, like explained in the [[wiki client page|client_spring]].
+
+
+### separateUtilityClasses (now defaults to true)
+
 
 This parameter separates the utility classes generates by the plugin, from the generated classes that match the GraphQL schema (POJO...). This allows a better code structure, and may avoid some class name conflict.
 But changing this may have impact on existing code.
@@ -103,8 +118,15 @@ to this:
     implementation "com.graphql-java-generator:graphql-java-server-runtime:${project.pluginRuntimeVersion}" 
 ```
 
+## Task/Goal generatePojo
+
+The default value for the `copyRuntimeSources` is false since 2.0. This implies to add the `graphql-java-server-runtime:jar` dependency to the project, that in turn implies other dependencies.
+
+Thus, when using the Task/Goal `generatePojo`, it is recommended to set `copyRuntimeSources` to true. This avoid to add this runtime dependency.
 
 ## Gradle plugin
+
+### The plugin id changed
 
 The id changed from `com.graphql_java_generator.graphql-gradle-plugin` to `com.graphql-java-generator.graphql-gradle-plugin`
 
@@ -116,6 +138,31 @@ plugins {
 	// Starting from 2.0RC1, the top level domain changed from "com.graphql_java_generator" to "com.graphql-java-generator"
 	id "com.graphql-java-generator.graphql-gradle-plugin" version "${graphQLPluginVersion}"
 ...
+}
+```
+
+### Configuration to build with Spring Boot 3
+
+The GraphQL plugin is compiled with Spring Boot 2.7. When the build declared other plugins, and these plugins use Spring  dependencies, there may be dependencies 'contentions'. 
+
+The error you could encounter are typically:
+* ClassNotFound Error for the  `org.springframework.core.NestedIOException` class
+* Issues when searching for the `com.graphql-java-generator:graphql-maven-plugin-logic` dependency
+
+To solve this, you have to update these dependencies, like this buildscript block: 
+
+```
+// The GraphQL plugin is compiled with Spring Boot 2.7.
+// If you want to use it with Spring Boot 3.x, you have to update these dependencies, like this buildscript block: 
+buildscript {
+    repositories {
+    	// The GraphQL plugin depends on libraries that are available with maven
+        mavenLocal()
+        mavenCentral()
+    }
+	dependencies {
+		classpath "org.springframework.boot:spring-boot-starter-graphql:${springBootVersion}"
+    }
 }
 ```
 
