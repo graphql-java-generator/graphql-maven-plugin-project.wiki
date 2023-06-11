@@ -126,7 +126,9 @@ The second part deals with OAuth, and how to access the authorization server:
 You'll find tons of docs on the web, on how to configure the Spring for other kind of tokens, including JWT.
   
 
-#Enable OAuth2 on server side
+# Enable OAuth2 on server side
+
+## Configuration for Spring Boot 2.x / Spring Framework 5.x
 
 To enable OAuth on server side, it's just a matter of activating and configuring Spring Security. To do that, you add a class marked by the `@Component` annotation, in a subpackage where the code is generated. That is:
 * If you didn't define the _packageName_ plugin parameter, nor the _scanBasePackages_: then this class must be in the _com.generated.graphql_ package, or in one of its subpackages.
@@ -218,3 +220,57 @@ public class WebSecurityConfiguration extends WebSecurityConfigurerAdapter {
 For more information, don't hesitate to browse the web: there are tons of information on how to manage this, with Spring.
 
 And the GraphQL server is just a standard Spring App!
+
+
+## Configuration for Spring Boot 3.x / Spring Framework 6.x
+
+You'll find here the configuration used in the forum sample, provided with the plugin. This is only __standard__ Spring Boot configuration. You'll find tons of doc on the net to find the configuration that suits your needs.
+
+### Dependencies
+
+You'll need to add this dependency to your pom or gradle file:
+
+```xml
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+		</dependency>
+```
+
+
+### WebSecurityConfiguration
+
+You'll have to create a configuration file like the one below.
+
+Please take care that this class must be __searched for component by Spring__. Depending on the package you put this class in, you may have to add this package to the `scanBasePackages` plugin parameter.
+
+```Java
+package org.forum.server.oauth2;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+public class WebSecurityConfiguration {
+
+	@Bean
+	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+		http//
+			// Disabling CORS and CSRF makes POST on the graphql URL work properly. Double-check that before
+			// entering in production
+				.cors().and().csrf().disable()//
+				.authorizeHttpRequests(//
+						authorize -> authorize//
+								.requestMatchers("/graphql")
+								.authenticated()//
+				// Other paths are not protected
+				).oauth2ResourceServer(OAuth2ResourceServerConfigurer::jwt);
+		return http.build();
+	}
+}
+```

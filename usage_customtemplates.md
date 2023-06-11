@@ -54,7 +54,7 @@ So, this leads to:
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>2.0</version>
+			<version>2.1</version>
 
 			<executions>
 				<execution>
@@ -79,6 +79,8 @@ So, this leads to:
 
 ## Provide the custom template within a provided jar
 
+__notice:__ this doesn't work when using the Gradle plugin (it's ok with the Maven plugin). Apparently, the Gradle plugin can't see a dependency that is not defined when building the plugin, even if this dependency is added in the buildscript.dependency block. _if anyone find a solution, please post a message in one of the project github forum_
+
 Here there's an example of plugin configuration to use customized templates
 
 ```
@@ -91,7 +93,7 @@ Here there's an example of plugin configuration to use customized templates
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>2.0</version>
+			<version>2.1</version>
 
 			<executions>
 				<execution>
@@ -146,14 +148,14 @@ The available template IDs that can be configured for customization are:
 | JACKSON_DESERIALIZER | CLIENT | [templates/client_jackson_deserialize.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_jackson_deserialize.vm.java) |
 | JACKSON_SERIALIZER | CLIENT | [templates/client_jackson_serialize.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_jackson_serialize.vm.java) |
 | SPRING_AUTOCONFIGURATION_DEFINITION_FILE | CLIENT | [templates/client_spring_autoconfiguration_definition.vm.properties](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_spring_autoconfiguration_definition.vm.properties) |
-| SPRING_CONFIGURATION_CLASS | CLIENT | [templates/client_spring_configuration.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_SpringConfiguration.vm.java) |
+| (1.x versions) SPRING_CONFIGURATION_CLASS <br/> (versions >= 2.1) CLIENT_SPRING_CONFIGURATION_CLASS  | CLIENT | [templates/client_spring_configuration.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_SpringConfiguration.vm.java) |
 | SUBSCRIPTION | CLIENT | [templates/client_subscription_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_subscription_type.vm.java) |
 | DATA_FETCHER | SERVER | [templates/server_GraphQLDataFetchers.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLDataFetchers.vm.java) |
 | BATCH_LOADER_DELEGATE_IMPL | SERVER | [templates/server_BatchLoaderDelegateImpl.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_BatchLoaderDelegateImpl.vm.java) |
 | DATA_FETCHER_DELEGATE | SERVER | [templates/server_GraphQLDataFetchersDelegate.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLDataFetchersDelegate.vm.java |
 | GRAPHQLUTIL | SERVER | [templates/server_GraphQLUtil.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLUtil.vm.java) |
 | SERVER | SERVER | [templates/server_GraphQLServerMain.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLServerMain.vm.java) |
-| WEB_SOCKET_CONFIG | SERVER | [templates/server_WebSocketConfig.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_WebSocketConfig.vm.java) |
+| (versions >= 2.1) SERVER_SPRING_CONFIGURATION_CLASS  | SERVER | [templates/server_spring_configuration.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_SpringConfiguration.vm.java) || WEB_SOCKET_CONFIG | SERVER | [templates/server_WebSocketConfig.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_WebSocketConfig.vm.java) |
 | WEB_SOCKET_HANDLER <BR/><I>Removed since release 1.18</I> | SERVER | [templates/server_WebSocketHandler.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_WebSocketHandler.vm.java) |
 | WIRING | SERVER | [templates/server_GraphQLWiring.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLWiring.vm.java) |
 

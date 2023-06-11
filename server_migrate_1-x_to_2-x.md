@@ -62,7 +62,47 @@ As a consequence, in 2.x, the following dependencies are not needed by the gener
 ## Compatibility with Spring 3
 
 The generated code is compatible with Spring 3.
+
+If you're using the Gradle plugin you may have to check the [configuration to build with Spring Boot 3](#configuration-to-build-with-spring-boot-3)
+
+### Replacement of `import javax` by `import jakarta`
+
 If you use the _generateJPAAnnotation_ plugin parameter with Spring 3, you must set the _useJakartaEE9_ plugin parameter to _true_.
+
+### Issues with the Gradle plugin
+
+Gradle mixes dependencies between plugin executions: where everything is fine with Maven, the execution of the Gradle plugin may end with some `ClassNotFoundException` errors.
+
+The workaround for this is to add the necessary dependency in a `buildscript` section, at the beginning of the `build.gradle` file, like this:
+
+```
+// The GraphQL plugin is compiled with Spring Boot 2.7.
+// If you want to use it with Spring Boot 3.x, you have to update these dependencies, like this buildscript block:
+buildscript {
+    repositories {
+    	// The GraphQL plugin depends on libraries that are available with maven
+        mavenLocal()
+        mavenCentral()
+    }
+	dependencies {
+		classpath "org.springframework.boot:spring-boot-starter-graphql:${springBootVersion}"
+    }
+}
+
+
+plugins {
+	id 'java'
+	// CAUTION !    The id of the plugin has changed since 2.0RC1.
+	// It was 'com.graphql_java_generator.graphql-gradle-plugin'. It is now 'com.graphql-java-  generator.graphql-gradle-plugin'
+	id 'com.graphql-java-generator.graphql-gradle-plugin' version "${graphQLPluginVersion}"
+...
+}
+
+...
+
+```
+
+Please take care that, if you already have `buildSrc` folder, the `spring-boot-starter-graphql` must be added in the `buildSrc` folder you already have.
 
 
 ## Impact on plugin parameters: change of some default values
@@ -191,7 +231,7 @@ sourceSets.main.resources.srcDirs += '/build/generated/resources/graphqlGradlePl
 
 The GraphQL plugin is compiled with Spring Boot 2.7. When the build declared other plugins, and these plugins use Spring  dependencies, there may be dependencies 'contentions'. 
 
-The error you could encounter are typically:
+The errors you could encounter are typically:
 * ClassNotFound Error for the  `org.springframework.core.NestedIOException` class
 * Issues when searching for the `com.graphql-java-generator:graphql-maven-plugin-logic` dependency
 
@@ -275,11 +315,31 @@ The main change between the original graphql-java implementation and the Spring 
             * It is planned to be able to override the default generated Controllers
 
 
-## Overriding of `GraphQLDataFetchers`
+## Overriding of `GraphQLDataFetchers` replaced by overriding of the Spring controllers
 
-In 2.x, it is no more possible to override the `GraphQLDataFetchers` spring component. 
+The data fetchers are the component that query an object defined in the GraphQL schema as a type. It can be the query, mutation or subscription, or any other type defined in the GraphQL schema.
 
-With spring-graphql, the wiring between the GraphQL requests and the server code is done in the Spring Controllers. It is planned to be able to override theses Controllers.
+In 1.x, the way to override the default behaviour was to override the `GraphQLDataFetchers` spring component. But it is no more possible in 2.x versions.
+
+With spring-graphql, the wiring between the GraphQL requests and the server code is done in the Spring Controllers. Since the 2.1 release, the Spring Controllers are defined in a default bean. It is possible to override them, by creating a bean of the same type and name, like this:
+
+```Java
+import org.springframework.graphql.data.method.annotation.SchemaMapping;
+import org.springframework.stereotype.Controller;
+import graphql.schema.DataFetchingEnvironment;
+
+@Controller
+@SchemaMapping(typeName = "MyQueryType")
+public class MyQueryTypeController extends org.allGraphQLCases.server.MyQueryTypeController {
+
+	@Override
+	@SchemaMapping(field = "checkOverridedController")
+	public String checkOverridedController(DataFetchingEnvironment dataFetchingEnvironment) {
+		return "Welcome from the overridden controller";
+	}
+
+}
+```
 
 ## Manage exceptions `DataFetcherExceptionResolver`
 
@@ -310,3 +370,31 @@ The Batch Loader is the capacity to use that is a very important optimization, o
 The plugin doc for this subject is available [[in this wiki|server#more-information-about-data-loaders-and-batch-loading]]. Whether you use the 1.x and 2.x version of the plugin, your code implementation __is the same__.
 
 What's change here is the way the plugin wires the Batch Loader method. With spring-graphql, the Batch Loader method are registered in a Spring `BatchLoaderRegistry`, within the constructor of the generated Controller, when needed. You'll find samples of that in the code generated for the `graphql-maven-plugin-samples-Forum-server` sample, for instance the `TopicController`.
+
+# How to personalize the 2.x version
+
+## Override the generated Spring Entity Controller
+
+Starting with the 2.1, the GraphQL Spring Entity Controllers can be overridden. To do this:
+* Create a Spring Component (that is: create a dedicated class)
+* Mark it with the `@Controller` annotation
+* Check that it is in a folder that is scan by Spring.
+    * You can use the [scanBasePackages](https://graphql-maven-plugin-project.graphql-java-generator.com/graphql-maven-plugin/generateServerCode-mojo.html#scanBasePackages) plugin parameter to add a new package to be scanned by Spring.
+
+
+```Java
+@Controller
+@SchemaMapping(typeName = "MyQueryType")
+public class MyQueryTypeController 
+	// This controller can extend the generated controller, to override only one method
+	// (that is: one GraphQL Data Fetcher)
+	extends org.allGraphQLCases.server.MyQueryTypeController {
+
+	@Override
+	@SchemaMapping(field = "checkOverridedController")
+	public String checkOverridedController(DataFetchingEnvironment dataFetchingEnvironment) {
+		return "Welcome from the overridden controller";
+	}
+
+}
+```
