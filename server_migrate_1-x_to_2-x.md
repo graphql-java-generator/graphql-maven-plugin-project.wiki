@@ -3,6 +3,8 @@
    * [Changes that may impact the existing implementations](#changes-that-may-impact-the-existing-implementations)
       * [A word on Spring dependencies](#a-word-on-spring-dependencies)
       * [Compatibility with Spring 3](#compatibility-with-spring-3)
+         * [Replacement of import javax by import jakarta](#replacement-of-import-javax-by-import-jakarta)
+         * [Issues with the Gradle plugin](#issues-with-the-gradle-plugin)
       * [Impact on plugin parameters: change of some default values](#impact-on-plugin-parameters-change-of-some-default-values)
          * [copyRuntimeSources (no defaults to false)](#copyruntimesources-no-defaults-to-false)
          * [generateBatchLoaderEnvironment (now defaults to true)](#generatebatchloaderenvironment-now-defaults-to-true)
@@ -22,11 +24,13 @@
       * [Schema files at runtime](#schema-files-at-runtime)
       * [Allow the RSocket protocol](#allow-the-rsocket-protocol)
       * [Internal wiring of the Data Fetchers](#internal-wiring-of-the-data-fetchers)
-      * [Overriding of GraphQLDataFetchers](#overriding-of-graphqldatafetchers)
+      * [Overriding of GraphQLDataFetchers replaced by overriding of the Spring controllers](#overriding-of-graphqldatafetchers-replaced-by-overriding-of-the-spring-controllers)
       * [Manage exceptions DataFetcherExceptionResolver](#manage-exceptions-datafetcherexceptionresolver)
       * [GraphiQL](#graphiql)
       * [Give access to the GraphQL schema](#give-access-to-the-graphql-schema)
       * [Batch Loader / DataLoader](#batch-loader--dataloader)
+   * [How to personalize the 2.x version](#how-to-personalize-the-2x-version)
+      * [Override the generated Spring Entity Controller](#override-the-generated-spring-entity-controller)
 
 
 

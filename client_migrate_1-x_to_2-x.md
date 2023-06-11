@@ -3,6 +3,8 @@
    * [Main changes](#main-changes)
       * [Spring dependencies](#spring-dependencies)
       * [Compatibility with Spring 3](#compatibility-with-spring-3)
+         * [Replacement of import javax by import jakarta](#replacement-of-import-javax-by-import-jakarta)
+         * [Issues with the Gradle plugin](#issues-with-the-gradle-plugin)
       * [Impact on plugin parameters: change of some default values](#impact-on-plugin-parameters-change-of-some-default-values)
          * [copyRuntimeSources (no defaults to false)](#copyruntimesources-no-defaults-to-false)
          * [generateDeprecatedRequestResponse (now defaults to false)](#generatedeprecatedrequestresponse-now-defaults-to-false)

@@ -14,7 +14,8 @@
    * [OAuth2 for releases v2.x](#oauth2-for-releases-v2x)
       * [Enable the proper dependencies](#enable-the-proper-dependencies-1)
       * [Configure OAuth2 on client side, with Spring Boot](#configure-oauth2-on-client-side-with-spring-boot-1)
-      * [Enable OAuth2 on client side, with Spring Boot](#enable-oauth2-on-client-side-with-spring-boot-1)
+      * [Enable OAuth2 on client side, with Spring Boot 2.x and Spring Framework 5.x](#enable-oauth2-on-client-side-with-spring-boot-2x-and-spring-framework-5x)
+      * [Enable OAuth2 on client side, with Spring Boot 3.x / Spring Framework 6.x](#enable-oauth2-on-client-side-with-spring-boot-3x--spring-framework-6x)
 
 
 
