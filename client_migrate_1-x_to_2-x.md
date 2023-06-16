@@ -12,7 +12,7 @@
       * [Change your plugin dependencies from dependencies to runtime](#change-your-plugin-dependencies-from-dependencies-to-runtime)
       * [Task/Goal generatePojo](#taskgoal-generatepojo)
       * [Gradle plugin](#gradle-plugin)
-         * [The plugin id changed](#the-plugin-id-changed)
+         * [The plugin id changed ... and there are now two Gradle plugins](#the-plugin-id-changed--and-there-are-now-two-gradle-plugins)
          * [Configuration to build with Spring Boot 3](#configuration-to-build-with-spring-boot-3)
       * [Base configuration (GraphQL schema, server url...)](#base-configuration-graphql-schema-server-url)
       * [Spring GraphQlClient](#spring-graphqlclient)
