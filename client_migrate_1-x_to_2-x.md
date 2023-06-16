@@ -58,38 +58,10 @@ If you use the _generateJPAAnnotation_ plugin parameter with Spring 3, you must 
 
 ### Issues with the Gradle plugin
 
-Gradle mixes dependencies between plugin executions: where everything is fine with Maven, the execution of the Gradle plugin may end with some `ClassNotFoundException` errors.
+Gradle mixes dependencies between plugin executions: where everything is fine with Maven, the execution of the Gradle plugin may end with some `ClassNotFoundException` errors. 
 
-The workaround for this is to add the necessary dependency in a `buildscript` section, at the beginning of the `build.gradle` file, like this:
+Please go to the [Configuration to build with Spring Boot 3](#configuration-to-build-with-spring-boot-3) section to solve it.
 
-```
-// The GraphQL plugin is compiled with Spring Boot 2.7.
-// If you want to use it with Spring Boot 3.x, you have to update these dependencies, like this buildscript block:
-buildscript {
-    repositories {
-    	// The GraphQL plugin depends on libraries that are available with maven
-        mavenLocal()
-        mavenCentral()
-    }
-	dependencies {
-		classpath "org.springframework.boot:spring-boot-starter-graphql:${springBootVersion}"
-    }
-}
-
-
-plugins {
-	id 'java'
-	// CAUTION !    The id of the plugin has changed since 2.0RC1.
-	// It was 'com.graphql_java_generator.graphql-gradle-plugin'. It is now 'com.graphql-java-  generator.graphql-gradle-plugin'
-	id 'com.graphql-java-generator.graphql-gradle-plugin' version "${graphQLPluginVersion}"
-...
-}
-
-...
-
-```
-
-Please take care that, if you already have `buildSrc` folder, the `spring-boot-starter-graphql` must be added in the `buildSrc` folder you already have.
 
 ## Impact on plugin parameters: change of some default values
 
@@ -174,11 +146,14 @@ Thus, when using the Task/Goal `generatePojo`, it is recommended to set `copyRun
 
 ## Gradle plugin
 
-### The plugin id changed
+### The plugin id changed ... and there are now two Gradle plugins
 
-The id changed from `com.graphql_java_generator.graphql-gradle-plugin` to `com.graphql-java-generator.graphql-gradle-plugin`
+The id changed from `com.graphql_java_generator.graphql-gradle-plugin` to:
+* `com.graphql-java-generator.graphql-gradle-plugin` if you're building your project with Spring Boot 2 and Spring Framework 5
+* `com.graphql-java-generator.graphql-gradle-plugin3` if you're building your project with Spring Boot 3 and Spring Framework 6
 
-So the plugins section of the _build.gradle_ is now:
+
+So the plugins section of the _build.gradle_ is now, for instance:
 
 ```
 
@@ -197,22 +172,29 @@ The errors you could encounter are typically:
 * ClassNotFound Error for the  `org.springframework.core.NestedIOException` class
 * Issues when searching for the `com.graphql-java-generator:graphql-maven-plugin-logic` dependency
 
-To solve this, you have to update these dependencies, like this buildscript block: 
+To solve this, you have to use the plugin3, like this:
 
 ```
-// The GraphQL plugin is compiled with Spring Boot 2.7.
-// If you want to use it with Spring Boot 3.x, you have to update these dependencies, like this buildscript block: 
-buildscript {
-    repositories {
-    	// The GraphQL plugin depends on libraries that are available with maven
-        mavenLocal()
-        mavenCentral()
-    }
-	dependencies {
-		classpath "org.springframework.boot:spring-boot-starter-graphql:${springBootVersion}"
-    }
+plugins {
+	// Starting from 2.0RC1, the top level domain changed from "com.graphql_java_generator" to "com.graphql-java-generator"
+	id "com.graphql-java-generator.graphql-gradle-plugin3" version "${graphQLPluginVersion}"
+...
+}
+
+dependencies {
+	// Use the server runtime ... for the server side :) 
+	implementation "com.graphql-java-generator:graphql-java-server-runtime:${graphQLRuntimeVersion}"
+
+	// OR
+	
+	// Use the client runtime ... for the client side :) 
+	implementation "com.graphql-java-generator:graphql-java-client-runtime:${graphQLRuntimeVersion}"
+	
+	...
 }
 ```
+
+See the [Gradle change log](https://github.com/graphql-java-generator/graphql-gradle-plugin-project/blob/master_2.x/CHANGELOG.md) for the version to use.
 
 ## Base configuration (GraphQL schema, server url...)
 

@@ -130,6 +130,13 @@ publishing {
 }
 ```
 
+
+To publish the plugin into this local plugin repository:
+
+```
+gradlew publishAllPublicationsToLocalPluginRepositoryRepository
+```
+
 Then to use the plugin in a local project, you'll have to add _on the top_ of its `settings.gradle` file these lines:
 ```
 pluginManagement {
@@ -142,6 +149,9 @@ pluginManagement {
 }
 ```
 Of course, you'll may have to change the path, according to your configurarion. This configuration if both the `graphql-gradle-plugin-project` and your local test project are in the same folder, for instance your git folder, where all your git projects are locally copied. This will be the case if you check out on of the gradle tutorials: the [graphql-maven-plugin-samples-Forum-client](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_2.x/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client) or [graphql-maven-plugin-samples-Forum-server](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_2.x/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-server)
+
+
+
 
 
 ## Publish the plugin
