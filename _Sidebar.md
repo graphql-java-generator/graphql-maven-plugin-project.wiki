@@ -49,6 +49,8 @@
 
 [[How to personalize the client app|client_personalization]]
 
+[[Howto personalize the generated code|usage_schema_personalization]]
+
 [[Client migration from 1.x to 2.x|client_migrate_1-x_to_2-x]]
 
 [[FAQ (client mode)|client_faq]]
@@ -66,7 +68,7 @@
 
 [[Implement an OAuth2 GraphQL server|server_oauth2]]
 
-[[Howto personalize the generated code|server_schema_personalization]]
+[[Howto personalize the generated code|usage_schema_personalization]]
 
 [[Server migration from 1.x to 2.x|server_migrate_1-x_to_2-x]]
 

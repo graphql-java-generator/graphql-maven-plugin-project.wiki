@@ -25,6 +25,8 @@ For the client mode, you'll find there a description on how to:
 
 * [[Execute GraphQL requests|client_exec_graphql_requests]] with the help of this plugin
 
+* [[Personalize the generated code|usage_schema_personalization]] to add fields, or interface and annotation to classes (GraphQL types, input types, interfaces, unions and enums) and/or fields.
+
 * [[Customize the templates|usage_customtemplates]] to change the templates that generate the code, according to your needs.
 
 * [[Access to an OAuth2|client_oauth2]] GraphQL server
@@ -38,7 +40,7 @@ For the server mode, you'll find explanations on how to:
 
 * [[Implement subscriptions|server_subscription]]
 
-* [[Personalize the generated code|server_schema_personalization]]
+* [[Personalize the generated code|usage_schema_personalization]] to add fields, or interface and annotation to classes (GraphQL types, input types, interfaces, unions and enums) and/or fields.
 
 * [[Customize the templates|usage_customtemplates]] to change the generated code, according to your needs.
 

@@ -35,7 +35,7 @@ So, you can personalize the plugin behavior by:
 
 __Important note__: if you're using the `springBeanSuffix` plugin parameter, then all the bean you define must be suffixed by the suffix defined in `springBeanSuffix`.
 
-# [Deprecated] Use a preconfigured Jersey client
+# [Deprecated, only for 1.x versions] Use a preconfigured Jersey client
 
 If you don't use the Spring app, you can use a preconfigured Jersey client instance to support customization of the rest request:
 
