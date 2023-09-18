@@ -66,17 +66,19 @@ Both kinds of requests, and both modes of execution allows to use __bind paramet
 When configuring the graphql-maven-plugin in client mode, it reads a GraphQL schema file, and generates all the necessary code to make it easy to call a GraphQL server. 
 
 As an overview, it generates:
-* One Executor class for each Query/Mutation/Subscription object. These Executors contain all the methods that allow to execute a full query, and shortcut methods to execute the queries, mutations and subscriptions.
+* Two Executor classes for each Query/Mutation/Subscription object. These Executors contain all the methods that allow to execute a full query, and shortcut methods to execute the queries, mutations and subscriptions.
+    * One of these two is the non reactive executor. It allows to execute a GraphQL call by calling a standard method. For Queries and Mutations, the executor returns the result of the GraphQL request. For subscription, a callback method must be provided, that will be called each time a notification or an error is received for this subscription.
+    * The other is the reactive executor. Its methods return a Mono (for queries and mutations) or a Flux (for subscriptions).
     * The introspection queries (__schema and __type) are added to the query defined in the GraphQL schema. For "memory", you must provide a query in every GraphQL schema.
 * One POJO for each standard object of the GraphQL object
     * One java interface for each GraphQL `union` and `interface`
     * One java class for each GraphQL `type` and `input` type, including the query, mutation and subscription (if any). If the GraphQL type implements an interface, then its java class implements this same interface
     * One java enum for each GraphQL enum
 * One `GraphQLRequest` object, that allows to store and use your prepared queries
-* You can change this default behavior, and use the runtime into an external dependency
-    * Read the [[Runtime classes page|client_runtimeclasses]] for more information.
+* You can change the default behavior:
     * Read the [[Howto personalize the generated code|client_personalization]] for more information.
     * You can also change the code generation templates, to totally change the generated code. See the [[custom templates|usage_customtemplates]] page for all the information.
+    * You can override the provided runtime. For more information on this, please read the [[Runtime classes page|client_runtimeclasses]].
 
 
 # Creating a GraphQL Spring client app
@@ -97,7 +99,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>2.2</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>2.3</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -108,9 +110,9 @@ The POM file looks like this:
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
-					<source>1.8</source>
-					<target>1.8</target>
-					<release>8</release>
+					<source>1.8</source> // At least java 8
+					<target>1.8</target> // At least java 8
+					<release>8</release> // At least java 8
 				</configuration>
 			</plugin>
 			<plugin>
@@ -194,7 +196,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.2"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.3"
 	id 'java'
 }
 
@@ -205,7 +207,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.2"
+	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.3"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
@@ -277,6 +279,10 @@ spring.main.web-application-type = none
 
 
 # The minimal Spring app
+
+## Non reactive executor
+
+This is the way the plugin works since the beginning. Since 2.0, however, the internal behavior is based on spring-webflux and spring-graphql.
 
 We can now create a first app. As we're in a Spring mode, we're using Spring Boot.
   
@@ -356,6 +362,80 @@ Here are the main explanation about this class:
       * The name of the parameter, as defined in the query string. Here: _param_
       * The runtime value of the parameter.
     * Please note that the parameters can also be provided as a _Map_, where the key is the parameter's name, and the value is the parameter's value.
+
+
+## Reactive executor
+
+Since the 2.3 release, it's possible to query the server in reactive mode. That is: executor methods return either reactive Mono or Flux.
+
+Here is a sample:
+  
+  
+```
+package com.graphql_java_generator.minimal_app;
+
+import java.util.Date;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import com.graphql_java_generator.client.GraphQLConfiguration;
+import com.graphql_java_generator.samples.forum.client.graphql.forum.client.MutationExecutor;
+import com.graphql_java_generator.samples.forum.client.graphql.forum.client.QueryExecutor;
+import com.graphql_java_generator.samples.forum.client.graphql.forum.client.SubscriptionExecutor;
+
+@SpringBootApplication(scanBasePackageClasses = { MinimalSpringApp.class, GraphQLConfiguration.class, QueryExecutor.class })
+public class MinimalSpringApp implements CommandLineRunner {
+
+	/**
+	 * The executor, that allows to execute GraphQL queries. The class name is the one defined in the GraphQL schema.
+	 */
+	@Autowired
+	QueryReactiveExecutor queryReactiveExecutor;
+
+	/**
+	 * The executor, that allows to execute GraphQL mutations. The class name is the one defined in the GraphQL schema.
+	 * It will be null if no mutation has been defined.
+	 */
+	@Autowired(required = false)
+	MutationReactiveExecutor mutationReactiveExecutor;
+
+	/**
+	 * The executor, that allows to execute GraphQL subscriptions. The class name is the one defined in the GraphQL
+	 * schema. It will be null if no subscription has been defined.
+	 */
+	@Autowired(required = false)
+	SubscriptionReactiveExecutor subscriptionReactiveExecutor;
+
+	public static void main(String[] args) {
+		SpringApplication.run(MinimalSpringApp.class, args);
+	}
+
+	/**
+	 * This method is started by Spring, once the Spring context has been loaded. This is run, as this class implements
+	 * {@link CommandLineRunner}
+	 */
+	@Override
+	public void run(String... args) throws GraphQLRequestExecutionUncheckedException {
+		// A basic demo of input parameters
+		Date date = new Date(2019 - 1900, 12 - 1, 20);
+
+		// For this simple sample, we execute a direct query. But prepared queries are recommended.
+		// Please note that input parameters are mandatory for list or input types.
+		System.out.println("Executing query: '{id name publiclyAvailable topics(since: &param){id}}', with input parameter param of value '" + date + "'");
+		Mono<Optional<List<Board>>> mono = queryReactiveExecutor.boards("{id name publiclyAvailable topics(since: &param){id}}", "param", date);
+		List<Board> list = mono.block().orElse(null);
+		System.out.println(list);
+	}
+}
+```
+
+Some more information:
+* Partial queries and mutations return Mono<Optional<Xxx>>. The reason of the Optional is that Mono and Flux may not transmit null values. As a consequence, Optional must be used for fields that may return null values (non mandatory in the GraphQL schema). For homogeneity, and to avoir your code to change if a field switches from or to a mandatory state, all Mono and Fux values are embedded into an Optional.
+* If an exception occurs, it will be encapsulated into a GraphQLRequestExecutionUncheckedException.
+    * This exception may be thrown when calling the block() method on a Mono.
 
 
 # Creating a Spring 'GraphQL requests' bean

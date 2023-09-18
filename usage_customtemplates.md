@@ -54,7 +54,7 @@ So, this leads to:
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>2.2</version>
+			<version>2.3</version>
 
 			<executions>
 				<execution>
@@ -93,7 +93,7 @@ Here there's an example of plugin configuration to use customized templates
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>2.2</version>
+			<version>2.3</version>
 
 			<executions>
 				<execution>
@@ -144,12 +144,16 @@ The available template IDs that can be configured for customization are:
 | UNION | COMMON | [templates/union_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/union_type.vm.java) |
 | CUSTOM_SCALAR_REGISTRY_INITIALIZER | CLIENT | [templates/client_CustomScalarRegistryInitializer.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_CustomScalarRegistryInitializer.vm.java) |
 | QUERY_MUTATION | CLIENT | [templates/client_query_mutation_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_query_mutation_type.vm.java) |
+| QUERY_MUTATION_EXECUTOR | CLIENT | [templates/client_query_mutation_executor.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_query_mutation_executor.vm.java) |
+| QUERY_MUTATION_REACTIVE_EXECUTOR | CLIENT | [templates/client_query_mutation_reactive_executor.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_query_mutation_reactive_executor.vm.java) |
 | QUERY_TARGET_TYPE | CLIENT | [templates/client_query_target_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_query_target_type.vm.java) |
 | JACKSON_DESERIALIZER | CLIENT | [templates/client_jackson_deserialize.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_jackson_deserialize.vm.java) |
 | JACKSON_SERIALIZER | CLIENT | [templates/client_jackson_serialize.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_jackson_serialize.vm.java) |
 | SPRING_AUTOCONFIGURATION_DEFINITION_FILE | CLIENT | [templates/client_spring_autoconfiguration_definition.vm.properties](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_spring_autoconfiguration_definition.vm.properties) |
 | (1.x versions) SPRING_CONFIGURATION_CLASS <br/> (versions >= 2.1) CLIENT_SPRING_CONFIGURATION_CLASS  | CLIENT | [templates/client_spring_configuration.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_SpringConfiguration.vm.java) |
 | SUBSCRIPTION | CLIENT | [templates/client_subscription_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_subscription_type.vm.java) |
+| SUBSCRIPTION_EXECUTOR | CLIENT | [templates/client_subscription_executor.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_subscription_executor.vm.java) |
+| SUBSCRIPTION_REACTIVE_EXECUTOR | CLIENT | [templates/client_subscription_reactive_executor.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_subscription_reactive_executor.vm.java) |
 | DATA_FETCHER | SERVER | [templates/server_GraphQLDataFetchers.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLDataFetchers.vm.java) |
 | BATCH_LOADER_DELEGATE_IMPL | SERVER | [templates/server_BatchLoaderDelegateImpl.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_BatchLoaderDelegateImpl.vm.java) |
 | DATA_FETCHER_DELEGATE | SERVER | [templates/server_GraphQLDataFetchersDelegate.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLDataFetchersDelegate.vm.java |
