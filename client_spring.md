@@ -10,6 +10,8 @@
       * [First build](#first-build)
    * [The Spring conf](#the-spring-conf)
    * [The minimal Spring app](#the-minimal-spring-app)
+      * [Non reactive executor](#non-reactive-executor)
+      * [Reactive executor](#reactive-executor)
    * [Creating a Spring 'GraphQL requests' bean](#creating-a-spring-graphql-requests-bean)
       * [The idea](#the-idea)
       * [The interface](#the-interface)
