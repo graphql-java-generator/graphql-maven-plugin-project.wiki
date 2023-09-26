@@ -159,7 +159,11 @@ You'll find all the information [[On this page|client_more_than_one_graphql_serv
 
 ## Connect to an OAuth2 protected server
 
-You'll find all the info on the [[OAuth2 client page|client_oauth2]]
+You'll find all the info on the [[OAuth2 client page|client_oauth2]].
+
+## Get the _data_ part of the response when an error occurs
+
+The generate code throws an exception when the server returns GraphQL `errors` in its response. As this can happen despite the fact the the request has been treated (totally or partially), the plugin tries to parse the _data _ part of the response. The parsed _data_ is attached to the thrown `GraphQLRequestExecutionException` or `GraphQLRequestExecutionUncheckedException`, along with the full response. They can be retrieved with the `getData()` and `getResponse()` methods.
 
 ## Add new Exchange Filter Function (includes add specific headers to the request)
 

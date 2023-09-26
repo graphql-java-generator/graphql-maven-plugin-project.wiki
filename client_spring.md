@@ -571,6 +571,20 @@ public class MyComponentThatExecutesGraphQLQueries {
 }
 ```
 
+# Exception management
+
+## GraphQLRequestPreparationException
+
+This exception is thrown when an error occurs during the request preparation, for instance if the provided GraphQL request is invalid.
+
+## GraphQLRequestExecutionException and GraphQLRequestExecutionUncheckedException
+
+These exceptions are thrown if an error occurs during the request (query, mutation or subscription) execution.
+
+The `GraphQLRequestExecutionUncheckedException` is a non checked exception that thrown when using the reactive executors, as `Mono` and `Flux` don't accept checked exceptions. `GraphQLRequestExecutionException` is thrown in non reactive executors.
+
+The generate code throws an exception when the server returns GraphQL `errors` in its response. As this can happen despite the fact the the request has been treated (totally or partially), the plugin tries to parse the _data _ part of the response. The parsed _data_ is attached to the thrown `GraphQLRequestExecutionException` or `GraphQLRequestExecutionUncheckedException`, along with the full response. They can be retrieved with the `getData()` and `getResponse()` methods.
+
 
 # How does it work? (GraphQL autoconfiguration, and specific Spring beans)
 
