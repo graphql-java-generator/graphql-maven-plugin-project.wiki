@@ -17,6 +17,9 @@
       * [The interface](#the-interface)
       * [The Spring bean](#the-spring-bean)
       * [The use of this bean](#the-use-of-this-bean)
+   * [Exception management](#exception-management)
+      * [GraphQLRequestPreparationException](#graphqlrequestpreparationexception)
+      * [GraphQLRequestExecutionException and GraphQLRequestExecutionUncheckedException](#graphqlrequestexecutionexception-and-graphqlrequestexecutionuncheckedexception)
    * [How does it work? (GraphQL autoconfiguration, and specific Spring beans)](#how-does-it-work-graphql-autoconfiguration-and-specific-spring-beans)
 
 

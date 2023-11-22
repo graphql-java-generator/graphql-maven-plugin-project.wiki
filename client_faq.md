@@ -4,6 +4,7 @@
       * [Define the GraphQL server URL](#define-the-graphql-server-url)
       * [Connect to more than one GraphQL servers](#connect-to-more-than-one-graphql-servers)
       * [Connect to an OAuth2 protected server](#connect-to-an-oauth2-protected-server)
+      * [Get the <em>data</em> part of the response when an error occurs](#get-the-data-part-of-the-response-when-an-error-occurs)
       * [Add new Exchange Filter Function (includes add specific headers to the request)](#add-new-exchange-filter-function-includes-add-specific-headers-to-the-request)
          * [Base tutorial (baeldung)](#base-tutorial-baeldung)
          * [Sample for this plugin, to manage Shopify client token](#sample-for-this-plugin-to-manage-shopify-client-token)
