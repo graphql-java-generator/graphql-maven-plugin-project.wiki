@@ -166,7 +166,7 @@ You can copy/paste what's changed in the tag comment
 
 Don't forget to check the __project's version__
 
-From the _graphql-gradle-plugin_ folder, execute:
+From the _graphql-gradle-plugin_ folder then from the _graphql-gradle-plugin3_ one, execute:
 
 ```
 gradlew publishPlugins
