@@ -109,7 +109,7 @@ gradlew copySamplesFromMavenPlugin
 From the root of the Gradle project, execute:
 
 ```
-gradlew clean build
+gradlew cleanAll build
 ```
 
 ## Test the plugin locally
@@ -166,7 +166,7 @@ You can copy/paste what's changed in the tag comment
 
 Don't forget to check the __project's version__
 
-From the _graphql-gradle-plugin_ folder then from the _graphql-gradle-plugin3_ one, execute:
+From the _graphql-gradle-plugin_ folder then from the _graphql-gradle-plugin3_ one (or since 2.4 __or directly from the root folder__), execute:
 
 ```
 gradlew publishPlugins
