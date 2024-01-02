@@ -1,19 +1,6 @@
 <!-- Creating a first client app (standard, non Spring) -->
 
-<!--ts-->
-   * [Introduction](#introduction)
-   * [Use the Spring capabilities with a non spring app](#use-the-spring-capabilities-with-a-non-spring-app)
-   * [Tutorials](#tutorials)
-   * [Summary](#summary)
-   * [What does the plugin generate?](#what-does-the-plugin-generate)
-   * [Creating a GraphQL client app](#creating-a-graphql-client-app)
-      * [Maven or Gradle configuration](#maven-or-gradle-configuration)
-      * [First build](#first-build)
-   * [The minimal app](#the-minimal-app)
-
-
-
-<!--te-->
+[[_TOC_]]
 
 
 
@@ -91,7 +78,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>2.3.2</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>2.4</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -188,7 +175,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.3.2"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.4"
 	id 'java'
 }
 
@@ -199,7 +186,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.3.2"
+	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.4"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
