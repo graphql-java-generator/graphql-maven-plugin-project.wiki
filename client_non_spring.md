@@ -1,6 +1,6 @@
 <!-- Creating a first client app (standard, non Spring) -->
 
-[[_TOC_]]
+[TOC]
 
 
 
