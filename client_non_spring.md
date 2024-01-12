@@ -1,7 +1,7 @@
 <!-- Creating a first client app (standard, non Spring) -->
 
-[TOC]
-
+* TOC
+{:toc}
 
 
 	
