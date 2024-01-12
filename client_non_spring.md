@@ -1,6 +1,19 @@
 <!-- Creating a first client app (standard, non Spring) -->
 
-[[_TOC_]]
+<!--ts-->
+   * [Introduction](#introduction)
+   * [Use the Spring capabilities with a non spring app](#use-the-spring-capabilities-with-a-non-spring-app)
+   * [Tutorials](#tutorials)
+   * [Summary](#summary)
+   * [What does the plugin generate?](#what-does-the-plugin-generate)
+   * [Creating a GraphQL client app](#creating-a-graphql-client-app)
+      * [Maven or Gradle configuration](#maven-or-gradle-configuration)
+      * [First build](#first-build)
+   * [The minimal app](#the-minimal-app)
+
+
+
+<!--te-->
 
 
 
