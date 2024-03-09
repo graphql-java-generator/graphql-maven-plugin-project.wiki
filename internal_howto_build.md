@@ -25,8 +25,11 @@ You'll find here all the needed information to properly build the project.
 
 # Prerequisite
 
-* To build the project, you need at least Java 9
+* The needed Java version is __17__
     * But the build result (the plugin) is compatible with Java 8
+    * Java 17 is needed to :
+        * Build the Forum's samples: they are build against Spring Boot 3, and therefore they need Java 17
+        * Build the Gradle `graphql-gradle-plugin3`, that is compiled against Spring Boot 3
 * When using an IDE, you need to install Lombok, [see below](#lombok) for the details
 
 
