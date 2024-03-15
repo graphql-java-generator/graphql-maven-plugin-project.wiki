@@ -73,6 +73,11 @@ The Gradle build reuses the plugin's logic coming from the Maven `graphql-maven-
 It contains the `allGraphQLCases` and `Forum` samples, whose code is a copy of the code of the relevant Maven module. So the integration tests for these samples, that are executed when building the Gradle project, are exactly the same code. The code from the Maven modules is copied into the Gradle project by the `copySamplesFromMavenPlugin` Gradle task. See the [HowTo Release page]() for more information
 The only difference is the plugin configuration, that is defined in the `build.gradle` file, instead of the Maven `pom.xml` file.
 
+The gradle build generates two plugins:
+* The `graphql-gradle-plugin` is built against java 8 for Spring Boot 2 and Spring Framework 5
+* The `graphql-gradle-plugin3` is built against java 17 for Spring Boot 3 and Spring Framework 6
+
+
 # HowTo compile
 
 ## Lombok
