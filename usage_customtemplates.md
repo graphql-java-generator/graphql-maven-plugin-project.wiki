@@ -54,7 +54,7 @@ So, this leads to:
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>2.4</version>
+			<version>2.5</version>
 
 			<executions>
 				<execution>
@@ -93,7 +93,7 @@ Here there's an example of plugin configuration to use customized templates
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>2.4</version>
+			<version>2.5</version>
 
 			<executions>
 				<execution>
@@ -157,6 +157,7 @@ The available template IDs that can be configured for customization are:
 | TYPE_MAPPING | CLIENT | [templates/client_type_mapping.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_type_mapping.vm.java) |
 | TYPE_MAPPING_CSV | CLIENT | [templates/client_type_mapping.vm.csv](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/client_type_mapping.vm.csv) |
 | DATA_FETCHER | SERVER | [templates/server_GraphQLDataFetchers.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLDataFetchers.vm.java) |
+| (versions >= 2.5) DATA_FETCHERS_DELEGATES_REGISTRY | SERVER | [templates/server_GraphQLDataFetchersDelegateRegistry.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_DataFetchersDelegatesRegistry.vm.java) |
 | BATCH_LOADER_DELEGATE_IMPL | SERVER | [templates/server_BatchLoaderDelegateImpl.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_BatchLoaderDelegateImpl.vm.java) |
 | DATA_FETCHER_DELEGATE | SERVER | [templates/server_GraphQLDataFetchersDelegate.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLDataFetchersDelegate.vm.java |
 | GRAPHQLUTIL | SERVER | [templates/server_GraphQLUtil.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLUtil.vm.java) |

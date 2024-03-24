@@ -11,14 +11,17 @@
 
 <!--te-->
 
-# GraphQL Maven Plugin (server mode usage)
+# GraphQL Maven and Gradle Plugin (server mode usage)
 
 This project is a maven plugin, which makes it easy to work in Java with graphQL in a schema first approach.
+The [graphql-gradle-plugin-project](https://github.com/graphql-java-generator/graphql-gradle-plugin-project) contains the __gradle version__ of this plugin. It is basically a wrapper of the plugin logic into a Gradle plugin.
 
-In server mode, the graphql-maven-plugin reads a __graphqls schema__, and generated the maximum of boilerplate code. That is, it generates:
+In server mode, the plugin reads a __graphqls schema__, and generated the maximum of boilerplate code, so that you don't have to write (and maintain)it yourself. That is, it generates:
 
-* When in a jar maven project, the main class to start a Spring Boot application
-* When in a war maven project, the servlet configuration to be embedded in a war package. It can then be deployed in any standard application server
+* When in a jar project, the main class to start a Spring Boot application
+* When in a war project, the servlet configuration to be embedded in a war package. It can then be deployed in any standard application server
+    * The __maven__ plugin detects the maven packaging, and automatically activate the war mode
+    * The __gradle__ can't discover the packaging mode alone. Since 2.5, a packaging parameter has been added. It accepts the "jar" and "war" values.
 * Almost all the Spring components to wire the whole stuff
 * The interfaces (DataFetchersDelegate) for the classes that are specific to the application context (see below)
 * The POJOs to manipulate the GraphQL objects defined in the GraphQL schema. 
@@ -79,7 +82,7 @@ Create a new Maven Project, with this pom, for instance :
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- The graphql plugin's version -->
-		<graphql-maven-plugin.version>2.4</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>2.5</graphql-maven-plugin.version>
 	</properties>
 
 	<build>
