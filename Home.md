@@ -8,7 +8,6 @@
       * [Custom code templates](#custom-code-templates)
 
 
-
 <!--te-->
 
 # How to use it?
