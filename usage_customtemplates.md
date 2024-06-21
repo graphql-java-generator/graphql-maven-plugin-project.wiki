@@ -164,7 +164,9 @@ The available template IDs that can be configured for customization are:
 | SERVER | SERVER | [templates/server_GraphQLServerMain.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLServerMain.vm.java) |
 | (versions >= 2.1) SERVER_SPRING_CONFIGURATION_CLASS  | SERVER | [templates/server_spring_configuration.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_SpringConfiguration.vm.java) || WEB_SOCKET_CONFIG | SERVER | [templates/server_WebSocketConfig.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_WebSocketConfig.vm.java) |
 | WEB_SOCKET_HANDLER <BR/><I>Removed since release 1.18</I> | SERVER | [templates/server_WebSocketHandler.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_WebSocketHandler.vm.java) |
-| WIRING | SERVER | [templates/server_GraphQLWiring.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLWiring.vm.java) |
+| WIRING | COMMON | [templates/server_GraphQLWiring.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-logic/src/main/resources/templates/server_GraphQLWiring.vm.java) |
+
+
 
 
 #  Examples

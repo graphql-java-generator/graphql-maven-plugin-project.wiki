@@ -161,6 +161,8 @@ GraphQLServerMain -Dlogging.config=classpath:logback-local.xml
 
 # Some tricks with gradle and eclipse
 
+## Update the Gradle dependency version to the maven plugin logic (even when this induce compilation error)
+
 Eclipse seems to be unable to update the dependencies, when there is a compilation error. Unfortunately, this happens from time to time when updating the graphql-maven-plugin-logic version: if they are new plugin parameters, then as they are not defined yet in the gradle project, they are compilation errors, and the build path is not refreshed properly.
 
 To still update the build path, with the new plugin logic version (or other dependencies), you can try the proposals from [this answer](https://stackoverflow.com/a/34515161/5056068):
@@ -171,3 +173,89 @@ To still update the build path, with the new plugin logic version (or other depe
 * `gradle eclipse`
 
 This works even without applying the eclipse plugin in the build.gradle file.
+
+## In an independent gradle project, use a local version of the plugin
+
+The Gradle project is a composite build that contains the two plugins versions (for Spring Boot 2.x and 3.x), and the samples, copied from the maven projet, mainly for integration tests.
+
+But it happens that a specific gradle configuration must tested (for instance, when doing support, to check for a correction on a specific project that has an issue with the plugin).
+
+Unlike maven, this complicated to do with Gradle.
+
+The below links give different ways to do this:
+* [Adding local plugin to a Gradle project](https://stackoverflow.com/questions/35302414/adding-local-plugin-to-a-gradle-project)
+* [https://stackoverflow.com/questions/35302414/adding-local-plugin-to-a-gradle-project](https://stackoverflow.com/questions/35302414/adding-local-plugin-to-a-gradle-project)
+
+Here is a sample:
+
+```Groovy
+buildscript {
+    ext {
+        springBootVersion = '3.2.6'
+        springCoreVersion = '6.1.8'
+        springSecurityVersion = '6.2.4'
+		// graphQLPluginVersion = '2.4'
+		graphQLPluginVersion = 'local-SNAPSHOT' // For use of the local plugin's version
+    }
+    repositories {
+        mavenLocal()
+        mavenCentral()
+    }
+    dependencies { // For use of the local plugin's version
+        classpath files('../graphql-gradle-plugin-project/graphql-gradle-plugin3/build/libs/graphql-gradle-plugin3-local-SNAPSHOT.jar')
+		// This plugin is a wrapper of the logic already implemented in our maven plugin
+		classpath ("com.graphql-java-generator:graphql-maven-plugin-logic:${graphQLPluginVersion}") {
+			exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
+			exclude group: 'org.slf4j', module: 'slf4j-api'
+			exclude group: 'net.minidev', module: 'json-smart'
+		}
+		classpath "org.springframework:spring-context:${springCoreVersion}"
+	}
+}
+
+plugins {
+
+...
+	
+	// The below line is commented to allow the use of the local plugin's version
+    // id "com.graphql-java-generator.graphql-gradle-plugin3" version "${graphQLPluginVersion}"
+}
+
+// For use of the local plugin's version (use the fully qualified classname
+apply plugin: com.graphql_java_generator.gradleplugin.GraphQLPlugin
+
+repositories {
+	mavenLocal()  // For use of the local plugin's version
+	mavenCentral()
+}
+```
+
+# Issues with git
+
+## Issues with git configuration
+
+Lots of responses in the forum indicate that the following command allows to store the login and password in the `~/.git-credentials` file:
+
+```
+git config --global credential.helper store
+```
+
+then
+
+```
+git remote set-url origin https://{new url with username replaced}
+```
+
+This should add lines like the two below in the `~/.git-credentials` file (don't know if both are really necessary):
+
+```
+https://login:password@github.com/
+https://login:password@github.com
+```
+
+
+I add no luck doing that. But the below command allowed to properly connect to github:
+
+```
+git config --global credential.helper cache
+```
