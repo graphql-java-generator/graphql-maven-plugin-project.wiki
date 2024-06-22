@@ -185,7 +185,8 @@ gh_toc(){
             local toc_path="${gh_src}.toc.${dt}"
             local toc_createdby="<!-- Created by https://github.com/ekalinin/github-markdown-toc -->"
             local toc_footer
-            toc_footer="<!-- Added by: `whoami`, at: `date` -->"
+# etienne_sf: the line below is commented, to avoid to see changes, when only the execution date changed
+#            toc_footer="<!-- Added by: `whoami`, at: `date` -->"
             # http://fahdshariff.blogspot.ru/2012/12/sed-mutli-line-replacement-between-two.html
             # clear old TOC
             sed -i"${ext}" "/${ts}/,/${te}/{//!d;}" "$gh_src"
