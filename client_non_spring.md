@@ -12,7 +12,7 @@
 * [The minimal app](#the-minimal-app)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:09 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:10 UTC 2024 -->
 
 <!--te-->
 

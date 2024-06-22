@@ -22,7 +22,7 @@
    * [Use graphqls in a jar dependency](#use-graphqls-in-a-jar-dependency)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:07 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:08 UTC 2024 -->
 
 <!--te-->
 

@@ -7,7 +7,7 @@
 * [Which tasks are executed by the plugin?](#which-tasks-are-executed-by-the-plugin)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:13 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:12 UTC 2024 -->
 
 <!--te-->
 

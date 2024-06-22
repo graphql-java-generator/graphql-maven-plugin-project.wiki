@@ -33,7 +33,7 @@
    * [Override the generated Spring Entity Controller](#override-the-generated-spring-entity-controller)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:14 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:12 UTC 2024 -->
 
 <!--te-->
 

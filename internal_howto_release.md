@@ -7,12 +7,15 @@
    * [Copy the samples](#copy-the-samples)
    * [Test the plugin locally](#test-the-plugin-locally)
    * [Publish the plugin](#publish-the-plugin)
+* [HowTo update the wiki](#howto-update-the-wiki)
+   * [As a project](#as-a-project)
+   * [Update of the TOC (Table Of Content)](#update-of-the-toc-table-of-content)
 * [HowTo publish the site](#howto-publish-the-site)
    * [Configuring the domain name](#configuring-the-domain-name)
    * [Generating the site](#generating-the-site)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:12 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:11 UTC 2024 -->
 
 <!--te-->
 

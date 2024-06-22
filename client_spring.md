@@ -23,7 +23,7 @@
 * [How does it work? (GraphQL autoconfiguration, and specific Spring beans)](#how-does-it-work-graphql-autoconfiguration-and-specific-spring-beans)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:11 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:10 UTC 2024 -->
 
 <!--te-->
 

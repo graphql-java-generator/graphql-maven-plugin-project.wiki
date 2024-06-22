@@ -6,7 +6,7 @@
 * [How to use the configure source code generation to include runtime classes?](#how-to-use-the-configure-source-code-generation-to-include-runtime-classes)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:10 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:10 UTC 2024 -->
 
 <!--te-->
 

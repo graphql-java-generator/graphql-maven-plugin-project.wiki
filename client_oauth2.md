@@ -18,7 +18,7 @@
    * [Enable OAuth2 on client side, with Spring Boot 3.x / Spring Framework 6.x](#enable-oauth2-on-client-side-with-spring-boot-3x--spring-framework-6x)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:15:10 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:30:10 UTC 2024 -->
 
 <!--te-->
 
