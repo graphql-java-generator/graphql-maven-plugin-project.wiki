@@ -195,6 +195,13 @@ This script has been updated, with one line commented and changed:
                     print sprintf("%*s", (level-1)*'"$2"', "") "* [" text "](" modified_href ")"
 ```
 
+And one commented line:
+
+```sh
+# etienne_sf: the line below is commented, to avoid to see changes, when only the execution date changed
+#            toc_footer="<!-- Added by: `whoami`, at: `date` -->"
+```
+
 
 # HowTo publish the site
 
