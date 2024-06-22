@@ -1,14 +1,14 @@
 <!--ts-->
-* [GraphQL Maven and Gradle Plugin (server mode usage)](server.md#graphql-maven-and-gradle-plugin-server-mode-usage)
-* [A war or a Spring Boot application](server.md#a-war-or-a-spring-boot-application)
-* [The exposed URL](server.md#the-exposed-url)
-* [The pom.xml file](server.md#the-pomxml-file)
-* [The server implementation](server.md#the-server-implementation)
-* [More information about Data Loaders and Batch Loading](server.md#more-information-about-data-loaders-and-batch-loading)
-   * [Implement one of batchLoader or unorderedReturnBatchLoader methods](server.md#implement-one-of-batchloader-or-unorderedreturnbatchloader-methods)
+* [GraphQL Maven and Gradle Plugin (server mode usage)](#graphql-maven-and-gradle-plugin-server-mode-usage)
+* [A war or a Spring Boot application](#a-war-or-a-spring-boot-application)
+* [The exposed URL](#the-exposed-url)
+* [The pom.xml file](#the-pomxml-file)
+* [The server implementation](#the-server-implementation)
+* [More information about Data Loaders and Batch Loading](#more-information-about-data-loaders-and-batch-loading)
+   * [Implement one of batchLoader or unorderedReturnBatchLoader methods](#implement-one-of-batchloader-or-unorderedreturnbatchloader-methods)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:33 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:13 UTC 2024 -->
 
 <!--te-->
 

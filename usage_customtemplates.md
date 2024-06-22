@@ -1,15 +1,15 @@
 <!-- GraphQL Maven Plugin (Code templates customization) -->
 
 <!--ts-->
-* [Customizing code templates](usage_customtemplates.md#customizing-code-templates)
-* [templates param usage](usage_customtemplates.md#templates-param-usage)
-   * [Provide the custom template as a file within the current project](usage_customtemplates.md#provide-the-custom-template-as-a-file-within-the-current-project)
-   * [Provide the custom template within a provided jar](usage_customtemplates.md#provide-the-custom-template-within-a-provided-jar)
-* [Template IDs](usage_customtemplates.md#template-ids)
-* [Examples](usage_customtemplates.md#examples)
+* [Customizing code templates](#customizing-code-templates)
+* [templates param usage](#templates-param-usage)
+   * [Provide the custom template as a file within the current project](#provide-the-custom-template-as-a-file-within-the-current-project)
+   * [Provide the custom template within a provided jar](#provide-the-custom-template-within-a-provided-jar)
+* [Template IDs](#template-ids)
+* [Examples](#examples)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:35 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:15 UTC 2024 -->
 
 <!--te-->
 

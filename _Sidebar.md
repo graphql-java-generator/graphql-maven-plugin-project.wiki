@@ -1,11 +1,11 @@
 <!--ts-->
-* [Plugin usage](_Sidebar.md#plugin-usage)
-* [Client mode](_Sidebar.md#client-mode)
-* [Server mode](_Sidebar.md#server-mode)
-* [Project internal](_Sidebar.md#project-internal)
+* [Plugin usage](#plugin-usage)
+* [Client mode](#client-mode)
+* [Server mode](#server-mode)
+* [Project internal](#project-internal)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:27 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:06 UTC 2024 -->
 
 <!--te-->
 

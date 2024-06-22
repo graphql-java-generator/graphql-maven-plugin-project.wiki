@@ -1,24 +1,24 @@
 <!-- GraphQL Repositories -->
 
 <!--ts-->
-* [GraphQL Repositories](client_graphql_repository.md#graphql-repositories)
-* [Rules to respect, to define a GraphQL Repository](client_graphql_repository.md#rules-to-respect-to-define-a-graphql-repository)
-* [Prerequisite, before declaring a GraphQL Repository](client_graphql_repository.md#prerequisite-before-declaring-a-graphql-repository)
-   * [Prerequisite for Spring](client_graphql_repository.md#prerequisite-for-spring)
-   * [Prerequisite for non-Spring app](client_graphql_repository.md#prerequisite-for-non-spring-app)
-* [Declare a non reactive GraphQL Repository](client_graphql_repository.md#declare-a-non-reactive-graphql-repository)
-   * [Full Requests](client_graphql_repository.md#full-requests)
-   * [Partial Requests](client_graphql_repository.md#partial-requests)
-* [Declare a reactive GraphQL Repository](client_graphql_repository.md#declare-a-reactive-graphql-repository)
-   * [Full Requests](client_graphql_repository.md#full-requests-1)
-   * [Partial Requests](client_graphql_repository.md#partial-requests-1)
-* [Execute GraphQL requests defined in a GraphQL Repository](client_graphql_repository.md#execute-graphql-requests-defined-in-a-graphql-repository)
-   * [In a Spring app](client_graphql_repository.md#in-a-spring-app)
-   * [In a non-Spring app](client_graphql_repository.md#in-a-non-spring-app)
-* [Using GraphQL Repositories with Spring against several GraphQL servers](client_graphql_repository.md#using-graphql-repositories-with-spring-against-several-graphql-servers)
+* [GraphQL Repositories](#graphql-repositories)
+* [Rules to respect, to define a GraphQL Repository](#rules-to-respect-to-define-a-graphql-repository)
+* [Prerequisite, before declaring a GraphQL Repository](#prerequisite-before-declaring-a-graphql-repository)
+   * [Prerequisite for Spring](#prerequisite-for-spring)
+   * [Prerequisite for non-Spring app](#prerequisite-for-non-spring-app)
+* [Declare a non reactive GraphQL Repository](#declare-a-non-reactive-graphql-repository)
+   * [Full Requests](#full-requests)
+   * [Partial Requests](#partial-requests)
+* [Declare a reactive GraphQL Repository](#declare-a-reactive-graphql-repository)
+   * [Full Requests](#full-requests-1)
+   * [Partial Requests](#partial-requests-1)
+* [Execute GraphQL requests defined in a GraphQL Repository](#execute-graphql-requests-defined-in-a-graphql-repository)
+   * [In a Spring app](#in-a-spring-app)
+   * [In a non-Spring app](#in-a-non-spring-app)
+* [Using GraphQL Repositories with Spring against several GraphQL servers](#using-graphql-repositories-with-spring-against-several-graphql-servers)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:29 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:08 UTC 2024 -->
 
 <!--te-->
 

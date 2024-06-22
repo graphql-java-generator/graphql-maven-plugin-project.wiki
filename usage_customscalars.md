@@ -1,16 +1,16 @@
 <!-- GraphQL Maven Plugin (Custom Scalars) -->
 
 <!--ts-->
-* [Custom Scalars](usage_customscalars.md#custom-scalars)
-* [Declare the Custom Scalar in your GraphQl schema](usage_customscalars.md#declare-the-custom-scalar-in-your-graphql-schema)
-* [Provide a class that extends GraphQLScalarType](usage_customscalars.md#provide-a-class-that-extends-graphqlscalartype)
-   * [Implement a graphql.schema.GraphQLScalarType](usage_customscalars.md#implement-a-graphqlschemagraphqlscalartype)
-   * [Use a Custom Scalar implemented by graphql-java](usage_customscalars.md#use-a-custom-scalar-implemented-by-graphql-java)
-   * [Use a Custom Scalar implemented by an external library](usage_customscalars.md#use-a-custom-scalar-implemented-by-an-external-library)
-* [Configure the pom, to indicate your Custom Scalar(s)](usage_customscalars.md#configure-the-pom-to-indicate-your-custom-scalars)
+* [Custom Scalars](#custom-scalars)
+* [Declare the Custom Scalar in your GraphQl schema](#declare-the-custom-scalar-in-your-graphql-schema)
+* [Provide a class that extends GraphQLScalarType](#provide-a-class-that-extends-graphqlscalartype)
+   * [Implement a graphql.schema.GraphQLScalarType](#implement-a-graphqlschemagraphqlscalartype)
+   * [Use a Custom Scalar implemented by graphql-java](#use-a-custom-scalar-implemented-by-graphql-java)
+   * [Use a Custom Scalar implemented by an external library](#use-a-custom-scalar-implemented-by-an-external-library)
+* [Configure the pom, to indicate your Custom Scalar(s)](#configure-the-pom-to-indicate-your-custom-scalars)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:35 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:15 UTC 2024 -->
 
 <!--te-->
 

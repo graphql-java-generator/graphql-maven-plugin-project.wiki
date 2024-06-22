@@ -1,26 +1,26 @@
 <!-- GraphQL Maven Plugin (HowTo Build the project) -->
 
 <!--ts-->
-* [Prerequisite](internal_howto_build.md#prerequisite)
-* [Project organization](internal_howto_build.md#project-organization)
-   * [Maven build](internal_howto_build.md#maven-build)
-   * [Gradle build](internal_howto_build.md#gradle-build)
-* [HowTo compile](internal_howto_build.md#howto-compile)
-   * [Lombok](internal_howto_build.md#lombok)
-   * [Compile the samples](internal_howto_build.md#compile-the-samples)
-   * [Full local build](internal_howto_build.md#full-local-build)
-      * [Just Maven](internal_howto_build.md#just-maven)
-      * [Both Maven and Gradle](internal_howto_build.md#both-maven-and-gradle)
-* [Help for debugging](internal_howto_build.md#help-for-debugging)
-   * [View server output](internal_howto_build.md#view-server-output)
-* [Some tricks with gradle and eclipse](internal_howto_build.md#some-tricks-with-gradle-and-eclipse)
-   * [Update the Gradle dependency version to the maven plugin logic (even when this induce compilation error)](internal_howto_build.md#update-the-gradle-dependency-version-to-the-maven-plugin-logic-even-when-this-induce-compilation-error)
-   * [In an independent gradle project, use a local version of the plugin](internal_howto_build.md#in-an-independent-gradle-project-use-a-local-version-of-the-plugin)
-* [Issues with git](internal_howto_build.md#issues-with-git)
-   * [Issues with git configuration](internal_howto_build.md#issues-with-git-configuration)
+* [Prerequisite](#prerequisite)
+* [Project organization](#project-organization)
+   * [Maven build](#maven-build)
+   * [Gradle build](#gradle-build)
+* [HowTo compile](#howto-compile)
+   * [Lombok](#lombok)
+   * [Compile the samples](#compile-the-samples)
+   * [Full local build](#full-local-build)
+      * [Just Maven](#just-maven)
+      * [Both Maven and Gradle](#both-maven-and-gradle)
+* [Help for debugging](#help-for-debugging)
+   * [View server output](#view-server-output)
+* [Some tricks with gradle and eclipse](#some-tricks-with-gradle-and-eclipse)
+   * [Update the Gradle dependency version to the maven plugin logic (even when this induce compilation error)](#update-the-gradle-dependency-version-to-the-maven-plugin-logic-even-when-this-induce-compilation-error)
+   * [In an independent gradle project, use a local version of the plugin](#in-an-independent-gradle-project-use-a-local-version-of-the-plugin)
+* [Issues with git](#issues-with-git)
+   * [Issues with git configuration](#issues-with-git-configuration)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:32 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:12 UTC 2024 -->
 
 <!--te-->
 

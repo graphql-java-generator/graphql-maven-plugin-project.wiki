@@ -1,9 +1,9 @@
 
 <!--ts-->
-* [The Server tutorials](server_tutorial.md#the-server-tutorials)
+* [The Server tutorials](#the-server-tutorials)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:34 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:15 UTC 2024 -->
 
 <!--te-->
 

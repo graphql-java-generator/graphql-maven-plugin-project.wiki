@@ -1,24 +1,24 @@
 !-- Accessing to an OAuth2 GraphQL server -->
 
 <!--ts-->
-* [Accessing to an OAuth2 GraphQL server](client_oauth2.md#accessing-to-an-oauth2-graphql-server)
-* [JWT versus opaque token](client_oauth2.md#jwt-versus-opaque-token)
-* [Note for Jersey users, and old users of the plugin (prior to 1.12)](client_oauth2.md#note-for-jersey-users-and-old-users-of-the-plugin-prior-to-112)
-* [Sample](client_oauth2.md#sample)
-* [The http error codes](client_oauth2.md#the-http-error-codes)
-* [Some CURL command to check the OAuth configuration](client_oauth2.md#some-curl-command-to-check-the-oauth-configuration)
-* [OAuth2 for releases v1.x](client_oauth2.md#oauth2-for-releases-v1x)
-   * [Enable the proper dependencies](client_oauth2.md#enable-the-proper-dependencies)
-   * [Configure OAuth2 on client side, with Spring Boot](client_oauth2.md#configure-oauth2-on-client-side-with-spring-boot)
-   * [Enable OAuth2 on client side, with Spring Boot](client_oauth2.md#enable-oauth2-on-client-side-with-spring-boot)
-* [OAuth2 for releases v2.x](client_oauth2.md#oauth2-for-releases-v2x)
-   * [Enable the proper dependencies](client_oauth2.md#enable-the-proper-dependencies-1)
-   * [Configure OAuth2 on client side, with Spring Boot](client_oauth2.md#configure-oauth2-on-client-side-with-spring-boot-1)
-   * [Enable OAuth2 on client side, with Spring Boot 2.x and Spring Framework 5.x](client_oauth2.md#enable-oauth2-on-client-side-with-spring-boot-2x-and-spring-framework-5x)
-   * [Enable OAuth2 on client side, with Spring Boot 3.x / Spring Framework 6.x](client_oauth2.md#enable-oauth2-on-client-side-with-spring-boot-3x--spring-framework-6x)
+* [Accessing to an OAuth2 GraphQL server](#accessing-to-an-oauth2-graphql-server)
+* [JWT versus opaque token](#jwt-versus-opaque-token)
+* [Note for Jersey users, and old users of the plugin (prior to 1.12)](#note-for-jersey-users-and-old-users-of-the-plugin-prior-to-112)
+* [Sample](#sample)
+* [The http error codes](#the-http-error-codes)
+* [Some CURL command to check the OAuth configuration](#some-curl-command-to-check-the-oauth-configuration)
+* [OAuth2 for releases v1.x](#oauth2-for-releases-v1x)
+   * [Enable the proper dependencies](#enable-the-proper-dependencies)
+   * [Configure OAuth2 on client side, with Spring Boot](#configure-oauth2-on-client-side-with-spring-boot)
+   * [Enable OAuth2 on client side, with Spring Boot](#enable-oauth2-on-client-side-with-spring-boot)
+* [OAuth2 for releases v2.x](#oauth2-for-releases-v2x)
+   * [Enable the proper dependencies](#enable-the-proper-dependencies-1)
+   * [Configure OAuth2 on client side, with Spring Boot](#configure-oauth2-on-client-side-with-spring-boot-1)
+   * [Enable OAuth2 on client side, with Spring Boot 2.x and Spring Framework 5.x](#enable-oauth2-on-client-side-with-spring-boot-2x-and-spring-framework-5x)
+   * [Enable OAuth2 on client side, with Spring Boot 3.x / Spring Framework 6.x](#enable-oauth2-on-client-side-with-spring-boot-3x--spring-framework-6x)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:30 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:10 UTC 2024 -->
 
 <!--te-->
 

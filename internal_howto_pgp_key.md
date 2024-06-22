@@ -1,11 +1,11 @@
 <!--ts-->
-* [HowTo manage PGP keys](internal_howto_pgp_key.md#howto-manage-pgp-keys)
-   * [Install PGP (windows)](internal_howto_pgp_key.md#install-pgp-windows)
-   * [Create and check the key](internal_howto_pgp_key.md#create-and-check-the-key)
-   * [Publish the key](internal_howto_pgp_key.md#publish-the-key)
+* [HowTo manage PGP keys](#howto-manage-pgp-keys)
+   * [Install PGP (windows)](#install-pgp-windows)
+   * [Create and check the key](#create-and-check-the-key)
+   * [Publish the key](#publish-the-key)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:32 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:12 UTC 2024 -->
 
 <!--te-->
 

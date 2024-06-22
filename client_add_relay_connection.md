@@ -1,12 +1,12 @@
 <!-- Managing the Relay Connection capability (in client mode) -->
 
 <!--ts-->
-* [Managing the Relay Connection capability (in client mode)](client_add_relay_connection.md#managing-the-relay-connection-capability-in-client-mode)
-* [What does the plugin, to manage the Relay Connection capability](client_add_relay_connection.md#what-does-the-plugin-to-manage-the-relay-connection-capability)
-* [What tasks are executed by the plugin?](client_add_relay_connection.md#what-tasks-are-executed-by-the-plugin)
+* [Managing the Relay Connection capability (in client mode)](#managing-the-relay-connection-capability-in-client-mode)
+* [What does the plugin, to manage the Relay Connection capability](#what-does-the-plugin-to-manage-the-relay-connection-capability)
+* [What tasks are executed by the plugin?](#what-tasks-are-executed-by-the-plugin)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:27 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:07 UTC 2024 -->
 
 <!--te-->
 

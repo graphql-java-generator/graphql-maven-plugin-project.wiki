@@ -1,17 +1,17 @@
 <!-- GraphQL Maven and Gradle Plugin (client mode, old way: Jersey) -->
 
 <!--ts-->
-* [Client mode usage description](client_exec_graphql_requests.md#client-mode-usage-description)
-* [Full requests versus Partial requests](client_exec_graphql_requests.md#full-requests-versus-partial-requests)
-   * [Full requests](client_exec_graphql_requests.md#full-requests)
-   * [Partial requests](client_exec_graphql_requests.md#partial-requests)
-* [Use direct queries](client_exec_graphql_requests.md#use-direct-queries)
-* [HowTo retrieve the <em>extensions</em> GraphQL response field](client_exec_graphql_requests.md#howto-retrieve-the-extensions-graphql-response-field)
-* [Use of Bind parameters and GraphQL variables to map Java variables into GraphQL requests](client_exec_graphql_requests.md#use-of-bind-parameters-and-graphql-variables-to-map-java-variables-into-graphql-requests)
-* [Use of GraphQL alias](client_exec_graphql_requests.md#use-of-graphql-alias)
+* [Client mode usage description](#client-mode-usage-description)
+* [Full requests versus Partial requests](#full-requests-versus-partial-requests)
+   * [Full requests](#full-requests)
+   * [Partial requests](#partial-requests)
+* [Use direct queries](#use-direct-queries)
+* [HowTo retrieve the <em>extensions</em> GraphQL response field](#howto-retrieve-the-extensions-graphql-response-field)
+* [Use of Bind parameters and GraphQL variables to map Java variables into GraphQL requests](#use-of-bind-parameters-and-graphql-variables-to-map-java-variables-into-graphql-requests)
+* [Use of GraphQL alias](#use-of-graphql-alias)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:28 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:07 UTC 2024 -->
 
 <!--te-->
 

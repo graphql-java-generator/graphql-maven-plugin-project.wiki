@@ -1,18 +1,18 @@
 <!--ts-->
-* [Introduction](internal_howto_release.md#introduction)
-* [Before publishing:](internal_howto_release.md#before-publishing)
-* [HowTo release the Maven Plugin](internal_howto_release.md#howto-release-the-maven-plugin)
-* [How to release the Gradle Plugin](internal_howto_release.md#how-to-release-the-gradle-plugin)
-   * [Configure the project](internal_howto_release.md#configure-the-project)
-   * [Copy the samples](internal_howto_release.md#copy-the-samples)
-   * [Test the plugin locally](internal_howto_release.md#test-the-plugin-locally)
-   * [Publish the plugin](internal_howto_release.md#publish-the-plugin)
-* [HowTo publish the site](internal_howto_release.md#howto-publish-the-site)
-   * [Configuring the domain name](internal_howto_release.md#configuring-the-domain-name)
-   * [Generating the site](internal_howto_release.md#generating-the-site)
+* [Introduction](#introduction)
+* [Before publishing:](#before-publishing)
+* [HowTo release the Maven Plugin](#howto-release-the-maven-plugin)
+* [How to release the Gradle Plugin](#how-to-release-the-gradle-plugin)
+   * [Configure the project](#configure-the-project)
+   * [Copy the samples](#copy-the-samples)
+   * [Test the plugin locally](#test-the-plugin-locally)
+   * [Publish the plugin](#publish-the-plugin)
+* [HowTo publish the site](#howto-publish-the-site)
+   * [Configuring the domain name](#configuring-the-domain-name)
+   * [Generating the site](#generating-the-site)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:33 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:12 UTC 2024 -->
 
 <!--te-->
 

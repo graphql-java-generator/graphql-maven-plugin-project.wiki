@@ -1,18 +1,18 @@
 <!-- GraphQL Maven Plugin (introspection) -->
 
 <!--ts-->
-* [Introduction](client_more_than_one_graphql_servers.md#introduction)
-* [Spring Application](client_more_than_one_graphql_servers.md#spring-application)
-   * [Generate the code](client_more_than_one_graphql_servers.md#generate-the-code)
-   * [Define the URL for each GraphQL server](client_more_than_one_graphql_servers.md#define-the-url-for-each-graphql-server)
-   * [Wire each GraphQL schema configuration in your Spring Context](client_more_than_one_graphql_servers.md#wire-each-graphql-schema-configuration-in-your-spring-context)
-   * [Personalize the Spring bean (OAuth...)](client_more_than_one_graphql_servers.md#personalize-the-spring-bean-oauth)
-   * [Manage OAuth for at least one of the GraphQL servers](client_more_than_one_graphql_servers.md#manage-oauth-for-at-least-one-of-the-graphql-servers)
-   * [Using GraphQL Repositories with Spring against several GraphQL servers](client_more_than_one_graphql_servers.md#using-graphql-repositories-with-spring-against-several-graphql-servers)
-* [Non-Spring Application](client_more_than_one_graphql_servers.md#non-spring-application)
+* [Introduction](#introduction)
+* [Spring Application](#spring-application)
+   * [Generate the code](#generate-the-code)
+   * [Define the URL for each GraphQL server](#define-the-url-for-each-graphql-server)
+   * [Wire each GraphQL schema configuration in your Spring Context](#wire-each-graphql-schema-configuration-in-your-spring-context)
+   * [Personalize the Spring bean (OAuth...)](#personalize-the-spring-bean-oauth)
+   * [Manage OAuth for at least one of the GraphQL servers](#manage-oauth-for-at-least-one-of-the-graphql-servers)
+   * [Using GraphQL Repositories with Spring against several GraphQL servers](#using-graphql-repositories-with-spring-against-several-graphql-servers)
+* [Non-Spring Application](#non-spring-application)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-<!-- Added by: runner, at: Sat Jun 22 21:07:29 UTC 2024 -->
+<!-- Added by: runner, at: Sat Jun 22 21:15:09 UTC 2024 -->
 
 <!--te-->
 
