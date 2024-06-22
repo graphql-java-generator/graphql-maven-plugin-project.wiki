@@ -1,25 +1,5 @@
 <!--ts-->
-   * [Configuring the GraphQL client](#configuring-the-graphql-client)
-      * [Use the Spring capabilities with a non-spring App](#use-the-spring-capabilities-with-a-non-spring-app)
-      * [Define the GraphQL server URL](#define-the-graphql-server-url)
-      * [Connect to more than one GraphQL servers](#connect-to-more-than-one-graphql-servers)
-      * [Connect to an OAuth2 protected server](#connect-to-an-oauth2-protected-server)
-      * [Get the <em>data</em> part of the response when an error occurs](#get-the-data-part-of-the-response-when-an-error-occurs)
-      * [Add new Exchange Filter Function (includes add specific headers to the request)](#add-new-exchange-filter-function-includes-add-specific-headers-to-the-request)
-         * [Base tutorial (baeldung)](#base-tutorial-baeldung)
-         * [Sample for this plugin, to manage Shopify client token](#sample-for-this-plugin-to-manage-shopify-client-token)
-         * [Steps to reproduce](#steps-to-reproduce)
-      * [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
-   * [Questions about GraphQL request execution](#questions-about-graphql-request-execution)
-      * [What's the difference between <em>GraphQL variables</em> and <em>bind parameter</em>?](#whats-the-difference-between-graphql-variables-and-bind-parameter)
-      * [HowTo retrieve the <em>extensions</em> GraphQL response field?](#howto-retrieve-the-extensions-graphql-response-field)
-      * [How to execute a query/mutation which returns a scalar?](#how-to-execute-a-querymutation-which-returns-a-scalar)
-      * [How to execute a request with all parameters set in the String request?](#how-to-execute-a-request-with-all-parameters-set-in-the-string-request)
-      * [How to use the graphql-transport-ws for all requests (query, mutation and subscription)](#how-to-use-the-graphql-transport-ws-for-all-requests-query-mutation-and-subscription)
-   * [General questions](#general-questions)
-      * [What does the plugin generate?](#what-does-the-plugin-generate)
-      * [There is a compilation error after a plugin upgrade](#there-is-a-compilation-error-after-a-plugin-upgrade)
-      * [Use graphqls in a jar dependency](#use-graphqls-in-a-jar-dependency)
+
 
 
 

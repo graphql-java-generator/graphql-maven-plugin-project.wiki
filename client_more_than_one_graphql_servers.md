@@ -1,15 +1,7 @@
 <!-- GraphQL Maven Plugin (introspection) -->
 
 <!--ts-->
-   * [Introduction](#introduction)
-   * [Spring Application](#spring-application)
-      * [Generate the code](#generate-the-code)
-      * [Define the URL for each GraphQL server](#define-the-url-for-each-graphql-server)
-      * [Wire each GraphQL schema configuration in your Spring Context](#wire-each-graphql-schema-configuration-in-your-spring-context)
-      * [Personalize the Spring bean (OAuth...)](#personalize-the-spring-bean-oauth)
-      * [Manage OAuth for at least one of the GraphQL servers](#manage-oauth-for-at-least-one-of-the-graphql-servers)
-      * [Using GraphQL Repositories with Spring against several GraphQL servers](#using-graphql-repositories-with-spring-against-several-graphql-servers)
-   * [Non-Spring Application](#non-spring-application)
+
 
 
 

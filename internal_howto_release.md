@@ -1,15 +1,5 @@
 <!--ts-->
-   * [Introduction](#introduction)
-   * [Before publishing:](#before-publishing)
-   * [HowTo release the Maven Plugin](#howto-release-the-maven-plugin)
-   * [How to release the Gradle Plugin](#how-to-release-the-gradle-plugin)
-      * [Configure the project](#configure-the-project)
-      * [Copy the samples](#copy-the-samples)
-      * [Test the plugin locally](#test-the-plugin-locally)
-      * [Publish the plugin](#publish-the-plugin)
-   * [HowTo publish the site](#howto-publish-the-site)
-      * [Configuring the domain name](#configuring-the-domain-name)
-      * [Generating the site](#generating-the-site)
+
 
 
 

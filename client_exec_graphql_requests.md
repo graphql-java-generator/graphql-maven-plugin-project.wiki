@@ -1,14 +1,7 @@
 <!-- GraphQL Maven and Gradle Plugin (client mode, old way: Jersey) -->
 
 <!--ts-->
-   * [Client mode usage description](#client-mode-usage-description)
-   * [Full requests versus Partial requests](#full-requests-versus-partial-requests)
-      * [Full requests](#full-requests)
-      * [Partial requests](#partial-requests)
-   * [Use direct queries](#use-direct-queries)
-   * [HowTo retrieve the <em>extensions</em> GraphQL response field](#howto-retrieve-the-extensions-graphql-response-field)
-   * [Use of Bind parameters and GraphQL variables to map Java variables into GraphQL requests](#use-of-bind-parameters-and-graphql-variables-to-map-java-variables-into-graphql-requests)
-   * [Use of GraphQL alias](#use-of-graphql-alias)
+
 
 
 

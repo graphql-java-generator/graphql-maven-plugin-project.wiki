@@ -1,9 +1,7 @@
 <!-- Managing the Relay Connection capability (in client mode) -->
 
 <!--ts-->
-   * [Managing the Relay Connection capability (in client mode)](#managing-the-relay-connection-capability-in-client-mode)
-   * [What does the plugin, to manage the Relay Connection capability](#what-does-the-plugin-to-manage-the-relay-connection-capability)
-   * [What tasks are executed by the plugin?](#what-tasks-are-executed-by-the-plugin)
+
 
 
 

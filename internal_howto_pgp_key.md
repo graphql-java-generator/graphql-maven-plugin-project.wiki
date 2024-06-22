@@ -1,8 +1,5 @@
 <!--ts-->
-   * [HowTo manage PGP keys](#howto-manage-pgp-keys)
-      * [Install PGP (windows)](#install-pgp-windows)
-      * [Create and check the key](#create-and-check-the-key)
-      * [Publish the key](#publish-the-key)
+
 
 
 

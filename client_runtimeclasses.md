@@ -1,9 +1,7 @@
 <!-- GraphQL Maven Plugin (client mode) -->
 
 <!--ts-->
-   * [Runtime Classes](#runtime-classes)
-   * [[Recommended way] How to use the configure source code generation to not include runtime classes?](#recommended-way-how-to-use-the-configure-source-code-generation-to-not-include-runtime-classes)
-   * [How to use the configure source code generation to include runtime classes?](#how-to-use-the-configure-source-code-generation-to-include-runtime-classes)
+
 
 
 
