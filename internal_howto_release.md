@@ -174,6 +174,25 @@ gradlew publishPlugins
 ```
 
 
+# HowTo update the wiki
+
+## As a project
+
+The wiki pages contains lots of doc about the plugin. It can be check out at this url: [https://github.com/graphql-java-generator/graphql-maven-plugin-project.wiki.git](https://github.com/graphql-java-generator/graphql-maven-plugin-project.wiki.git), but this url isn't accessible on the github site.
+
+## Update of the TOC (Table Of Content)
+
+github doesn't seem to provide a TOC macro. The `gh-md-toc`, in the root of the wiki project, is a copy of the [github-markdown-toc script provided by ekalinin](https://github.com/ekalinin/github-markdown-toc).
+
+This script has been updated, with one line commented and changed:
+
+```sh
+#etienne_sf: update to work on the github wiki pages
+#                   print sprintf("%*s", (level-1)*'"$2"', "") "* [" text "](" gh_url  modified_href ")"
+                    print sprintf("%*s", (level-1)*'"$2"', "") "* [" text "](" modified_href ")"
+```
+
+
 # HowTo publish the site
 
 
