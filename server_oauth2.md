@@ -1,17 +1,7 @@
 <!-- Implementing an OAuth2 secured GraphQL server -->
 
 <!--ts-->
-   * [Implementing an OAuth2 secured GraphQL server](#implementing-an-oauth2-secured-graphql-server)
-   * [Sample](#sample)
-   * [The http error codes](#the-http-error-codes)
-   * [Some CURL command to check the OAuth configuration](#some-curl-command-to-check-the-oauth-configuration)
-   * [Enable the proper dependencies](#enable-the-proper-dependencies)
-   * [Configure OAuth2 on server side, with Spring Boot](#configure-oauth2-on-server-side-with-spring-boot)
-   * [Enable OAuth2 on server side](#enable-oauth2-on-server-side)
-      * [Configuration for Spring Boot 2.x / Spring Framework 5.x](#configuration-for-spring-boot-2x--spring-framework-5x)
-      * [Configuration for Spring Boot 3.x / Spring Framework 6.x](#configuration-for-spring-boot-3x--spring-framework-6x)
-         * [Dependencies](#dependencies)
-         * [WebSecurityConfiguration](#websecurityconfiguration)
+
 
 
 

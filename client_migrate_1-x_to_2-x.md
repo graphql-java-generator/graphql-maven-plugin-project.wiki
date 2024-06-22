@@ -1,29 +1,5 @@
 <!--ts-->
-   * [Introduction](#introduction)
-   * [Main changes](#main-changes)
-      * [Spring dependencies](#spring-dependencies)
-      * [Compatibility with Spring 3](#compatibility-with-spring-3)
-         * [Replacement of import javax by import jakarta](#replacement-of-import-javax-by-import-jakarta)
-         * [Issues with the Gradle plugin](#issues-with-the-gradle-plugin)
-      * [Impact on plugin parameters: change of some default values](#impact-on-plugin-parameters-change-of-some-default-values)
-         * [copyRuntimeSources (no defaults to false)](#copyruntimesources-no-defaults-to-false)
-         * [generateDeprecatedRequestResponse (now defaults to false)](#generatedeprecatedrequestresponse-now-defaults-to-false)
-         * [separateUtilityClasses (now defaults to true)](#separateutilityclasses-now-defaults-to-true)
-      * [Change your plugin dependencies from dependencies to runtime](#change-your-plugin-dependencies-from-dependencies-to-runtime)
-      * [Task/Goal generatePojo](#taskgoal-generatepojo)
-      * [Gradle plugin](#gradle-plugin)
-         * [The plugin id changed ... and there are now two Gradle plugins](#the-plugin-id-changed--and-there-are-now-two-gradle-plugins)
-         * [Configuration to build with Spring Boot 3](#configuration-to-build-with-spring-boot-3)
-      * [Base configuration (GraphQL schema, server url...)](#base-configuration-graphql-schema-server-url)
-      * [Spring GraphQlClient](#spring-graphqlclient)
-      * [Support removed for javax.ws.rs.client.Client](#support-removed-for-javaxwsrsclientclient)
-   * [Other changes](#other-changes)
-      * [OAuth](#oauth)
-      * [How to get the query, mutation and subscription executors?](#how-to-get-the-query-mutation-and-subscription-executors)
-      * [The GraphQLRequest class](#the-graphqlrequest-class)
-      * [GraphQLRequestExecutionException (getting the errors returned by the GraphQL server)](#graphqlrequestexecutionexception-getting-the-errors-returned-by-the-graphql-server)
-   * [Query and Mutation (choice of the transport protocol)](#query-and-mutation-choice-of-the-transport-protocol)
-   * [Subscription](#subscription)
+
 
 
 

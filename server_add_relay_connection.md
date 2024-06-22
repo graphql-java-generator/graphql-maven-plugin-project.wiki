@@ -1,10 +1,7 @@
 <!-- Managing the Relay Connection capability (in server mode) -->
 
 <!--ts-->
-   * [Managing the Relay Connection capability (in server mode)](#managing-the-relay-connection-capability-in-server-mode)
-   * [What does the plugin, to manage the Relay Connection capability](#what-does-the-plugin-to-manage-the-relay-connection-capability)
-   * [Important note about the GraphQL schema (only when in server mode)](#important-note-about-the-graphql-schema-only-when-in-server-mode)
-   * [Which tasks are executed by the plugin?](#which-tasks-are-executed-by-the-plugin)
+
 
 
 

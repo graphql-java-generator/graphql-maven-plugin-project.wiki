@@ -1,19 +1,7 @@
 <!-- GraphQL Maven Plugin (HowTo Build the project) -->
 
 <!--ts-->
-   * [Prerequisite](#prerequisite)
-   * [Project organization](#project-organization)
-      * [Maven build](#maven-build)
-      * [Gradle build](#gradle-build)
-   * [HowTo compile](#howto-compile)
-      * [Lombok](#lombok)
-      * [Compile the samples](#compile-the-samples)
-      * [Full local build](#full-local-build)
-         * [Just Maven](#just-maven)
-         * [Both Maven and Gradle](#both-maven-and-gradle)
-   * [Help for debugging](#help-for-debugging)
-      * [View server output](#view-server-output)
-   * [Some tricks with gradle and eclipse](#some-tricks-with-gradle-and-eclipse)
+
 
 
 

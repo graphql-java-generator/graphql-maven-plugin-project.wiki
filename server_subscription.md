@@ -1,8 +1,6 @@
 
 <!--ts-->
-   * [Subscription in server mode](#subscription-in-server-mode)
-   * [Sample explanation](#sample-explanation)
-   * [Explanation, based on the Forum sample](#explanation-based-on-the-forum-sample)
+
 
 
 

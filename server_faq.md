@@ -1,15 +1,5 @@
 <!--ts-->
-   * [Questions about the server configuration](#questions-about-the-server-configuration)
-      * [HowTo to change the server port and path](#howto-to-change-the-server-port-and-path)
-      * [HowTo configure OAuth2 for a GraphQL server](#howto-configure-oauth2-for-a-graphql-server)
-      * [HowTo configure Spring Security for a GraphQL server](#howto-configure-spring-security-for-a-graphql-server)
-   * [Personalize your GraphQL server](#personalize-your-graphql-server)
-      * [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
-      * [Override the type wiring and/or the DataFetcher definitions](#override-the-type-wiring-andor-the-datafetcher-definitions)
-      * [Override the DataFetchers (= change the way the data is fetched for one field of one object)](#override-the-datafetchers--change-the-way-the-data-is-fetched-for-one-field-of-one-object)
-      * [HowTo provide your GraphQL ExecutionInputCustomizer, ExecutionResultHandler, GraphQLInvocation, GraphQLController and JacksonJsonSerializer](#howto-provide-your-graphql-executioninputcustomizer-executionresulthandler-graphqlinvocation-graphqlcontroller-and-jacksonjsonserializer)
-   * [Errors during execution](#errors-during-execution)
-      * [WebSocketClientHandshakeException: Invalid handshake response getStatus: 405](#websocketclienthandshakeexception-invalid-handshake-response-getstatus-405)
+
 
 
 

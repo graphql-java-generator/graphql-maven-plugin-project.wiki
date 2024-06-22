@@ -1,26 +1,7 @@
 <!-- Creating a first client app (using Spring) -->
 
 <!--ts-->
-   * [Creating a Spring client app](#creating-a-spring-client-app)
-   * [Tutorials](#tutorials)
-   * [Summary](#summary)
-   * [What does the plugin generate?](#what-does-the-plugin-generate)
-   * [Creating a GraphQL Spring client app](#creating-a-graphql-spring-client-app)
-      * [Maven or Gradle configuration](#maven-or-gradle-configuration)
-      * [First build](#first-build)
-   * [The Spring conf](#the-spring-conf)
-   * [The minimal Spring app](#the-minimal-spring-app)
-      * [Non reactive executor](#non-reactive-executor)
-      * [Reactive executor](#reactive-executor)
-   * [Creating a Spring 'GraphQL requests' bean](#creating-a-spring-graphql-requests-bean)
-      * [The idea](#the-idea)
-      * [The interface](#the-interface)
-      * [The Spring bean](#the-spring-bean)
-      * [The use of this bean](#the-use-of-this-bean)
-   * [Exception management](#exception-management)
-      * [GraphQLRequestPreparationException](#graphqlrequestpreparationexception)
-      * [GraphQLRequestExecutionException and GraphQLRequestExecutionUncheckedException](#graphqlrequestexecutionexception-and-graphqlrequestexecutionuncheckedexception)
-   * [How does it work? (GraphQL autoconfiguration, and specific Spring beans)](#how-does-it-work-graphql-autoconfiguration-and-specific-spring-beans)
+
 
 
 
