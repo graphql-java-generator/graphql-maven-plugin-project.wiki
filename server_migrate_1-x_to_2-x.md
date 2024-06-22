@@ -1,7 +1,39 @@
 <!--ts-->
+* [Introduction](server_migrate_1-x_to_2-x.md#introduction)
+* [Changes that may impact the existing implementations](server_migrate_1-x_to_2-x.md#changes-that-may-impact-the-existing-implementations)
+   * [A word on Spring dependencies](server_migrate_1-x_to_2-x.md#a-word-on-spring-dependencies)
+   * [Compatibility with Spring 3](server_migrate_1-x_to_2-x.md#compatibility-with-spring-3)
+      * [Replacement of import javax by import jakarta](server_migrate_1-x_to_2-x.md#replacement-of-import-javax-by-import-jakarta)
+      * [Issues with the Gradle plugin](server_migrate_1-x_to_2-x.md#issues-with-the-gradle-plugin)
+   * [Impact on plugin parameters: change of some default values](server_migrate_1-x_to_2-x.md#impact-on-plugin-parameters-change-of-some-default-values)
+      * [copyRuntimeSources (no defaults to false)](server_migrate_1-x_to_2-x.md#copyruntimesources-no-defaults-to-false)
+      * [generateBatchLoaderEnvironment (now defaults to true)](server_migrate_1-x_to_2-x.md#generatebatchloaderenvironment-now-defaults-to-true)
+      * [separateUtilityClasses (now defaults to true)](server_migrate_1-x_to_2-x.md#separateutilityclasses-now-defaults-to-true)
+   * [Change your plugin from dependencies to runtime](server_migrate_1-x_to_2-x.md#change-your-plugin-from-dependencies-to-runtime)
+   * [Task/Goal generatePojo](server_migrate_1-x_to_2-x.md#taskgoal-generatepojo)
+   * [Gradle plugin](server_migrate_1-x_to_2-x.md#gradle-plugin)
+      * [Change of the id plugin](server_migrate_1-x_to_2-x.md#change-of-the-id-plugin)
+      * [Add the generated resources](server_migrate_1-x_to_2-x.md#add-the-generated-resources)
+      * [Configuration to build with Spring Boot 3](server_migrate_1-x_to_2-x.md#configuration-to-build-with-spring-boot-3)
+   * [Local path of the server endpoint](server_migrate_1-x_to_2-x.md#local-path-of-the-server-endpoint)
+   * [Exception management:](server_migrate_1-x_to_2-x.md#exception-management)
+      * [For Queries and Mutations](server_migrate_1-x_to_2-x.md#for-queries-and-mutations)
+      * [For Subscription](server_migrate_1-x_to_2-x.md#for-subscription)
+   * [Support of WebSocket (mandatory for subscriptions)](server_migrate_1-x_to_2-x.md#support-of-websocket-mandatory-for-subscriptions)
+* [Other changes, for information](server_migrate_1-x_to_2-x.md#other-changes-for-information)
+   * [Schema files at runtime](server_migrate_1-x_to_2-x.md#schema-files-at-runtime)
+   * [Allow the RSocket protocol](server_migrate_1-x_to_2-x.md#allow-the-rsocket-protocol)
+   * [Internal wiring of the Data Fetchers](server_migrate_1-x_to_2-x.md#internal-wiring-of-the-data-fetchers)
+   * [Overriding of GraphQLDataFetchers replaced by overriding of the Spring controllers](server_migrate_1-x_to_2-x.md#overriding-of-graphqldatafetchers-replaced-by-overriding-of-the-spring-controllers)
+   * [Manage exceptions DataFetcherExceptionResolver](server_migrate_1-x_to_2-x.md#manage-exceptions-datafetcherexceptionresolver)
+   * [GraphiQL](server_migrate_1-x_to_2-x.md#graphiql)
+   * [Give access to the GraphQL schema](server_migrate_1-x_to_2-x.md#give-access-to-the-graphql-schema)
+   * [Batch Loader / DataLoader](server_migrate_1-x_to_2-x.md#batch-loader--dataloader)
+* [How to personalize the 2.x version](server_migrate_1-x_to_2-x.md#how-to-personalize-the-2x-version)
+   * [Override the generated Spring Entity Controller](server_migrate_1-x_to_2-x.md#override-the-generated-spring-entity-controller)
 
-
-
+<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
+<!-- Added by: runner, at: Sat Jun 22 21:07:34 UTC 2024 -->
 
 <!--te-->
 

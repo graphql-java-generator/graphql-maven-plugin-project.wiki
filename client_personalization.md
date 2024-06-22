@@ -1,9 +1,14 @@
 <!-- Client app personalization-->
 
 <!--ts-->
+* [Client app personalization](client_personalization.md#client-app-personalization)
+* [Use the plugin parameters](client_personalization.md#use-the-plugin-parameters)
+* [[Spring app] provide Spring beans](client_personalization.md#spring-app-provide-spring-beans)
+* [[Deprecated, only for 1.x versions] Use a preconfigured Jersey client](client_personalization.md#deprecated-only-for-1x-versions-use-a-preconfigured-jersey-client)
+* [Use your own code templates](client_personalization.md#use-your-own-code-templates)
 
-
-
+<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
+<!-- Added by: runner, at: Sat Jun 22 21:07:30 UTC 2024 -->
 
 <!--te-->
 

@@ -1,7 +1,14 @@
 <!--ts-->
+* [How to use it?](Home.md#how-to-use-it)
+   * [The full project documentation](Home.md#the-full-project-documentation)
+   * [The tutorials](Home.md#the-tutorials)
+   * [Samples](Home.md#samples)
+   * [Client mode](Home.md#client-mode)
+   * [Server mode](Home.md#server-mode)
+   * [Custom code templates](Home.md#custom-code-templates)
 
-
-
+<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
+<!-- Added by: runner, at: Sat Jun 22 21:07:27 UTC 2024 -->
 
 <!--te-->
 

@@ -1,9 +1,20 @@
 <!-- Implementing an OAuth2 secured GraphQL server -->
 
 <!--ts-->
+* [Implementing an OAuth2 secured GraphQL server](server_oauth2.md#implementing-an-oauth2-secured-graphql-server)
+* [Sample](server_oauth2.md#sample)
+* [The http error codes](server_oauth2.md#the-http-error-codes)
+* [Some CURL command to check the OAuth configuration](server_oauth2.md#some-curl-command-to-check-the-oauth-configuration)
+* [Enable the proper dependencies](server_oauth2.md#enable-the-proper-dependencies)
+* [Configure OAuth2 on server side, with Spring Boot](server_oauth2.md#configure-oauth2-on-server-side-with-spring-boot)
+* [Enable OAuth2 on server side](server_oauth2.md#enable-oauth2-on-server-side)
+   * [Configuration for Spring Boot 2.x / Spring Framework 5.x](server_oauth2.md#configuration-for-spring-boot-2x--spring-framework-5x)
+   * [Configuration for Spring Boot 3.x / Spring Framework 6.x](server_oauth2.md#configuration-for-spring-boot-3x--spring-framework-6x)
+      * [Dependencies](server_oauth2.md#dependencies)
+      * [WebSecurityConfiguration](server_oauth2.md#websecurityconfiguration)
 
-
-
+<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
+<!-- Added by: runner, at: Sat Jun 22 21:07:34 UTC 2024 -->
 
 <!--te-->
 

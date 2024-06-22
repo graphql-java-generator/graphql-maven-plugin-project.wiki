@@ -1,7 +1,18 @@
 <!--ts-->
+* [Questions about the server configuration](server_faq.md#questions-about-the-server-configuration)
+   * [HowTo to change the server port and path](server_faq.md#howto-to-change-the-server-port-and-path)
+   * [HowTo configure OAuth2 for a GraphQL server](server_faq.md#howto-configure-oauth2-for-a-graphql-server)
+   * [HowTo configure Spring Security for a GraphQL server](server_faq.md#howto-configure-spring-security-for-a-graphql-server)
+* [Personalize your GraphQL server](server_faq.md#personalize-your-graphql-server)
+   * [Change the generated code (custom templates)](server_faq.md#change-the-generated-code-custom-templates)
+   * [Override the type wiring and/or the DataFetcher definitions](server_faq.md#override-the-type-wiring-andor-the-datafetcher-definitions)
+   * [Override the DataFetchers (= change the way the data is fetched for one field of one object)](server_faq.md#override-the-datafetchers--change-the-way-the-data-is-fetched-for-one-field-of-one-object)
+   * [HowTo provide your GraphQL ExecutionInputCustomizer, ExecutionResultHandler, GraphQLInvocation, GraphQLController and JacksonJsonSerializer](server_faq.md#howto-provide-your-graphql-executioninputcustomizer-executionresulthandler-graphqlinvocation-graphqlcontroller-and-jacksonjsonserializer)
+* [Errors during execution](server_faq.md#errors-during-execution)
+   * [WebSocketClientHandshakeException: Invalid handshake response getStatus: 405](server_faq.md#websocketclienthandshakeexception-invalid-handshake-response-getstatus-405)
 
-
-
+<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
+<!-- Added by: runner, at: Sat Jun 22 21:07:33 UTC 2024 -->
 
 <!--te-->
 

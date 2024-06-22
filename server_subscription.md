@@ -1,8 +1,11 @@
 
 <!--ts-->
+* [Subscription in server mode](server_subscription.md#subscription-in-server-mode)
+* [Sample explanation](server_subscription.md#sample-explanation)
+* [Explanation, based on the Forum sample](server_subscription.md#explanation-based-on-the-forum-sample)
 
-
-
+<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
+<!-- Added by: runner, at: Sat Jun 22 21:07:34 UTC 2024 -->
 
 <!--te-->
 
