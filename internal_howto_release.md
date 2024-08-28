@@ -2,6 +2,8 @@
 * [Introduction](#introduction)
 * [Before publishing:](#before-publishing)
 * [HowTo release the Maven Plugin](#howto-release-the-maven-plugin)
+   * [Configure the git credentials](#configure-the-git-credentials)
+   * [Execute the release](#execute-the-release)
 * [How to release the Gradle Plugin](#how-to-release-the-gradle-plugin)
    * [Configure the project](#configure-the-project)
    * [Copy the samples](#copy-the-samples)
