@@ -41,6 +41,34 @@ And of course, if it can be useful for anyone to publish a site, then, it's nice
 
 # HowTo release the Maven Plugin
 
+## Configure the git credentials
+
+The `pom.xml` file declares a property `project.scm.id` which value is `git-graphql-java-generator`.
+
+So the maven `settings.xml` must contain a definition for this server:
+
+```xml
+	<servers>
+...
+		<server>
+			<id>git-graphql-java-generator</id>
+			<username>{{login for github}}</username>
+			<password>{{password for github}}</password>
+		</server>
+...
+	</servers>
+```
+
+Where the password is a token declared in github:
+* Go to the github user's settings page (click on the icon on the top right of the github screen, then _settings_)
+* Then on the bottom left, click on _developper settings_
+* Then create a new token.
+* The associated login is your login (typically: your email)
+* 
+
+
+## Execute the release
+
 Execute to execute the release on GitHub:
 
 ```

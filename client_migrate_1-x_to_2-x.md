@@ -177,7 +177,6 @@ To solve this, you have to use the plugin3, like this:
 
 ```
 plugins {
-	// Starting from 2.0RC1, the top level domain changed from "com.graphql_java_generator" to "com.graphql-java-generator"
 	id "com.graphql-java-generator.graphql-gradle-plugin3" version "${graphQLPluginVersion}"
 ...
 }

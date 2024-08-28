@@ -204,7 +204,7 @@ sourceSets.main.resources.srcDirs += '/build/generated/resources/graphqlGradlePl
 
 ### Configuration to build with Spring Boot 3
 
-The GraphQL plugin is compiled with Spring Boot 2.7. When the build declared other plugins, and these plugins use Spring  dependencies, there may be dependencies 'contentions'. 
+The GraphQL plugin is compiled with Spring Boot 2.8. When the build declared other plugins, and these plugins use Spring  dependencies, there may be dependencies 'contentions'. 
 
 The errors you could encounter are typically:
 * ClassNotFound Error for the  `org.springframework.core.NestedIOException` class
@@ -244,6 +244,8 @@ spring.graphql.path=/another-graphql-endpoint-path
 ```
 
 In both 1.x and 2.x releases, the default value is `/graphql`
+
+For __subscription__, please see below, the [Support of WebSocket (mandatory for subscriptions)](#support-of-websocket-mandatory-for-subscriptions) section.
 
 ## Exception management:
 
