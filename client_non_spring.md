@@ -92,7 +92,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>2.8</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>2.9</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -189,7 +189,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.8"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.9"
 	id 'java'
 }
 
@@ -200,7 +200,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.8"
+	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.9"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time

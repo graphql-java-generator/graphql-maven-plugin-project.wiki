@@ -52,11 +52,19 @@ So the maven `settings.xml` must contain a definition for this server:
 ```xml
 	<servers>
 ...
+		<!-- Connexion à github pour les push -->
 		<server>
 			<id>git-graphql-java-generator</id>
 			<username>{{login for github}}</username>
 			<password>{{password for github}}</password>
 		</server>
+		<!-- Connection to à ossrh to deploy the maven release artifacts -->
+		<server>
+		  <id>ossrh</id>
+		  <username>encrypted username</username>
+		  <password>token</password>
+		</server>
+
 ...
 	</servers>
 ```
@@ -133,6 +141,8 @@ From the root of the Gradle project, execute:
 ```
 gradlew copySamplesFromMavenPlugin
 ```
+
+5) [if it has been changed] manually copy the `graphql-maven-plugin-project/graphql-maven-plugin-samples/graphql-maven-plugin-samples-CustomTemplates-resttemplate/src/main/resources/templates/resttemplate/client_query_mutation_type.vm.java` custom template into the `C:/applis/git/graphql-maven-plugin-project/graphql-maven-plugin-samples/graphql-maven-plugin-samples-CustomTemplates-resttemplate/src/main/resources/templates/resttemplate` folder
 
 5) [not always] Adapt the dependencies version(see the _graphql-gradle-plugin/common_conf.gradle_ file)
 
