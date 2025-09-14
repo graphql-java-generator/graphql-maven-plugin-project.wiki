@@ -24,6 +24,11 @@
 [[Custom Code Templates|usage_customtemplates]]
 
 ***
+# General
+
+[[Adding Relay Connection capability to a GraphQL schema|add_relay_connection]]
+
+***
 # Client mode
 
 [[Creating a first app (spring)|client_spring]]
@@ -41,8 +46,6 @@
 [[Subscription|client_subscription]]
 
 [[Introspection|client_introspection]]
-
-[[Relay Connections|client_add_relay_connection]]
 
 [[Runtime Classes|client_runtimeclasses]]
 
@@ -70,8 +73,6 @@
 [[Implement an OAuth2 GraphQL server|server_oauth2]]
 
 [[Howto personalize the generated code|usage_schema_personalization]]
-
-[[Server migration from 1.x to 2.x|server_migrate_1-x_to_2-x]]
 
 [[FAQ (server mode)|server_faq]]
 

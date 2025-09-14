@@ -38,7 +38,7 @@ Do this, set the plugin parameter __copyRuntimeSources__ (-Dcom.graphql_java_gen
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>2.9</version>
+				<version>3.0</version>
 				<executions>
 					<execution>
 						<goals>
@@ -70,7 +70,7 @@ For Maven projects:
 		<dependency>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-java-client-runtime</artifactId>
-			<version>2.9</version>
+			<version>3.0</version>
 		</dependency>
   		...
   	</dependencies>
@@ -110,7 +110,7 @@ Here there's an example of plugin configuration to not generate runtime classes
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>2.9</version>
+				<version>3.0</version>
 				<executions>
 					<execution>
 						<goals>
@@ -143,7 +143,7 @@ For Maven projects:
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-java-client-dependencies</artifactId>
 			<type>pom</type>
-			<version>2.9</version>
+			<version>3.0</version>
 		</dependency>
   		...
   	</dependencies>
@@ -157,7 +157,7 @@ For gradle projects:
 dependencies {
 ...
 	// The graphql-java-client-dependencies module agregates all dependencies for the generated code
-    implementation "com.graphql-java-generator:graphql-java-client-dependencies:2.9"
+    implementation "com.graphql-java-generator:graphql-java-client-dependencies:3.0"
 ...
 }
 ```

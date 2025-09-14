@@ -30,12 +30,21 @@ You'll find here all the needed information to properly build the project.
 
 # Prerequisite
 
+## For release 1.x and 2.x
+
 * The needed Java version is __17__
-    * But the build result (the plugin) is compatible with Java 8
+    * But the build result (that is: the plugin) is compatible with Java 8
     * Java 17 is needed to :
         * Build the Forum's samples: they are build against Spring Boot 3, and therefore they need Java 17
         * Build the Gradle `graphql-gradle-plugin3`, that is compiled against Spring Boot 3
 * When using an IDE, you need to install Lombok, [see below](#lombok) for the details
+
+## For releases 3.x
+
+* The needed Java version is __17__
+    * The build result (that is: the plugin) needs at least Java 17
+* When using an IDE, you need to install Lombok, [see below](#lombok) for the details
+    * The [Compatibility matrix](https://marmo.dev/lombok-java) shows that the lombok's version must be at least v1.18.32
 
 
 # Project organization
@@ -70,6 +79,15 @@ This a muti-module projects. The modules are (in build order)
 * graphql-maven-plugin-samples-StarWars-server. The server is package as a WAR application, and is executed on a https URL.
 * graphql-maven-plugin-samples-StarWars-client. For integration tests, the WAR server is started into a tomcat, and exposed as an https URL.
 
+
+## git branches
+
+* master branch is the up_to_date branch
+* master_1.x is the maintenance branch for 1.x releases
+* master_2.x is the maintenance branch for 2.x releases
+
+Note: 
+* The master_1.x, then master_2.x were the default branches on github, when developping 1.x then 2.x versions. This will not be the case anymore, and the master branch will remain the default branch, starting from 3.0 release
 
 ## Gradle build
 
@@ -163,6 +181,21 @@ To have all the output in the console (very useful when testing), you can start 
 ```
 GraphQLServerMain -Dlogging.config=classpath:logback-local.xml
 ```
+
+## Executing JUnit tests in eclipse with JPMS
+
+Eclipse seems to not use properly the pom configuration. So the `opens` directives must be defined in the Run Configuration used to execute the JUnit tests (unit and integration tests).
+
+To do this:
+* Open the pom.xml file, and find the surefire or failsage section
+* Copy the arglines configuration (should be a set of --add-opens directives)
+* Do a first execution of the JUnit tests
+* Open the Run / Run Configuration menu
+* Edit the Run Configuration used for the JUnit tests
+    * You can find which one it is, by moving the mouse over the 'execute' button. This displays the name of the Run Configuration which was just executed
+* Go to the Arguments part of the screen
+* Paste the previously copied arglines in the "VM arguments" part
+
 
 # Some tricks with gradle and eclipse
 
@@ -264,3 +297,43 @@ I add no luck doing that. But the below command allowed to properly connect to g
 ```
 git config --global credential.helper cache
 ```
+
+# Issues with eclipse
+
+## JUnit tests would not use the java module configuration
+
+### The issue
+
+For instance, the `graphql-java-client-runtime` maven module uses this configuration in the pom:
+```xml
+<plugin>
+	<groupId>org.apache.maven.plugins</groupId>
+	<artifactId>maven-surefire-plugin</artifactId>
+	<configuration>
+		<trimStackTrace>false</trimStackTrace>
+		<!-- Allow JUnit to access the test classes -->
+		<argLine>
+			--add-opens com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime/com.graphql_java_generator.domain.client.allGraphQLCases=com.fasterxml.jackson.databind,com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime,spring.core,spring.beans,spring.context
+			--add-opens com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime/com.graphql_java_generator.domain.client.forum=com.fasterxml.jackson.databind,com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime,spring.core,spring.beans,spring.context
+			--add-opens com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime/com.graphql_java_generator.it_tests.spring_graphql_one_graphql_repo=spring.core,spring.beans,spring.context
+			--add-opens com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime/com.graphql_java_generator.it_tests.spring_graphql_two_graphql_repos=spring.core,spring.beans,spring.context
+		</argLine>
+	</configuration>
+</plugin>
+```
+
+But the `--add-opens` are not properly added to the JUnit command line. Instead the line below is added for each test package of the project (xxx in the sample below), but without effect (as of eclipse 2025-06):
+```
+--add-opens com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_server_runtime/xxxx=ALL-UNNAMED
+```
+
+This corrects the issue when building with maven. But this doesn't work in eclipse.
+
+### A workaround
+
+A workaround is to:
+* Run the JUnit test from eclipse
+* See that there are error such as `Caused by: java.lang.IllegalAccessException: class com.graphql_java_generator.util.GraphqlUtils (in module com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime) cannot access class com.graphql_java_generator.server.util.test_classes.AnInputType (in module com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_server_runtime) because module com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_server_runtime does not export com.graphql_java_generator.server.util.test_classes to module com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime`
+* Open the eclipse `run configurations`
+* Find the run configuration for the JUnit tests
+* Add the `--add-opens` found in the relevant pom

@@ -105,7 +105,7 @@ The POM file looks like this:
 <project ...>
 ...
 	<properties>
-		<graphql-maven-plugin.version>2.9</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>3.0</graphql-maven-plugin.version>
 	</properties>
 ...
 	<build>
@@ -202,7 +202,7 @@ The build.gradle file looks like this:
 
 ```Groovy
 plugins {
-	id "com.graphql_java_generator.graphql-gradle-plugin" version "2.9"
+	id "com.graphql_java_generator.graphql-gradle-plugin" version "3.0"
 	id 'java'
 }
 
@@ -213,7 +213,7 @@ repositories {
 
 dependencies {
 	// THE VERSION MUST BE THE SAME AS THE PLUGIN's ONE
-	implementation "com.graphql-java-generator:graphql-java-client-runtime:2.9"
+	implementation "com.graphql-java-generator:graphql-java-client-runtime:3.0"
 }
 
 // The line below makes the GraphQL plugin be executed before Java compiles, so that all sources are generated on time
@@ -574,6 +574,90 @@ public class MyComponentThatExecutesGraphQLQueries {
 	}
 }
 ```
+
+# A note about Java Modules (JPMS)
+
+Since 3.0, the plugin is compatible with JPMS. Each runtime module has its own `module-info.java` file.
+
+You'll have to add `requires` and `opens` for the runtime and the generated code in your `module-info.java` file. The exact list of directives is described below. It depends on the `copyRuntimeSources` plugin parameter:
+
+When the __`copyRuntimeSources` plugin parameter is false__ (default value since 2.0):
+
+```
+module yourModule {
+
+	// Dependency for the generated code
+	requires com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime;
+
+	// opens directives for the generated code
+	// In the opens directives below, replace 'com.generated.graphql' by your packageName folder
+	// (default to com.generated.graphql)
+	opens com.generated.graphql to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime;
+	// The util package (si below) is generated only when separateUtilityClasses is true, which is the
+	// default since 2.0)
+	opens com.generated.graphql.util to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime;
+	opens com.generated.graphql_spring_autoconfiguration
+			to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core;
+
+	// Module required for the code specific to the project
+[..]
+}
+```
+
+When the __`copyRuntimeSources` plugin parameter is true__ (default value in the 1.x versions)
+
+```
+module yourModule {
+
+	requires com.fasterxml.jackson.annotation;
+	requires com.fasterxml.jackson.databind;
+	requires com.graphqljava;
+	requires org.apache.commons.text;
+	requires org.apache.commons.lang3;
+	requires org.reactivestreams;
+	requires org.slf4j;
+	requires reactor.core;
+	requires reactor.netty.core;
+	requires spring.beans;
+	requires spring.boot;
+	requires spring.boot.autoconfigure;
+	requires spring.core;
+	requires spring.graphql;
+	requires spring.context;
+	requires spring.security.oauth2.client;
+	requires spring.web;
+	requires spring.webflux;
+
+	// opens directives for the runtime code
+	opens com.graphql_java_generator.client
+			to com.fasterxml.jackson.databind, spring.beans, spring.core, spring.context;
+	opens com.graphql_java_generator.client.directive to spring.beans, spring.core, spring.context;
+	opens com.graphql_java_generator.client.response to com.fasterxml.jackson.databind;
+	opens com.graphql_java_generator.client.graphqlrepository to spring.beans, spring.core, spring.context;
+
+	// opens directives for the generated code
+	// In the opens directives below, replace 'com.generated.graphql' by your packageName folder
+	// (default to com.generated.graphql)
+	opens com.generated.graphql to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime;
+	// The util package (si below) is generated only when separateUtilityClasses is true, which is the
+	// default since 2.0)
+	opens com.generated.graphql.util to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime,
+			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime;
+	opens com.generated.graphql_spring_autoconfiguration
+			to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core;
+
+	// Module required for the code specific to the project
+[..]
+}
+```
+
 
 # Exception management
 

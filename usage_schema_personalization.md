@@ -59,7 +59,7 @@ A sample for Maven:
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>2.9</version>
+				<version>3.0</version>
 				<executions>
 					<execution>
 						<goals>

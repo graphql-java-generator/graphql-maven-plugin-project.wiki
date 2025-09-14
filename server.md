@@ -83,7 +83,7 @@ Create a new Maven Project, with this pom, for instance :
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- The graphql plugin's version -->
-		<graphql-maven-plugin.version>2.9</graphql-maven-plugin.version>
+		<graphql-maven-plugin.version>3.0</graphql-maven-plugin.version>
 	</properties>
 
 	<build>
@@ -286,6 +286,69 @@ public class DataFetchersDelegateTopicImpl implements DataFetchersDelegateTopic 
 	}
 }
 ```
+
+
+# A note about Java Modules (JPMS)
+
+Since 3.0, the plugin is compatible with JPMS. Each runtime module has its own `module-info.java` file.
+
+## Content of the `module-info.java` file
+
+When using JPMS in server mode, you'll have to add `requires` and `opens` for the runtime and the generated code in your `module-info.java` file. The content of this file depends on the `generateJPAAnnotation` and `copyRuntimeSources` plugin parameters
+
+
+When `copyRuntimeSources` is false (default value since 2.0):
+
+```
+module yourModule {
+
+	// The graphql_java_server_runtime is needed _only_ when the "copyRuntimeSources" plugin parameter is false
+	requires com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_server_runtime;
+
+	requires org.dataloader;
+	
+	// The below parameters are used when the "generateJPAAnnotation" plugin parameter is set to true
+	// requires jakarta.persistence; 
+	// requires spring.data.jpa;
+	// requires spring.data.jpa;
+
+[.. Other directives for the code specific to the project..]
+
+}
+```
+
+
+When `copyRuntimeSources` is true (default value in 1.x versions):
+
+```
+module yourModule {
+
+	// Dependency for the generated code
+	requires com.fasterxml.jackson.databind;
+	requires com.graphqljava;
+	requires org.dataloader;
+	requires org.reactivestreams;
+	requires spring.web;
+	
+	// The below parameters are used when the "generateJPAAnnotation" plugin parameter is set to true
+	// requires jakarta.persistence; 
+	// requires spring.data.jpa;
+	// requires spring.data.jpa;
+
+[.. Other directives for the code specific to the project..]
+
+}
+```
+
+
+## Folder where the GraphQL schema is written
+
+The spring-graphql module expects the GraphQL schema in the /graphql folder. When using JPMS, this generates a conflict with the `graphql` package of the graphql-java module.
+
+To manage this, two things must be done:
+* The `targetSchemaSubFolder` plugin parameter must be set to a non existing package, for instance 'graphql_schema'
+* Set the spring property `spring.graphql.schema.location` to `"classpath*:yourGraphQLSchemaFolder/, in you application.properties or application.yml project file.
+
 
 # More information about Data Loaders and Batch Loading
 

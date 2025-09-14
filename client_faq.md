@@ -428,3 +428,7 @@ To do this, you currently need to unzip the jar (typically in the target or buid
 More info on the [plugin doc page](https://graphql-maven-plugin-project.graphql-java-generator.com/graphql-maven-plugin/generateClientCode-mojo.html).
 
 To unzip the jar, you can use the plugin [Apache Maven Dependency Plugin](https://maven.apache.org/plugins/maven-dependency-plugin/index.html), in its [dependency:unpack](https://maven.apache.org/plugins/maven-dependency-plugin/unpack-mojo.html)
+
+## Impact of JPMS (java module / project jigsaw)
+
+Using JPMS consists of defining a `module-info.java` file, at the root of the java source folder. You'll find the details on what to write in this file in [the client page](client_spring#A_note_about_Java_Modules_JPMS)

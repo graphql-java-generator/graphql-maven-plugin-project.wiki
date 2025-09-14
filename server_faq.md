@@ -245,3 +245,14 @@ It means that the server doesn't properly manage web sockets.
 Please read the [[Subscription|server_subscription]] page.
 
 For 2.x versions, please read the [[Server migration from 1.x to 2.x|server_migrate_1-x_to_2-x]] page, especially the _Support of WebSocket (mandatory for subscriptions)_ part.
+
+
+# General questions
+
+
+## Impact of JPMS (java module / project jigsaw)
+
+Using JPMS consists of defining a `module-info.java` file, at the root of the java source folder.
+
+The content of this file is described in [the server page](./server#A_note_about_Java_Modules_JPMS)
+

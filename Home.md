@@ -16,7 +16,16 @@
 
 ## The full project documentation
 
-The Full documentation is available here, on the github wiki. The main starter points are:
+The Full documentation is available here, on the github wiki. The main starter points are below.
+
+See the [README](https://github.com/graphql-java-generator/graphql-maven-plugin-project) for the general view of the:
+* Plugin versions
+* Maven and Gradle availibility
+* Main versions
+
+General pages (both client and server mode):
+
+* [[Adding Relay Connection capability|add_relay_connection]] to a GraphQL schema
 
 For the client mode, you'll find there a description on how to:
 

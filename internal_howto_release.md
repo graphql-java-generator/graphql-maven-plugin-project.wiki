@@ -47,7 +47,9 @@ And of course, if it can be useful for anyone to publish a site, then, it's nice
 
 The `pom.xml` file declares a property `project.scm.id` which value is `git-graphql-java-generator`.
 
-So the maven `settings.xml` must contain a definition for this server:
+Since june 2025, OSSRH is replaced by Maven Central Repository. The way to publish with maven [is described here](https://central.sonatype.org/publish/publish-portal-maven).
+
+So the maven `~/.m2/settings.xml` file must contain a definition for this server:
 
 ```xml
 	<servers>
@@ -60,9 +62,9 @@ So the maven `settings.xml` must contain a definition for this server:
 		</server>
 		<!-- Connection to à ossrh to deploy the maven release artifacts -->
 		<server>
-		  <id>ossrh</id>
-		  <username>encrypted username</username>
-		  <password>token</password>
+		  <id>central</id>
+		  <username>User given when generating a token on https://central.sonatype.com</username>
+		  <password>Password given when generating a token on https://central.sonatype.com</password>
 		</server>
 
 ...
@@ -74,7 +76,6 @@ Where the password is a token declared in github:
 * Then on the bottom left, click on _developper settings_
 * Then create a new token.
 * The associated login is your login (typically: your email)
-* 
 
 
 ## Execute the release
@@ -125,6 +126,7 @@ systemProp.https.proxyHost=...
 systemProp.https.proxyPort=...
 
 # Properties for the graphql-gradle-plugin-project project
+# Note: on windows, replace the \ by /
 systemProp.graphqlGradlePlugin.graphqlMavenPluginProject.path=path_of/graphql-maven-plugin-project
 
 # Gradle publish keys for the https://plugins.gradle.org site, for graphql-java-generator
