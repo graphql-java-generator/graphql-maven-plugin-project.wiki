@@ -7,6 +7,7 @@
 
 <!--te-->
 
+
 # Breaking change in v3.0
 
 This page describes the behaviour, starting from the 3.0 version. This capability existed also in the 1.x (starting from the 1.11) and 2.X versions of the plugin. But the behaviour __changed in 3.0__:
