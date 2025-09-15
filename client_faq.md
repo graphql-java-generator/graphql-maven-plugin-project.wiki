@@ -20,6 +20,7 @@
    * [What does the plugin generate?](#what-does-the-plugin-generate)
    * [There is a compilation error after a plugin upgrade](#there-is-a-compilation-error-after-a-plugin-upgrade)
    * [Use graphqls in a jar dependency](#use-graphqls-in-a-jar-dependency)
+   * [Impact of JPMS (java module / project jigsaw)](#impact-of-jpms-java-module--project-jigsaw)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
 

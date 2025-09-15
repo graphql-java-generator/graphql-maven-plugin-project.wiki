@@ -1,6 +1,11 @@
 <!-- Adding the Relay Connection capability into a GraphQL Schema (for 1.x and 2.x versions) -->
 
 <!--ts-->
+* [Breaking change in v3.0](#breaking-change-in-v30)
+* [Adding the Relay Connection capability into a GraphQL Schema (for 1.x and 2.x versions)](#adding-the-relay-connection-capability-into-a-graphql-schema-for-1x-and-2x-versions)
+   * [What does the plugin, to manage the Relay Connection capability](#what-does-the-plugin-to-manage-the-relay-connection-capability)
+   * [Important note about the GraphQL schema for the server mode](#important-note-about-the-graphql-schema-for-the-server-mode)
+   * [Which tasks are executed by the plugin?](#which-tasks-are-executed-by-the-plugin)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
 

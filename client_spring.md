@@ -17,6 +17,7 @@
    * [The interface](#the-interface)
    * [The Spring bean](#the-spring-bean)
    * [The use of this bean](#the-use-of-this-bean)
+* [A note about Java Modules (JPMS)](#a-note-about-java-modules-jpms)
 * [Exception management](#exception-management)
    * [GraphQLRequestPreparationException](#graphqlrequestpreparationexception)
    * [GraphQLRequestExecutionException and GraphQLRequestExecutionUncheckedException](#graphqlrequestexecutionexception-and-graphqlrequestexecutionuncheckedexception)

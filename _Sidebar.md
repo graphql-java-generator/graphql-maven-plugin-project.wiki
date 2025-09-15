@@ -1,5 +1,6 @@
 <!--ts-->
 * [Plugin usage](#plugin-usage)
+* [General](#general)
 * [Client mode](#client-mode)
 * [Server mode](#server-mode)
 * [Project internal](#project-internal)

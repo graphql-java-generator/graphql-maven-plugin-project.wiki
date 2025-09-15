@@ -12,6 +12,8 @@
    * [HowTo provide your GraphQL ExecutionInputCustomizer, ExecutionResultHandler, GraphQLInvocation, GraphQLController and JacksonJsonSerializer](#howto-provide-your-graphql-executioninputcustomizer-executionresulthandler-graphqlinvocation-graphqlcontroller-and-jacksonjsonserializer)
 * [Errors during execution](#errors-during-execution)
    * [WebSocketClientHandshakeException: Invalid handshake response getStatus: 405](#websocketclienthandshakeexception-invalid-handshake-response-getstatus-405)
+* [General questions](#general-questions)
+   * [Impact of JPMS (java module / project jigsaw)](#impact-of-jpms-java-module--project-jigsaw)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
 

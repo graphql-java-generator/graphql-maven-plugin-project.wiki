@@ -2,8 +2,11 @@
 
 <!--ts-->
 * [Prerequisite](#prerequisite)
+   * [For release 1.x and 2.x](#for-release-1x-and-2x)
+   * [For releases 3.x](#for-releases-3x)
 * [Project organization](#project-organization)
    * [Maven build](#maven-build)
+   * [git branches](#git-branches)
    * [Gradle build](#gradle-build)
 * [HowTo compile](#howto-compile)
    * [Lombok](#lombok)
@@ -13,11 +16,16 @@
       * [Both Maven and Gradle](#both-maven-and-gradle)
 * [Help for debugging](#help-for-debugging)
    * [View server output](#view-server-output)
+   * [Executing JUnit tests in eclipse with JPMS](#executing-junit-tests-in-eclipse-with-jpms)
 * [Some tricks with gradle and eclipse](#some-tricks-with-gradle-and-eclipse)
    * [Update the Gradle dependency version to the maven plugin logic (even when this induce compilation error)](#update-the-gradle-dependency-version-to-the-maven-plugin-logic-even-when-this-induce-compilation-error)
    * [In an independent gradle project, use a local version of the plugin](#in-an-independent-gradle-project-use-a-local-version-of-the-plugin)
 * [Issues with git](#issues-with-git)
    * [Issues with git configuration](#issues-with-git-configuration)
+* [Issues with eclipse](#issues-with-eclipse)
+   * [JUnit tests would not use the java module configuration](#junit-tests-would-not-use-the-java-module-configuration)
+      * [The issue](#the-issue)
+      * [A workaround](#a-workaround)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
 
