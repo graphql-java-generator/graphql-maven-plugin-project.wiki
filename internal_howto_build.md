@@ -26,6 +26,7 @@
    * [JUnit tests would not use the java module configuration](#junit-tests-would-not-use-the-java-module-configuration)
       * [The issue](#the-issue)
       * [A workaround](#a-workaround)
+   * [(unsolved) Starting the graphql-maven-plugin-samples-allGraphQLCases-server . GraphQLServerMain would raise a java module error](#unsolved-starting-the-graphql-maven-plugin-samples-allgraphqlcases-server--graphqlservermain-would-raise-a-java-module-error)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
 
