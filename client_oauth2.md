@@ -53,7 +53,7 @@ If you don't know if you're using `QueryExecutorImpl` class or not, that is, if 
 
 # Sample
 
-This page is based on the `graphql-maven-plugin-samples-allGraphQLCases-client` sample. The link for this sample on the 1.x branch is [graphql-maven-plugin-samples-allGraphQLCases-client](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client).
+This page is based on the `graphql-maven-plugin-samples-allGraphQLCases-client` sample, [available here](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-allGraphQLCases-client/src/main/java/org/allGraphQLCases/demo).
 
 This sample can be executed, when the servers below are started. They are available in the maven plugin project:
 * The OAuth2 Authorization server is in the _graphql-maven-plugin-samples-OAuth-authorization-server_ module.
@@ -207,7 +207,7 @@ The `serverOAuth2AuthorizedClientExchangeFilterFunction` is responsible for each
 The important point, here, is to __define the provider's name__ as it is named in the _application.properties_ file. In this sample, its name is _provider_test_.
 
 
-# OAuth2 for releases v2.x
+# OAuth2 for releases v2.x and next ones
 
 
 ## Enable the proper dependencies
@@ -237,6 +237,8 @@ spring.security.oauth2.client.provider.provider_test.token-uri=http://localhost:
 
 
 ## Enable OAuth2 on client side, with Spring Boot 2.x and Spring Framework 5.x
+
+This paragraph is valid only 2.x versions. Starting from version 3.x, the plugins uses Spring Boot 3.x or earlier releases: skip to the next paragraph.
 
 
 The `graphql-maven-plugin-samples-allGraphQLCases-client` on the 2.x contains the `SpringConfig` the defines the necessary beans for OAuth authorization. This sample uses the bean suffix, that allows to call more than one GraphQL servers.
@@ -294,6 +296,8 @@ public class SpringConfig {
 
 	@Bean
 	@Primary
+	// Note: if you're using the springBeanSuffix plugin pararameter, you must also suffix this bean by the same suffix.
+	//       e.g.: if springBeanSuffix=MySuffix, this bean should be named webClientMySuffix
 	public WebClient webClient(String graphqlEndpoint, //
 			CodecCustomizer defaultCodecCustomizer, //
 			@Autowired(required = false) HttpClient httpClient,
@@ -325,6 +329,8 @@ If you use Web Socket, which is mandatory for GraphQL subscriptions, than you mu
 	 */
 	@Bean
 	@Primary
+	// Note: if you're using the springBeanSuffix plugin pararameter, you must also suffix this bean by the same suffix.
+	//       e.g.: if springBeanSuffix=MySuffix, this bean should be named webSocketGraphQlClientMySuffix
 	GraphQlClient webSocketGraphQlClient(String graphqlEndpoint,
 			@Qualifier("serverOAuth2AuthorizedClientExchangeFilterFunction") ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction) {
 
@@ -429,6 +435,8 @@ public class SpringTestConfig {
 
 	@Bean
 	@Primary
+	// Note: if you're using the springBeanSuffix plugin pararameter, you must also suffix this bean by the same suffix.
+	//       e.g.: if springBeanSuffix=MySuffix, this bean should be named webClientMySuffix
 	public WebClient webClient(//
 			ReactiveClientRegistrationRepository clientRegistrations, //
 			String graphqlEndpoint, //
@@ -452,6 +460,8 @@ If you use Web Socket, which is mandatory for GraphQL subscriptions, than you mu
 ```Java
 	@Bean
 	@Primary
+	// Note: if you're using the springBeanSuffix plugin pararameter, you must also suffix this bean by the same suffix.
+	//       e.g.: if springBeanSuffix=MySuffix, this bean should be named webSocketGraphQlClientMySuffix
 	GraphQlClient webSocketGraphQlClient(String graphqlEndpoint,
 			@Qualifier("serverOAuth2AuthorizedClientExchangeFilterFunction") ServerOAuth2AuthorizedClientExchangeFilterFunction serverOAuth2AuthorizedClientExchangeFilterFunction) {
 

@@ -345,3 +345,17 @@ A workaround is to:
 * Open the eclipse `run configurations`
 * Find the run configuration for the JUnit tests
 * Add the `--add-opens` found in the relevant pom
+
+
+## (unsolved) Starting the graphql-maven-plugin-samples-allGraphQLCases-server . GraphQLServerMain would raise a java module error
+
+The error is :
+
+```
+Error occurred during initialization of boot layer
+java.lang.module.FindException: Module graphql-maven-plugin-samples-allGraphQLCases-server not found
+```
+
+In this case, starting the jar file works perfectly. But starting the GraphQLServerMain class as a java application, or in a debug mode raises the above error.
+
+If any one has the solution, I'll be glad to document it here, and to use it!  :)

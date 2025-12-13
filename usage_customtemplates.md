@@ -62,7 +62,7 @@ So, this leads to:
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>3.0.1</version>
+			<version>3.1</version>
 
 			<executions>
 				<execution>
@@ -101,7 +101,7 @@ Here there's an example of plugin configuration to use customized templates
 		<plugin>
 			<groupId>com.graphql-java-generator</groupId>
 			<artifactId>graphql-maven-plugin</artifactId>
-			<version>3.0.1</version>
+			<version>3.1</version>
 
 			<executions>
 				<execution>
@@ -147,6 +147,7 @@ Both client and server templates can be customized.
 The available template IDs that can be configured for customization are:
 
 | OBJECT | COMMON | [templates/object_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_3.x/graphql-maven-plugin-logic/src/main/resources/templates/object_type.vm.java) |
+| (versions >= 3.1) OBJECT_CONTENT | COMMON | [templates/object_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_3.x/graphql-maven-plugin-logic/src/main/resources/templates/object_content.vm.java) |
 | ENUM | COMMON | [templates/enum_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_3.x/graphql-maven-plugin-logic/src/main/resources/templates/enum_type.vm.java) |
 | INTERFACE | COMMON | [templates/interface_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_3.x/graphql-maven-plugin-logic/src/main/resources/templates/interface_type.vm.java) |
 | UNION | COMMON | [templates/union_type.vm.java](http://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master_3.x/graphql-maven-plugin-logic/src/main/resources/templates/union_type.vm.java) |
