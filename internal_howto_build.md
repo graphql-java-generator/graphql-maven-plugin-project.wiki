@@ -46,7 +46,8 @@ You'll find here all the needed information to properly build the project.
     * Java 17 is needed to :
         * Build the Forum's samples: they are build against Spring Boot 3, and therefore they need Java 17
         * Build the Gradle `graphql-gradle-plugin3`, that is compiled against Spring Boot 3
-* When using an IDE, you need to install Lombok, [see below](#lombok) for the details
+* (until version 3.x) When using an IDE, you need to install Lombok, [see below](#lombok) for the details.
+    * Lombok is no more used, starting with version 4.0
 
 ## For releases 3.x
 
@@ -54,6 +55,8 @@ You'll find here all the needed information to properly build the project.
     * The build result (that is: the plugin) needs at least Java 17
 * When using an IDE, you need to install Lombok, [see below](#lombok) for the details
     * The [Compatibility matrix](https://marmo.dev/lombok-java) shows that the lombok's version must be at least v1.18.32
+* (until version 3.x) When using an IDE, you need to install Lombok, [see below](#lombok) for the details.
+    * Lombok is no more used, starting with version 4.0
 
 
 # Project organization
@@ -94,6 +97,8 @@ This a muti-module projects. The modules are (in build order)
 * master branch is the up_to_date branch
 * master_1.x is the maintenance branch for 1.x releases
 * master_2.x is the maintenance branch for 2.x releases
+* master_3.x is the maintenance branch for 3.x releases
+* master_4.x is the maintenance branch for 4.x releases
 
 Note: 
 * The master_1.x, then master_2.x were the default branches on github, when developping 1.x then 2.x versions. This will not be the case anymore, and the master branch will remain the default branch, starting from 3.0 release
@@ -112,11 +117,15 @@ The gradle build generates two plugins:
 
 # HowTo compile
 
-## Lombok
+## Lombok (version 1.0 to 3.x only)
+
+Lombok is no more in releases 4.0 and later.
 
 [Lombok](https://projectlombok.org/) is an excellent tool that generated getters, setters, constructors (and mode) from one annotation. The plugin code uses it a lot, to make the code lighter and easier to read.
 
-Caution: you should use version 1.18.24 or above, to avoid issues with eclipse.
+Caution:
+* You should use version 1.18.24 or above, to avoid issues with eclipse.
+* Check the [change log](https://projectlombok.org/changelog) for the minimal version you should use, depending on your java version
 
 You need to install lombok, for your favorite IDE:
 * Download the last version: [https://projectlombok.org/downloads/lombok.jar](https://projectlombok.org/downloads/lombok.jar)

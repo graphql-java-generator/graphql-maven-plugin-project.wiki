@@ -200,4 +200,75 @@ Customize templates shall be provided in a dependency configured in the plugin.
 
 Both client and server templates can be customized. 	
 
-All the documentation, and the list of available templates is available in the [Customizing code templates](https://graphql-maven-plugin-project.graphql-java-generator.com/customtemplates.html) page.
+All the documentation, and the list of available templates is available in the [Customizing code templates](https://graphql-maven-plugin-pr oject.graphql-java-generator.com/customtemplates.html) page.
+
+
+# Description of the samples
+
+## Server modes
+
+The three samples, within the `graphql-maven-plugin-samples` module are used as samples, and as integration test, to show and test various combination of the plugin configuration parameters. The following table state what's tested in these server samples:
+
+| Conf param | allGraphQLCases | Forum | StarWars |
+| ---------- | --------------- | ----- | -------- |
+| goal / task | generateServerCode | generateServerCode | 
+| addRelayConnections | true | 
+| batchMappingDataFetcherReturnType | [Default] | FLUX | 
+| 
+| ignoredSpringMappings | Bar140, IBar140 Character.name MyQueryType.checkOverriddenController | 
+| packageName | org.allGraphQLCases.server | 
+| separateUtilityClasses | true | 
+| schemaFileFolder | ../graphql-maven-plugin-samples-allGraphQLCases-client/src/graphqls/allGraphQLCases | 
+schemaPersonalizationFile>/src/main/graphql/schema_personalization.json</schemaPersonalizationFile>
+							<targetSchemaSubFolder>graphql_schema
+| customScalars | [all possible custom scalar types ] |
+| inputPrefix | SINP_ |
+| inputSuffix | _SINS | 
+| typePrefix | STP_ |
+| typeSuffix | _STS | 
+| interfacePrefix | SIP_ | 
+| interfaceSuffix | _SIS | 
+| unionPrefix | SUP_ | 
+| unionSuffix | _SUS | 
+| enumPrefix | SEP_ | 
+| enumSuffix | _SES |
+
+
+
+
+
+| Paramètre / élément | allGraphQLCases-server | Forum-server | StarWars-server |
+|---------------------|------------------------|--------------|-----------------|
+| POM (chemin) | .../graphql-maven-plugin-samples-allGraphQLCases-server/pom.xml | .../graphql-maven-plugin-samples-Forum-server/pom.xml | .../graphql-maven-plugin-samples-StarWars-server/pom.xml | 
+| Plugin déclaré dans ce pom.xml ? | Oui (groupId=com.graphql-java-generator, artifactId=graphql-maven-plugin) | Oui (groupId=com.graphql-java-generator, artifactId=graphql-maven-plugin) | Oui (groupId=com.graphql-java-generator, artifactId=graphql-maven-plugin) | 
+| Goal (execution/goals) | generateServerCode | generateServerCode | graphql | 
+| addRelayConnections | true | - | - | 
+| batchMappingDataFetcherReturnType | - | FLUX | - | 
+| copyRuntimeSources | - | - | true | 
+| customScalars | all possible custom scalar types (Base64String, CustomId, MyCustomScalarForADate, MyCustomScalarForADateTime, else, JSON, MyBoolean, Long, NonNegativeInt, Object) | Oui — 1 customScalar : Date → java.util.Date (static field com.graphql_java_generator.customscalars.GraphQLScalarTypeDate.Date) | - | 
+| enumPrefix | SEP_ | - | - | 
+| enumSuffix | _SES | - | - | 
+| generateBatchLoaderEnvironment | - | - | false | 
+| generateBatchMappingDataFetchers | - | true | - | 
+| generateDataFetcherForEveryFieldsWithArguments | - | false | false | 
+| generateDataLoaderForLists | - | true | - | 
+| generateJPAAnnotation | - | true | true | 
+| ignoredSpringMappings | "Bar140 , IBar140 Character.name MyQueryType.checkOverriddenController" | - | - | 
+| inputPrefix | SINP_ | - | - | 
+| inputSuffix | _SINS | - | - | 
+| interfacePrefix | SIP_ | - | - | 
+| interfaceSuffix | _SIS | - | - | 
+| javaTypeForIDType | - | java.lang.Long | - | 
+| mode | - | - | server | 
+| packageName | org.allGraphQLCases.server | org.forum.server.graphql | org.starwars.server | 
+| scanBasePackages | - | org.forum.server.jpa , org.forum.server.specific_code, org.forum.server.oauth2 | - | 
+| schemaFileFolder | ../graphql-maven-plugin-samples-allGraphQLCases-client/src/graphqls/allGraphQLCases | - | - | 
+| schemaPersonalizationFile | /src/main/graphql/schema_personalization.json | src/main/graphql/forum_personalization.json | - | 
+| separateUtilityClasses | false | - | - | 
+| targetSchemaSubFolder (StarWars & allGraphQLCases) | graphql_schema | - | graphql_schema |
+| targetSchemaSubFolder | graphql_schema | - | graphql_schema | 
+| typePrefix | STP_ | - | - | 
+| typeSuffix | _STS | - | - | 
+| unionPrefix | SUP_ | - | - | 
+| unionSuffix | _SUS | - | - | 
+| useJakartaEE9 | - | true (comment: mandatory for Spring Boot 3) | - | 
