@@ -6,6 +6,8 @@
    * [Client mode](#client-mode)
    * [Server mode](#server-mode)
    * [Custom code templates](#custom-code-templates)
+* [Description of the samples](#description-of-the-samples)
+   * [Server modes](#server-modes)
 
 <!-- Created by https://github.com/ekalinin/github-markdown-toc -->
 

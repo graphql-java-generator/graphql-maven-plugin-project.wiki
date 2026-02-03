@@ -9,7 +9,7 @@
    * [git branches](#git-branches)
    * [Gradle build](#gradle-build)
 * [HowTo compile](#howto-compile)
-   * [Lombok](#lombok)
+   * [Lombok (version 1.0 to 3.x only)](#lombok-version-10-to-3x-only)
    * [Compile the samples](#compile-the-samples)
    * [Full local build](#full-local-build)
       * [Just Maven](#just-maven)
