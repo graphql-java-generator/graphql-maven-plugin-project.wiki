@@ -1,18 +1,5 @@
-<!--ts-->
-* [How to use it?](#how-to-use-it)
-   * [The full project documentation](#the-full-project-documentation)
-   * [The tutorials](#the-tutorials)
-   * [Samples](#samples)
-   * [Client mode](#client-mode)
-   * [Server mode](#server-mode)
-   * [Custom code templates](#custom-code-templates)
-* [Description of the samples](#description-of-the-samples)
-   * [Server modes](#server-modes)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # How to use it?
 

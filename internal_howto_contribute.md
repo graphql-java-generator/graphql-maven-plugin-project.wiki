@@ -1,15 +1,5 @@
-<!-- GraphQL Maven Plugin (HowTo Contribute) -->
-
-<!--ts-->
-* [How-to contribute](#how-to-contribute)
-* [Build the project](#build-the-project)
-* [Respect the code format](#respect-the-code-format)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
-
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # How-to contribute
 

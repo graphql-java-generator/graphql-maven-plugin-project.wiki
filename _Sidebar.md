@@ -1,14 +1,5 @@
-<!--ts-->
-* [Plugin usage](#plugin-usage)
-* [General](#general)
-* [Client mode](#client-mode)
-* [Server mode](#server-mode)
-* [Project internal](#project-internal)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 [[Home page|https://github.com/graphql-java-generator/graphql-maven-plugin-project/wiki]]
 

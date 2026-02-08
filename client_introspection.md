@@ -1,16 +1,5 @@
-<!-- GraphQL Maven Plugin (introspection) -->
-
-<!--ts-->
-* [Use GraphQL introspection with the GraphQL client mode](#use-graphql-introspection-with-the-graphql-client-mode)
-* [Introspection queries](#introspection-queries)
-* [__typename in GraphQL types](#__typename-in-graphql-types)
-* [How the code is generated](#how-the-code-is-generated)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
-
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # Use GraphQL introspection with the GraphQL client mode
 

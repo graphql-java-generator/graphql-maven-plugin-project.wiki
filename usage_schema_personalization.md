@@ -1,14 +1,5 @@
-<!--ts-->
-* [Schema Personalization](#schema-personalization)
-   * [Presentation](#presentation)
-   * [Available for both client and server mode](#available-for-both-client-and-server-mode)
-   * [How to configure the plugin](#how-to-configure-the-plugin)
-   * [Java class (Entity) personalization](#java-class-entity-personalization)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # Schema Personalization
 

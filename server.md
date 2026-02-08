@@ -1,19 +1,5 @@
-<!--ts-->
-* [GraphQL Maven and Gradle Plugin (server mode usage)](#graphql-maven-and-gradle-plugin-server-mode-usage)
-* [A war or a Spring Boot application](#a-war-or-a-spring-boot-application)
-* [The exposed URL](#the-exposed-url)
-* [The pom.xml file](#the-pomxml-file)
-* [The server implementation](#the-server-implementation)
-* [A note about Java Modules (JPMS)](#a-note-about-java-modules-jpms)
-   * [Content of the module-info.java file](#content-of-the-module-infojava-file)
-   * [Folder where the GraphQL schema is written](#folder-where-the-graphql-schema-is-written)
-* [More information about Data Loaders and Batch Loading](#more-information-about-data-loaders-and-batch-loading)
-   * [Implement one of batchLoader or unorderedReturnBatchLoader methods](#implement-one-of-batchloader-or-unorderedreturnbatchloader-methods)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # GraphQL Maven and Gradle Plugin (server mode usage)
 

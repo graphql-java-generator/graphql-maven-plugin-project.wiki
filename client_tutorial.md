@@ -1,11 +1,5 @@
-<!--ts-->
-* [The Client tutorials](#the-client-tutorials)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
-
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # The Client tutorials
 

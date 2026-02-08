@@ -1,11 +1,5 @@
-
-<!--ts-->
-* [The Server tutorials](#the-server-tutorials)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # The Server tutorials
 

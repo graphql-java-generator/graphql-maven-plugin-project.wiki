@@ -1,23 +1,5 @@
-<!-- Subscription in client mode -->
-
-<!--ts-->
-* [Subscription in client mode](#subscription-in-client-mode)
-* [How to use subscriptions with the plugin?](#how-to-use-subscriptions-with-the-plugin)
-   * [Full requests](#full-requests)
-      * [Non reactive executor](#non-reactive-executor)
-      * [Reactive executor](#reactive-executor)
-   * [Partial requests](#partial-requests)
-      * [Non reactive executor](#non-reactive-executor-1)
-      * [Reactive executor](#reactive-executor-1)
-* [Use direct queries](#use-direct-queries)
-   * [Non reactive executor](#non-reactive-executor-2)
-   * [Reactive executor](#reactive-executor-2)
-
-<!-- Created by https://github.com/ekalinin/github-markdown-toc -->
-
-
-<!--te-->
-
+<!-- START doctoc -->
+<!-- END doctoc -->
 
 # Subscription in client mode
 
