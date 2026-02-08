@@ -1,5 +1,35 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Prerequisite](#prerequisite)
+  - [For release 1.x and 2.x](#for-release-1x-and-2x)
+  - [For releases 3.x](#for-releases-3x)
+- [Project organization](#project-organization)
+  - [Maven build](#maven-build)
+  - [git branches](#git-branches)
+  - [Gradle build](#gradle-build)
+- [HowTo compile](#howto-compile)
+  - [Lombok (version 1.0 to 3.x only)](#lombok-version-10-to-3x-only)
+  - [Compile the samples](#compile-the-samples)
+  - [Full local build](#full-local-build)
+    - [Just Maven](#just-maven)
+    - [Both Maven and Gradle](#both-maven-and-gradle)
+- [Help for debugging](#help-for-debugging)
+  - [View server output](#view-server-output)
+  - [Executing JUnit tests in eclipse with JPMS](#executing-junit-tests-in-eclipse-with-jpms)
+- [Some tricks with gradle and eclipse](#some-tricks-with-gradle-and-eclipse)
+  - [Update the Gradle dependency version to the maven plugin logic (even when this induce compilation error)](#update-the-gradle-dependency-version-to-the-maven-plugin-logic-even-when-this-induce-compilation-error)
+  - [In an independent gradle project, use a local version of the plugin](#in-an-independent-gradle-project-use-a-local-version-of-the-plugin)
+- [Issues with git](#issues-with-git)
+  - [Issues with git configuration](#issues-with-git-configuration)
+- [Issues with eclipse](#issues-with-eclipse)
+  - [JUnit tests would not use the java module configuration](#junit-tests-would-not-use-the-java-module-configuration)
+    - [The issue](#the-issue)
+    - [A workaround](#a-workaround)
+  - [(unsolved) Starting the graphql-maven-plugin-samples-allGraphQLCases-server . GraphQLServerMain would raise a java module error](#unsolved-starting-the-graphql-maven-plugin-samples-allgraphqlcases-server--graphqlservermain-would-raise-a-java-module-error)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 You'll find here all the needed information to properly build the project.
 

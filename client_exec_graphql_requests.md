@@ -1,5 +1,17 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Client mode usage description](#client-mode-usage-description)
+- [Full requests versus Partial requests](#full-requests-versus-partial-requests)
+  - [Full requests](#full-requests)
+  - [Partial requests](#partial-requests)
+- [Use direct queries](#use-direct-queries)
+- [HowTo retrieve the _extensions_ GraphQL response field](#howto-retrieve-the-_extensions_-graphql-response-field)
+- [Use of Bind parameters and GraphQL variables to map Java variables into GraphQL requests](#use-of-bind-parameters-and-graphql-variables-to-map-java-variables-into-graphql-requests)
+- [Use of GraphQL alias](#use-of-graphql-alias)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Client mode usage description
 

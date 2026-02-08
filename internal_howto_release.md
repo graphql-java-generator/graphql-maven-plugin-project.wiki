@@ -1,5 +1,25 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Introduction](#introduction)
+- [Before publishing:](#before-publishing)
+- [HowTo release the Maven Plugin](#howto-release-the-maven-plugin)
+  - [Configure the git credentials](#configure-the-git-credentials)
+  - [Execute the release](#execute-the-release)
+- [How to release the Gradle Plugin](#how-to-release-the-gradle-plugin)
+  - [Configure the project](#configure-the-project)
+  - [Copy the samples](#copy-the-samples)
+  - [Test the plugin locally](#test-the-plugin-locally)
+  - [Publish the plugin](#publish-the-plugin)
+- [HowTo update the wiki](#howto-update-the-wiki)
+  - [As a project](#as-a-project)
+  - [Update of the TOC (Table Of Content)](#update-of-the-toc-table-of-content)
+- [HowTo publish the site](#howto-publish-the-site)
+  - [Configuring the domain name](#configuring-the-domain-name)
+  - [Generating the site](#generating-the-site)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Introduction
 

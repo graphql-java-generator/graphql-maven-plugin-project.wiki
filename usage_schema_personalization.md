@@ -1,5 +1,14 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Schema Personalization](#schema-personalization)
+  - [Presentation](#presentation)
+  - [Available for both client and server mode](#available-for-both-client-and-server-mode)
+  - [How to configure the plugin](#how-to-configure-the-plugin)
+  - [Java class (Entity) personalization](#java-class-entity-personalization)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Schema Personalization
 

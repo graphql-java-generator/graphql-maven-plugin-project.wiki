@@ -1,5 +1,12 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Runtime Classes](#runtime-classes)
+- [&#91;Recommended way&#93; How to use the configure source code generation to not include runtime classes?](#recommended-way-how-to-use-the-configure-source-code-generation-to-not-include-runtime-classes)
+- [How to use the configure source code generation to include runtime classes?](#how-to-use-the-configure-source-code-generation-to-include-runtime-classes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 Note:
 * This is the recommended usage is to __NOT COPY__ the runtime classes, and leave them in the dependencies.

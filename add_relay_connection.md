@@ -1,5 +1,17 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Breaking change in v3.0](#breaking-change-in-v30)
+- [Adding the Relay Connection capability into a GraphQL Schema (version v3.0 and after)](#adding-the-relay-connection-capability-into-a-graphql-schema-version-v30-and-after)
+  - [A note about the Relay Connection capability](#a-note-about-the-relay-connection-capability)
+  - [Usage of Relay Connection in the GraphQL plugin](#usage-of-relay-connection-in-the-graphql-plugin)
+  - [Details of the plugin's behaviour](#details-of-the-plugins-behaviour)
+  - [What does the plugin, to manage the Relay Connection capability](#what-does-the-plugin-to-manage-the-relay-connection-capability)
+  - [Important note about the GraphQL schema for the server mode](#important-note-about-the-graphql-schema-for-the-server-mode)
+  - [Which tasks are executed by the plugin?](#which-tasks-are-executed-by-the-plugin)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Breaking change in v3.0
 

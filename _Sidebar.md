@@ -1,5 +1,14 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Plugin usage](#plugin-usage)
+- [General](#general)
+- [Client mode](#client-mode)
+- [Server mode](#server-mode)
+- [Project internal](#project-internal)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 [[Home page|https://github.com/graphql-java-generator/graphql-maven-plugin-project/wiki]]
 

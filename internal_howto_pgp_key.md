@@ -1,5 +1,13 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [HowTo manage PGP keys](#howto-manage-pgp-keys)
+  - [Install PGP (windows)](#install-pgp-windows)
+  - [Create and check the key](#create-and-check-the-key)
+  - [Publish the key](#publish-the-key)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # HowTo manage PGP keys
 

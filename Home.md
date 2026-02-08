@@ -1,5 +1,18 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [How to use it?](#how-to-use-it)
+  - [The full project documentation](#the-full-project-documentation)
+  - [The tutorials](#the-tutorials)
+  - [Samples](#samples)
+  - [Client mode](#client-mode)
+  - [Server mode](#server-mode)
+  - [Custom code templates](#custom-code-templates)
+- [Description of the samples](#description-of-the-samples)
+  - [Server modes](#server-modes)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # How to use it?
 

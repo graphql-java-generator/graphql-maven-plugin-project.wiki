@@ -1,5 +1,12 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Subscription in server mode](#subscription-in-server-mode)
+- [Sample explanation](#sample-explanation)
+- [Explanation, based on the Forum sample](#explanation-based-on-the-forum-sample)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Subscription in server mode
 

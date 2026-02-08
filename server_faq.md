@@ -1,5 +1,24 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Questions about the server configuration](#questions-about-the-server-configuration)
+  - [HowTo to change the server port and path](#howto-to-change-the-server-port-and-path)
+  - [HowTo configure OAuth2 for a GraphQL server](#howto-configure-oauth2-for-a-graphql-server)
+  - [HowTo configure Spring Security for a GraphQL server](#howto-configure-spring-security-for-a-graphql-server)
+- [Personalize your GraphQL server](#personalize-your-graphql-server)
+  - [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
+  - [Override the type wiring and/or the DataFetcher definitions](#override-the-type-wiring-andor-the-datafetcher-definitions)
+  - [Override the DataFetchers or Spring Controllers (= change the way the data is fetched for one field of one object)](#override-the-datafetchers-or-spring-controllers--change-the-way-the-data-is-fetched-for-one-field-of-one-object)
+    - [Versions 1.x (no Spring Controllers)](#versions-1x-no-spring-controllers)
+    - [Versions 2.x](#versions-2x)
+  - [HowTo provide your GraphQL ExecutionInputCustomizer, ExecutionResultHandler, GraphQLInvocation, GraphQLController and JacksonJsonSerializer](#howto-provide-your-graphql-executioninputcustomizer-executionresulthandler-graphqlinvocation-graphqlcontroller-and-jacksonjsonserializer)
+- [Errors during execution](#errors-during-execution)
+  - [WebSocketClientHandshakeException: Invalid handshake response getStatus: 405](#websocketclienthandshakeexception-invalid-handshake-response-getstatus-405)
+- [General questions](#general-questions)
+  - [Impact of JPMS (java module / project jigsaw)](#impact-of-jpms-java-module--project-jigsaw)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Questions about the server configuration
 

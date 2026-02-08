@@ -1,5 +1,31 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Configuring the GraphQL client](#configuring-the-graphql-client)
+  - [Use the Spring capabilities with a non-spring App](#use-the-spring-capabilities-with-a-non-spring-app)
+  - [Define the GraphQL server URL](#define-the-graphql-server-url)
+  - [Connect to more than one GraphQL servers](#connect-to-more-than-one-graphql-servers)
+  - [Connect to an OAuth2 protected server](#connect-to-an-oauth2-protected-server)
+  - [Get the _data_ part of the response when an error occurs](#get-the-_data_-part-of-the-response-when-an-error-occurs)
+  - [Add new Exchange Filter Function (includes add specific headers to the request)](#add-new-exchange-filter-function-includes-add-specific-headers-to-the-request)
+    - [Base tutorial (baeldung)](#base-tutorial-baeldung)
+    - [Sample for this plugin, to manage Shopify client token](#sample-for-this-plugin-to-manage-shopify-client-token)
+    - [Steps to reproduce](#steps-to-reproduce)
+  - [Change the generated code (custom templates)](#change-the-generated-code-custom-templates)
+- [Questions about GraphQL request execution](#questions-about-graphql-request-execution)
+  - [What's the difference between _GraphQL variables_ and _bind parameter_?](#whats-the-difference-between-_graphql-variables_-and-_bind-parameter_)
+  - [HowTo retrieve the _extensions_ GraphQL response field?](#howto-retrieve-the-_extensions_-graphql-response-field)
+  - [How to execute a query/mutation which returns a scalar?](#how-to-execute-a-querymutation-which-returns-a-scalar)
+  - [How to execute a request with all parameters set in the String request?](#how-to-execute-a-request-with-all-parameters-set-in-the-string-request)
+  - [How to use the graphql-transport-ws for all requests (query, mutation and subscription)](#how-to-use-the-graphql-transport-ws-for-all-requests-query-mutation-and-subscription)
+- [General questions](#general-questions)
+  - [What does the plugin generate?](#what-does-the-plugin-generate)
+  - [There is a compilation error after a plugin upgrade](#there-is-a-compilation-error-after-a-plugin-upgrade)
+  - [Use graphqls in a jar dependency](#use-graphqls-in-a-jar-dependency)
+  - [Impact of JPMS (java module / project jigsaw)](#impact-of-jpms-java-module--project-jigsaw)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Configuring the GraphQL client
 

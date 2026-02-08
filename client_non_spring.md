@@ -1,5 +1,18 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Introduction](#introduction)
+- [Use the Spring capabilities with a non spring app](#use-the-spring-capabilities-with-a-non-spring-app)
+- [Tutorials](#tutorials)
+- [Summary](#summary)
+- [What does the plugin generate?](#what-does-the-plugin-generate)
+- [Creating a GraphQL client app](#creating-a-graphql-client-app)
+  - [Maven or Gradle configuration](#maven-or-gradle-configuration)
+  - [First build](#first-build)
+- [The minimal app](#the-minimal-app)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 	
 # Introduction
 

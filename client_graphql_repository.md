@@ -1,5 +1,24 @@
-<!-- START doctoc --> 
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [GraphQL Repositories](#graphql-repositories)
+- [Rules to respect, to define a GraphQL Repository](#rules-to-respect-to-define-a-graphql-repository)
+- [Prerequisite, before declaring a GraphQL Repository](#prerequisite-before-declaring-a-graphql-repository)
+  - [Prerequisite for Spring](#prerequisite-for-spring)
+  - [Prerequisite for non-Spring app](#prerequisite-for-non-spring-app)
+- [Declare a non reactive GraphQL Repository](#declare-a-non-reactive-graphql-repository)
+  - [Full Requests](#full-requests)
+  - [Partial Requests](#partial-requests)
+- [Declare a reactive GraphQL Repository](#declare-a-reactive-graphql-repository)
+  - [Full Requests](#full-requests-1)
+  - [Partial Requests](#partial-requests-1)
+- [Execute GraphQL requests defined in a GraphQL Repository](#execute-graphql-requests-defined-in-a-graphql-repository)
+  - [In a Spring app](#in-a-spring-app)
+  - [In a non-Spring app](#in-a-non-spring-app)
+- [Using GraphQL Repositories with Spring against several GraphQL servers](#using-graphql-repositories-with-spring-against-several-graphql-servers)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 Starting with release 1.17, you can use GraphQL Repositories.
 

@@ -1,5 +1,41 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Introduction](#introduction)
+- [Changes that may impact the existing implementations](#changes-that-may-impact-the-existing-implementations)
+  - [A word on Spring dependencies](#a-word-on-spring-dependencies)
+  - [Compatibility with Spring 3](#compatibility-with-spring-3)
+    - [Replacement of `import javax` by `import jakarta`](#replacement-of-import-javax-by-import-jakarta)
+    - [Issues with the Gradle plugin](#issues-with-the-gradle-plugin)
+  - [Impact on plugin parameters: change of some default values](#impact-on-plugin-parameters-change-of-some-default-values)
+    - [copyRuntimeSources (no defaults to false)](#copyruntimesources-no-defaults-to-false)
+    - [generateBatchLoaderEnvironment (now defaults to true)](#generatebatchloaderenvironment-now-defaults-to-true)
+    - [separateUtilityClasses (now defaults to true)](#separateutilityclasses-now-defaults-to-true)
+  - [Change your plugin from `dependencies` to `runtime`](#change-your-plugin-from-dependencies-to-runtime)
+  - [Task/Goal generatePojo](#taskgoal-generatepojo)
+  - [Gradle plugin](#gradle-plugin)
+    - [Change of the id plugin](#change-of-the-id-plugin)
+    - [Add the generated resources](#add-the-generated-resources)
+    - [Configuration to build with Spring Boot 3](#configuration-to-build-with-spring-boot-3)
+  - [Local path of the server endpoint](#local-path-of-the-server-endpoint)
+  - [Exception management:](#exception-management)
+    - [For Queries and Mutations](#for-queries-and-mutations)
+    - [For Subscription](#for-subscription)
+  - [Support of WebSocket (mandatory for subscriptions)](#support-of-websocket-mandatory-for-subscriptions)
+- [Other changes, for information](#other-changes-for-information)
+  - [Schema files at runtime](#schema-files-at-runtime)
+  - [Allow the RSocket protocol](#allow-the-rsocket-protocol)
+  - [Internal wiring of the Data Fetchers](#internal-wiring-of-the-data-fetchers)
+  - [Overriding of `GraphQLDataFetchers` replaced by overriding of the Spring controllers](#overriding-of-graphqldatafetchers-replaced-by-overriding-of-the-spring-controllers)
+  - [Manage exceptions `DataFetcherExceptionResolver`](#manage-exceptions-datafetcherexceptionresolver)
+  - [GraphiQL](#graphiql)
+  - [Give access to the GraphQL schema](#give-access-to-the-graphql-schema)
+  - [Batch Loader / DataLoader](#batch-loader--dataloader)
+- [How to personalize the 2.x version](#how-to-personalize-the-2x-version)
+  - [Override the generated Spring Entity Controller](#override-the-generated-spring-entity-controller)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Introduction
 

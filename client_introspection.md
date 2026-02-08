@@ -1,5 +1,13 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Use GraphQL introspection with the GraphQL client mode](#use-graphql-introspection-with-the-graphql-client-mode)
+- [Introspection queries](#introspection-queries)
+- [__typename in GraphQL types](#__typename-in-graphql-types)
+- [How the code is generated](#how-the-code-is-generated)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Use GraphQL introspection with the GraphQL client mode
 

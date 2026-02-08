@@ -1,5 +1,12 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [How-to contribute](#how-to-contribute)
+- [Build the project](#build-the-project)
+- [Respect the code format](#respect-the-code-format)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # How-to contribute
 

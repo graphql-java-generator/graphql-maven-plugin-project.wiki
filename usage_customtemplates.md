@@ -1,5 +1,15 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Customizing code templates](#customizing-code-templates)
+- [templates param usage](#templates-param-usage)
+  - [Provide the custom template as a file within the current project](#provide-the-custom-template-as-a-file-within-the-current-project)
+  - [Provide the custom template within a provided jar](#provide-the-custom-template-within-a-provided-jar)
+- [Template IDs](#template-ids)
+- [Examples](#examples)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Customizing code templates
 

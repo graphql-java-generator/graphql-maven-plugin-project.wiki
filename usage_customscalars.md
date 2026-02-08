@@ -1,5 +1,16 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Custom Scalars](#custom-scalars)
+- [Declare the Custom Scalar in your GraphQl schema](#declare-the-custom-scalar-in-your-graphql-schema)
+- [Provide a class that extends GraphQLScalarType](#provide-a-class-that-extends-graphqlscalartype)
+  - [Implement a `graphql.schema.GraphQLScalarType`](#implement-a-graphqlschemagraphqlscalartype)
+  - [Use a Custom Scalar implemented by graphql-java](#use-a-custom-scalar-implemented-by-graphql-java)
+  - [Use a Custom Scalar implemented by an external library](#use-a-custom-scalar-implemented-by-an-external-library)
+- [Configure the pom, to indicate your Custom Scalar(s)](#configure-the-pom-to-indicate-your-custom-scalars)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 
 # Custom Scalars

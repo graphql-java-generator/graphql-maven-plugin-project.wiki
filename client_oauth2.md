@@ -1,5 +1,24 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Accessing to an OAuth2 GraphQL server](#accessing-to-an-oauth2-graphql-server)
+- [JWT versus opaque token](#jwt-versus-opaque-token)
+- [Note for Jersey users, and old users of the plugin (prior to 1.12)](#note-for-jersey-users-and-old-users-of-the-plugin-prior-to-112)
+- [Sample](#sample)
+- [The http error codes](#the-http-error-codes)
+- [Some CURL command to check the OAuth configuration](#some-curl-command-to-check-the-oauth-configuration)
+- [OAuth2 for releases v1.x](#oauth2-for-releases-v1x)
+  - [Enable the proper dependencies](#enable-the-proper-dependencies)
+  - [Configure OAuth2 on client side, with Spring Boot](#configure-oauth2-on-client-side-with-spring-boot)
+  - [Enable OAuth2 on client side, with Spring Boot](#enable-oauth2-on-client-side-with-spring-boot)
+- [OAuth2 for releases v2.x and next ones](#oauth2-for-releases-v2x-and-next-ones)
+  - [Enable the proper dependencies](#enable-the-proper-dependencies-1)
+  - [Configure OAuth2 on client side, with Spring Boot](#configure-oauth2-on-client-side-with-spring-boot-1)
+  - [Enable OAuth2 on client side, with Spring Boot 2.x and Spring Framework 5.x](#enable-oauth2-on-client-side-with-spring-boot-2x-and-spring-framework-5x)
+  - [Enable OAuth2 on client side, with Spring Boot 3.x / Spring Framework 6.x](#enable-oauth2-on-client-side-with-spring-boot-3x--spring-framework-6x)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Accessing to an OAuth2 GraphQL server
 

@@ -1,5 +1,14 @@
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
+
+- [Client app personalization](#client-app-personalization)
+- [Use the plugin parameters](#use-the-plugin-parameters)
+- [&#91;Spring app&#93; provide Spring beans](#spring-app-provide-spring-beans)
+- [&#91;Deprecated, only for 1.x versions&#93; Use a preconfigured Jersey client](#deprecated-only-for-1x-versions-use-a-preconfigured-jersey-client)
+- [Use your own code templates](#use-your-own-code-templates)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Client app personalization
 
