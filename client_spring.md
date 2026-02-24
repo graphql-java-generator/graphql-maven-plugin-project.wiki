@@ -91,10 +91,15 @@ As an overview, it generates:
 Please note that all the code below is taken from the _Forum_ sample, available in the _graphql-maven-plugin-samples-Forum-client_ sample. This module is both a sample, and a project to execute integration tests of the plugin (there is a client and a server projects, to test both side of GraphQL).
 
 You can access directly to this module with github in the [plugin Maven git](https://github.com/graphql-java-generator/graphql-maven-plugin-project/tree/master/graphql-maven-plugin-samples/graphql-maven-plugin-samples-Forum-client) or in the [plugin Gradle git](https://github.com/graphql-java-generator/graphql-gradle-plugin-project/tree/master/graphql-gradle-plugin-samples-Forum-client).
+
+## Define the GraphQL schema
+
+First, you'll have to create or get your GraphQL schema. By default, the GraphQL plugin expects a _.graphqls_ file. But the GraphQL schema can also be provided in json format, thanks to the `jsonGraphqlSchemaFilename` plugin parameter. You can check the [GraphQL schema doc](https://graphql.org/learn/schema/) for all the details about GraphQL schemas.
+
+The GraphQL schema is expected to be a graphqls file, in the src/main/resources project folder. The parameters to change this behaviour are `schemaFileFolder`, `schemaFilePattern` and `jsonGraphqlSchemaFilename`.
   
 ## Maven or Gradle configuration
 
-First, you'll have to create or get your GraphQL schema. The GraphQL plugin expects a _.graphqls_ file. See the [GraphQL schema doc](https://graphql.org/learn/schema/) for all the details.
 
 Then, add the plugin either to your POM file (if you're using Maven) or your build.gradle file (if you're using Gradle):
 
@@ -583,7 +588,7 @@ You'll have to add `requires` and `opens` for the runtime and the generated code
 When the __`copyRuntimeSources` plugin parameter is false__ (default value since 2.0):
 
 ```
-module yourModule {
+module yourModuleName {
 
 	// Dependency for the generated code
 	requires com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime;
@@ -610,13 +615,13 @@ module yourModule {
 When the __`copyRuntimeSources` plugin parameter is true__ (default value in the 1.x versions)
 
 ```
-module yourModule {
+module yourModuleName {
 
 	requires com.fasterxml.jackson.annotation;
-	requires com.fasterxml.jackson.databind;
 	requires com.graphqljava;
 	requires org.apache.commons.text;
 	requires org.apache.commons.lang3;
+	requires org.jspecify;
 	requires org.reactivestreams;
 	requires org.slf4j;
 	requires reactor.core;
@@ -630,27 +635,19 @@ module yourModule {
 	requires spring.security.oauth2.client;
 	requires spring.web;
 	requires spring.webflux;
+	requires tools.jackson.databind;
 
 	// opens directives for the runtime code
-	opens com.graphql_java_generator.client
-			to com.fasterxml.jackson.databind, spring.beans, spring.core, spring.context;
+	opens com.graphql_java_generator.client to tools.jackson.databind, spring.beans, spring.core, spring.context;
 	opens com.graphql_java_generator.client.directive to spring.beans, spring.core, spring.context;
-	opens com.graphql_java_generator.client.response to com.fasterxml.jackson.databind;
+	opens com.graphql_java_generator.client.response to tools.jackson.databind;
 	opens com.graphql_java_generator.client.graphqlrepository to spring.beans, spring.core, spring.context;
 
-	// opens directives for the generated code
-	// In the opens directives below, replace 'com.generated.graphql' by your packageName folder
-	// (default to com.generated.graphql)
-	opens com.generated.graphql to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core,
-			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime,
-			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime;
-	// The util package (si below) is generated only when separateUtilityClasses is true, which is the
-	// default since 2.0)
-	opens com.generated.graphql.util to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core,
-			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_client_runtime,
-			com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_common_runtime;
-	opens com.generated.graphql_spring_autoconfiguration
-			to com.fasterxml.jackson.databind, spring.beans, spring.context, spring.core;
+	// opens directives for the generative code
+	opens your.target.package.for.generated.code to tools.jackson.databind, spring.beans, spring.context, spring.core;
+	opens your.target.package.for.generated.code.util to tools.jackson.databind, spring.beans, spring.context, spring.core;
+	opens your.target.package.for.generated.code_spring_autoconfiguration
+			to tools.jackson.databind, spring.beans, spring.context, spring.core;
 
 	// Module required for the code specific to the project
 [..]

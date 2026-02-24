@@ -21,7 +21,7 @@
 This project is a maven plugin, which makes it easy to work in Java with graphQL in a schema first approach.
 The [graphql-gradle-plugin-project](https://github.com/graphql-java-generator/graphql-gradle-plugin-project) contains the __gradle version__ of this plugin. It is basically a wrapper of the plugin logic into a Gradle plugin.
 
-In server mode, the plugin reads a __graphqls schema__, and generated the maximum of boilerplate code, so that you don't have to write (and maintain)it yourself. That is, it generates:
+In server mode, the plugin reads a __graphqls schema__ (json schema files are also accepted), and generates the maximum of boilerplate code, so that you don't have to write (and maintain)it yourself. That is, it generates:
 
 * When in a jar project, the main class to start a Spring Boot application
 * When in a war project, the servlet configuration to be embedded in a war package. It can then be deployed in any standard application server
@@ -46,6 +46,12 @@ Below you'll find:
 
 * A sample pom to start with
 * The explanation about the DataFetchersDelegate interfaces you'll have to implement.
+
+# The GraphQL schema
+
+First, you'll have to create or get your GraphQL schema. By default, the GraphQL plugin expects a _.graphqls_ file. But the GraphQL schema can also be provided in json format, thanks to the `jsonGraphqlSchemaFilename` plugin parameter. You can check the [GraphQL schema doc](https://graphql.org/learn/schema/) for all the details about GraphQL schemas.
+
+The GraphQL schema is expected to be a graphqls file, in the src/main/resources project folder. The parameters to change this behaviour are `schemaFileFolder`, `schemaFilePattern` and `jsonGraphqlSchemaFilename`.
 
 # The exposed URL
 
@@ -304,7 +310,7 @@ When using JPMS in server mode, you'll have to add `requires` and `opens` for th
 When `copyRuntimeSources` is false (default value since 2.0):
 
 ```
-module yourModule {
+module yourModuleName {
 
 	// The graphql_java_server_runtime is needed _only_ when the "copyRuntimeSources" plugin parameter is false
 	requires com.graphql_java_generator.graphql_maven_plugin_project.graphql_java_server_runtime;
@@ -325,19 +331,25 @@ module yourModule {
 When `copyRuntimeSources` is true (default value in 1.x versions):
 
 ```
-module yourModule {
+module yourModuleName {
 
-	// Dependency for the generated code
-	requires com.fasterxml.jackson.databind;
 	requires com.graphqljava;
-	requires org.dataloader;
+	requires jakarta.persistence; // Only if the "generateJPAAnnotation" plugin parameter is set to true
 	requires org.reactivestreams;
+	requires org.slf4j;
+	requires org.dataloader;
+	requires org.jspecify;
+	requires spring.beans;
+	requires spring.boot;
+	requires spring.core;
+	requires spring.data.jpa; // Only if the "generateJPAAnnotation" plugin parameter is set to true
 	requires spring.web;
-	
-	// The below parameters are used when the "generateJPAAnnotation" plugin parameter is set to true
-	// requires jakarta.persistence; 
-	// requires spring.data.jpa;
-	// requires spring.data.jpa;
+	requires spring.boot.autoconfigure;
+	requires spring.graphql;
+	requires spring.context;
+	requires reactor.core;
+	requires tools.jackson.databind;
+
 
 [.. Other directives for the code specific to the project..]
 
