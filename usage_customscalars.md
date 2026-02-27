@@ -95,7 +95,7 @@ Please find below a sample of the declaration in the pom. It's extracted from th
 			<plugin>
 				<groupId>com.graphql-java-generator</groupId>
 				<artifactId>graphql-maven-plugin</artifactId>
-				<version>4.0</version>
+				<version>4.0.2</version>
 				<executions>
 					<execution>
 						<goals>
