@@ -4,6 +4,7 @@
 
 - [GraphQL Maven and Gradle Plugin (server mode usage)](#graphql-maven-and-gradle-plugin-server-mode-usage)
 - [A war or a Spring Boot application](#a-war-or-a-spring-boot-application)
+- [The GraphQL schema](#the-graphql-schema)
 - [The exposed URL](#the-exposed-url)
 - [The pom.xml file](#the-pomxml-file)
 - [The server implementation](#the-server-implementation)

@@ -7,6 +7,7 @@
 - [Summary](#summary)
 - [What does the plugin generate?](#what-does-the-plugin-generate)
 - [Creating a GraphQL Spring client app](#creating-a-graphql-spring-client-app)
+  - [Define the GraphQL schema](#define-the-graphql-schema)
   - [Maven or Gradle configuration](#maven-or-gradle-configuration)
   - [First build](#first-build)
 - [The Spring conf](#the-spring-conf)
